@@ -66,8 +66,6 @@ def table(name, headers, filters, render, label, rows=None):
         for field, prompt in filters.items():
             values = sorted({r[field] for r in records if r[field]}, key=lambda t: (0,int(t)) if t.isdecimal() else (1,t.casefold()))
             opts = ''.join(f'<option>{esc(val)}</option>' for val in values)
-            if name == 'seeds' and field == 'search':
-                opts = '<option>Any root</option><option>Design incl. shared</option><option>Agency incl. shared</option>'+opts
             body.append(f'<label>{esc(prompt)}<select name="{field}"><option value="">All</option>{opts}</select></label>')
         body += ['<button type="reset">Reset</button></form>', '<div class="countbar">',
                  f'<output aria-live="polite">{len(records)} records</output>',
@@ -88,8 +86,6 @@ def table(name, headers, filters, render, label, rows=None):
     def row_tag(_):
         r = next(rest)
         attrs = ' '.join(f'data-{k}="{esc(r[k])}"' for k in filters)
-        if name == 'seeds':
-            attrs += f' data-extra="{esc(r["doi"]+" "+r["categories"])}"'
         if name == 'seed-bibliography':
             attrs += f' data-extra="{esc(r["doi"])}"'
         return ('<tr '+attrs+'>' if attrs else '<tr>')
@@ -100,24 +96,6 @@ def table(name, headers, filters, render, label, rows=None):
     body.append('<p class="no-match" hidden>No matches. Clear a filter or reset the list.</p></div></section>')
     fence = chr(96)*3
     (out / (name+'.md')).write_text(fence+'{=html}\n'+'\n'.join(body)+'\n'+fence+'\n',encoding='utf-8')
-
-
-def source(x):
-    title = esc(x['title'] or 'Title pending verification')
-    if x['url']:
-        assert x['url'].startswith(('http://','https://'))
-        title = f'<a href="{esc(x["url"])}">{title}</a>'
-    comp = {'Outside comparison':'·','Reclassified case':'Case','Excluded design work':'Excluded'}
-    c=x['cluster']
-    return [esc(x['citation']),f'<span title="{esc(x["categories"])}">{title}</span>',
-            esc(comp.get(x['comparison'],x['comparison'])),esc(x['original'] or '·'),
-            esc(x['search'] or '·'),link('clusters',c,id=c) if c else '·']
-
-
-seeds=read('seeds')
-table('seeds',['Reference','Work','Reading','Original','Search','Cluster'],
-      dict(comparison='Reading sample',original='Original list',search='Search list',search_result='Search outcome'),
-      source,'Source register',seeds)
 
 
 # F1 report table. Keep the full attribution and DOI searchable without extra columns.

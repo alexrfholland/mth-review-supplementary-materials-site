@@ -94,9 +94,6 @@ main table:not(.records) td:first-child { font-weight: 500; }
 .records .line { margin-top:.25rem; }
 .records .line b { font-weight:600; }
 .records meter { display:block; width:100%; height:.8rem; }
-.records.seeds th:nth-child(1) { width:17%; }
-.records.seeds th:nth-child(2) { width:48%; }
-.records.seeds th:nth-child(6) { width:7.5%; }
 .records.styles th:nth-child(1) { width:18%; }
 .records.styles th:nth-child(2) { width:17%; }
 .records.styles th:nth-child(3) { width:12%; }

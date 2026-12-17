@@ -8,7 +8,7 @@ Each dot represents one research work. Start with the same 31,399 works, then ch
 
 | Question | Atlas control | What to read alongside it |
 |:---|:---|:---|
-| How did a work enter the map? | **Find** by title, author or DOI. Select the work and read **Found by**. | [Seed register](appendices/seed-register.qmd) · [Search protocol](appendices/corpus.qmd) |
+| How did a work enter the map? | **Find** by title, author or DOI. Select the work and read **Found by**. | [Search protocol](appendices/corpus.qmd) |
 | Where does a kind of agent appear? | Choose **Boundaries**, select a kind and switch on **Exact work dots** to inspect individual matches. | [Agent definitions](appendices/agents.qmd) · [Scoring](appendices/scoring.qmd) |
 | Which styles appear with it? | Add a style or family. Compare its outline with the agent’s outline and inspect the works. | [Decision styles](appendices/styles.qmd) · [Pairs and lift](appendices/lift.qmd) |
 | Which works connect two regions? | Select two regions and follow the numbered citation route. **Relationships** compares flows in both directions. | [Network](appendices/network.qmd) · [Knowledge flows](appendices/flows.qmd) |

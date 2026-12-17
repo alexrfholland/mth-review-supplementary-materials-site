@@ -1,5 +1,5 @@
 {
-  "tables.py": "58de243bcbc837e11775f9525e47aa6f6290b7c975bf59fc3a30d104efcf066e",
+  "tables.py": "33e9faa0418aae36e89a6adb20752082824a4451477240f35930349846df3aa1",
   "data/agents.csv": "14a9f47bd14d1ce9696add8f68fc4314a11af5c8aa3a0cdbaf95beaa293f18d6",
   "data/clusters.csv": "bc72f0dc56a55bf777454a1fd25db436dbc99754cf5473311badda14f0d7bcd9",
   "data/earlier-ranks.csv": "0bca85cec5a228147f013c8c98a607be7bc01efeb7ae97aa63beb9180f082471",
@@ -19,6 +19,5 @@
   "appendices/_tables/s2.md": "606f07bd9124884ce16e44db6889754977b104160557b0ac852e613d9d1648f1",
   "appendices/_tables/s3.md": "c0c49e613cc32618281bac57b55efe2bfac572a2ca1b658edc34720fd9c9dfd2",
   "appendices/_tables/seed-bibliography.md": "333979977f34c4466077989066c9ea804dae2a46c6893922afa2448874c0de04",
-  "appendices/_tables/seeds.md": "394a23c3ece4f9d41c5e692012134e51b5043c39659fe8199b18b1914993ab97",
   "appendices/_tables/styles.md": "ec66d04b66908e37965cb0b4790eee1ddd46982668805bd754ab63b835809d92"
 }

@@ -12,7 +12,7 @@ for filename, expected in json.loads(Path('appendices/_tables/manifest.json').re
 root = Path('_site').resolve()
 counts = {'agents': 18, 'styles': 59, 'seeds': 394, 'seed-bibliography': 111, 'pairs': 429, 'earlier-ranks': 90,
           'clusters': 61, 's1': 18, 's2': 93, 's3': 2}
-page_counts = {**counts, 'seeds': counts['seed-bibliography'], 'seed-register': counts['seeds'], 'policy': 61}
+page_counts = {**counts, 'seeds': counts['seed-bibliography'], 'policy': 61}
 page_counts.pop('seed-bibliography')
 pages = {'index.html','live.html','agent-styles.html','style-trends.html'} | {'appendices/' + k + '.html' for k in (*page_counts, 'flow', 'scales', 'protocol', 'coding', 'corpus', 'network', 'mapping', 'scoring', 'patterns', 'lift', 'flows')}
 apps = {'interactive/agent-styles.html','interactive/style-trends.html'}
@@ -104,7 +104,7 @@ for page in sorted(pages):
     doc = docs[path] = Links()
     html = path.read_text(encoding='utf-8')
     assert 'Work in progress' in html and 'filter.js' in html
-    assert '{{< include' not in html
+    assert '{{< include' not in html and 'seed-register.html' not in html
     doc.feed(html)
     if path.stem in page_counts:
         assert doc.n == page_counts[path.stem], (path.name,doc.n)
