@@ -13,7 +13,9 @@ python3 check_site.py
 
 ## Refresh tables
 
-The public UTF-8 CSV files under `data/` supply every table. The cluster and policy tables share a file. The review uses Great Tables 1.1.0 with pandas 3.1.0 on Python 3.12 to refresh the table includes. In an environment with those packages, run the following after changing the CSVs or generator.
+The public UTF-8 CSV files under `data/` supply every table. The cluster and policy tables share a file. The Seeds page shows the two retained reading samples in `seed-bibliography.csv`. The Source register keeps the full `seeds.csv` for search and screening. The bibliography follows the review’s F1 Great Tables layout with monochrome badges. Its publication years follow the cited editions, including [Førde et al. (2026)](https://doi.org/10.18261/njus.6.1.1) and [Vacanti et al. (2023)](https://doi.org/10.30682/diiddsi23t1s). The register retains the original citation years.
+
+The review uses Great Tables 1.1.0 with pandas 3.1.0 on Python 3.12 to refresh the table includes. In an environment with those packages, run the following after changing the CSVs or generator.
 
 ```sh
 python3 tables.py

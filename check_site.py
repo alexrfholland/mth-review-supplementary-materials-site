@@ -10,9 +10,11 @@ from urllib.parse import unquote, urlsplit
 for filename, expected in json.loads(Path('appendices/_tables/manifest.json').read_text()).items():
     assert sha256(Path(filename).read_bytes()).hexdigest() == expected, f"Rebuild Great Tables with tables.py for {filename}"
 root = Path('_site').resolve()
-counts = {'agents': 18, 'styles': 59, 'seeds': 394, 'pairs': 429, 'earlier-ranks': 90,
+counts = {'agents': 18, 'styles': 59, 'seeds': 394, 'seed-bibliography': 172, 'pairs': 429, 'earlier-ranks': 90,
           'clusters': 61, 's1': 18, 's2': 93, 's3': 2}
-pages = {'index.html','live.html','agent-styles.html','style-trends.html'} | {'appendices/' + k + '.html' for k in (*counts, 'flow', 'scales', 'protocol', 'policy', 'coding', 'corpus', 'network', 'mapping', 'scoring', 'patterns', 'lift', 'flows')}
+page_counts = {**counts, 'seeds': counts['seed-bibliography'], 'seed-register': counts['seeds'], 'policy': 61}
+page_counts.pop('seed-bibliography')
+pages = {'index.html','live.html','agent-styles.html','style-trends.html'} | {'appendices/' + k + '.html' for k in (*page_counts, 'flow', 'scales', 'protocol', 'coding', 'corpus', 'network', 'mapping', 'scoring', 'patterns', 'lift', 'flows')}
 apps = {'interactive/agent-styles.html','interactive/style-trends.html'}
 assert pages | apps == {p.relative_to(root).as_posix() for p in root.rglob('*.html')}
 for filename, expected in json.loads(Path('interactive/manifest.json').read_text()).items():
@@ -41,6 +43,19 @@ assert sum(bool(r['search']) for r in data['seeds']) == 329
 assert sum(bool(r['cluster']) for r in data['seeds']) == 305
 assert sum(r['comparison'] == 'Design' for r in data['seeds']) == 31
 assert sum(r['comparison'] == 'Agency' for r in data['seeds']) == 141
+# The reading samples are subsets of the register. Match DOI where the register
+# has one, otherwise use the original attribution and year.
+seeds = {'Design': 'design seed', 'Agency': 'agent and decision-styles seed'}
+bib = data['seed-bibliography']
+assert all(all(r[k] for k in ('authors','attribution','year','title','publication','seed')) for r in bib)
+assert len({r['title'] for r in bib}) == len(bib)
+by_doi = {unquote(r['doi']).lower() for r in data['seeds'] if r['doi']}
+for key, label in seeds.items():
+    registered = {unquote(r['doi']).lower() or r['citation'] for r in data['seeds'] if r['comparison'] == key}
+    works = [r for r in bib if r['seed'] == label]
+    ids = {r['doi'].lower() if r['doi'].lower() in by_doi else
+           r['attribution'].removesuffix(' (eds)') + ', ' + r['year'] for r in works}
+    assert len(works) == len(registered) and ids == registered, (key, ids ^ registered)
 pairs = data['pairs']
 assert len({(r['kind'],r['style']) for r in pairs}) == len(pairs)
 assert sum(r['atlas']=='Pass' for r in pairs) == 381
@@ -84,8 +99,13 @@ for page in sorted(pages):
     assert 'Work in progress' in html and 'filter.js' in html
     assert '{{< include' not in html
     doc.feed(html)
-    if path.stem in counts or path.stem=='policy':
-        assert doc.n == counts.get(path.stem, 61), (path.name,doc.n)
+    if path.stem in page_counts:
+        assert doc.n == page_counts[path.stem], (path.name,doc.n)
+    if path.stem == 'seeds':
+        for key, label in seeds.items():
+            assert html.count(f'<span class="pill">{label}</span>') == sum(r['seed'] == label for r in bib)
+        assert all(r['url'] in doc.refs for r in bib if r['url'])
+        assert 'seed-bibliography.csv' in html and 'Search outcome' not in html
 for path in [*docs, *(root / p for p in apps), *root.rglob('*.csv'), root / 'search.json']:
     assert not re.search(r'file:/{2}|/(?:Users|home)/[\w.~-]+/|_scratch/|zotero://|\.sqlite\b|\bTODO\b',path.read_text(encoding='utf-8'),re.I), path
 for path, doc in docs.items():

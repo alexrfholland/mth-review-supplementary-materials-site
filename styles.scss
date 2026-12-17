@@ -154,3 +154,77 @@ main table:not(.records) td:first-child { font-weight: 500; }
   .countbar { margin:4px 0; }
   .table-frame { background:linear-gradient(to left,#e3e3e3,transparent 10px) right / 100% 100% no-repeat; }
 }
+
+/* F1 reading samples */
+.seed-page .version span, .seed-page .page-navigation { display:none; }
+.seed-page #title-block-header.quarto-title-block { margin-bottom:.65rem; }
+.seed-page h1.title { margin-bottom:0; padding:0; border:none; }
+.seed-page .bibliography { margin-top:0; }
+.seed-tools { display:flex; align-items:center; gap:14px; font-size:12px; margin-bottom:9px; }
+.seed-tools .filters { flex:1; }
+.seed-tools input { flex:1; max-width:365px; margin:0; padding:4px 9px; }
+.seed-tools select { width:auto; max-width:100%; margin:0; }
+.seed-tools output { color:#555; font-variant-numeric:tabular-nums; }
+.bibliography .table-frame { max-height:calc(100dvh - 150px); min-height:4rem; }
+.records.seed-bibliography { min-width:0; }
+.seed-bibliography th:first-child { width:16%; }
+.seed-bibliography th:nth-child(2) { width:58px; }
+.seed-bibliography th:nth-child(4) { width:24%; }
+.seed-bibliography th:last-child { width:204px; }
+.seed-bibliography td { padding:5px 7px; }
+.seed-bibliography td:nth-child(4) { color:#4e4e4e; }
+.seed-bibliography td a { text-decoration:none; font-weight:500; }
+.seed-bibliography td a:hover, .seed-bibliography td a:focus-visible { text-decoration:underline; }
+.seed-bibliography summary { color:inherit; font-size:inherit; text-decoration:none; }
+.seed-bibliography summary:hover { text-decoration:underline dotted; text-underline-offset:3px; }
+.seed-bibliography details[open] { margin:0; }
+.seed-bibliography details[open] summary { font-weight:600; }
+.seed-bibliography .meta { margin-top:.25rem; }
+.seed-bibliography .pill {
+  display:block; border-radius:999px; padding:2px 7px; text-align:center;
+  font-weight:600; line-height:1.35; font-size:11px; color:#292929; background:#e7e7e7;
+}
+.seed-bibliography tr[data-comparison="Design"] .pill { background:#393939; color:#fff; }
+@media (min-width:992px) {
+  .seed-page .version { display:none; }
+}
+@media (max-width:991.98px) {
+  .seed-page .version { position:absolute; right:1rem; top:1rem; z-index:3; }
+  .seed-tools .filters input { max-width:none; }
+  .bibliography .table-frame { max-height:calc(100dvh - 155px); }
+}
+@media (max-width:740px) {
+  .seed-tools { display:grid; grid-template-columns:1fr auto auto; gap:6px 10px; }
+  .seed-tools .filters { display:contents; }
+  .seed-tools input { grid-column:1/-1; }
+  .seed-tools .filters select { width:100%; font-size:12px; }
+  .bibliography .table-frame { max-height:calc(100dvh - 180px); background:none; }
+  .records.seed-bibliography { display:block; }
+  .seed-bibliography thead, .seed-bibliography tbody { display:block; }
+  .seed-bibliography thead { position:sticky; top:0; z-index:3; }
+  .seed-bibliography thead tr { display:flex; background:#f4f4f4; }
+  .records.seed-bibliography thead tr th { position:static; flex:1 0 auto; width:auto; box-shadow:none; white-space:nowrap; }
+  .seed-bibliography th button { font-size:11px; padding:7px 11px 7px 4px; }
+  .seed-bibliography tbody tr {
+    display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:start;
+    padding:7px 8px; gap:3px 7px; border-bottom:1px solid #ddd;
+  }
+  .seed-bibliography tbody tr:nth-child(even of :not([hidden])) { background:#f8f8f8; }
+  .records.seed-bibliography tbody tr td { position:static; background:none; padding:0; border:none; box-shadow:none; }
+  .seed-bibliography td:nth-child(3), .seed-bibliography td:nth-child(4) { grid-column:1/-1; }
+  .seed-bibliography td:last-child { grid-row:1; grid-column:3; }
+  .seed-bibliography .pill { font-size:10px; padding:2px 6px; max-width:46vw; text-wrap:balance; }
+}
+@media (max-width:370px) {
+  .seed-page #quarto-content main { margin-inline:-7px; }
+  .seed-tools { grid-template-columns:1fr auto; gap:6px; }
+  .seed-tools input { grid-column:1; }
+  .seed-tools output { grid-row:1; grid-column:2; text-align:right; }
+  .seed-tools a { justify-self:end; }
+  .seed-bibliography th button { padding:7px 11px 7px 3px; }
+  .seed-bibliography .pill { max-width:37vw; }
+}
+@media print {
+  .seed-tools { display:none; }
+  .bibliography .table-frame { max-height:none; }
+}

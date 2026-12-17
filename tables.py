@@ -49,18 +49,30 @@ def table(name, headers, filters, render, label, rows=None):
     import pandas as pd
     filename = "clusters" if name == "policy" else name
     records = read(name) if rows is None else rows
-    body = ['<section class="catalogue" aria-label="'+esc(label)+'">',
-            '<form class="filters" hidden><label>Search<input name="find" type="search" placeholder="All columns"></label>']
-    for field, prompt in filters.items():
-        values = sorted({r[field] for r in records if r[field]}, key=lambda t: (0,int(t)) if t.isdecimal() else (1,t.casefold()))
-        opts = ''.join(f'<option>{esc(val)}</option>' for val in values)
-        if name == 'seeds' and field == 'search':
-            opts = '<option>Any root</option><option>Design incl. shared</option><option>Agency incl. shared</option>'+opts
-        body.append(f'<label>{esc(prompt)}<select name="{field}"><option value="">All</option>{opts}</select></label>')
-    body += ['<button type="reset">Reset</button></form>', '<div class="countbar">',
-             f'<output aria-live="polite">{len(records)} records</output>',
-             f'<a href="../data/{filename}.csv" download>Full CSV ↓</a></div>',
-             '<div class="table-frame" role="region" tabindex="0" aria-label="'+esc(label)+'">']
+    if name == 'seed-bibliography':
+        body = [
+            '<section class="catalogue bibliography" aria-label="Seed bibliography">',
+            '<div class="seed-tools"><form class="filters" hidden>',
+            '<input name="find" type="search" aria-label="Search the bibliography" placeholder="Search the bibliography">',
+            '<select name="comparison" aria-label="Filter by seed"><option value="">All seeds</option>',
+            *(f'<option value="{key}">{badge}</option>' for key, badge in seed_names.items()),
+            '</select></form>',
+            f'<output aria-live="polite">{len(records)} works</output>',
+            f'<a href="../data/{filename}.csv" download>CSV ↓</a></div>',
+        ]
+    else:
+        body = ['<section class="catalogue" aria-label="'+esc(label)+'">',
+                '<form class="filters" hidden><label>Search<input name="find" type="search" placeholder="All columns"></label>']
+        for field, prompt in filters.items():
+            values = sorted({r[field] for r in records if r[field]}, key=lambda t: (0,int(t)) if t.isdecimal() else (1,t.casefold()))
+            opts = ''.join(f'<option>{esc(val)}</option>' for val in values)
+            if name == 'seeds' and field == 'search':
+                opts = '<option>Any root</option><option>Design incl. shared</option><option>Agency incl. shared</option>'+opts
+            body.append(f'<label>{esc(prompt)}<select name="{field}"><option value="">All</option>{opts}</select></label>')
+        body += ['<button type="reset">Reset</button></form>', '<div class="countbar">',
+                 f'<output aria-live="polite">{len(records)} records</output>',
+                 f'<a href="../data/{filename}.csv" download>Full CSV ↓</a></div>']
+    body.append('<div class="table-frame" role="region" tabindex="0" aria-label="'+esc(label)+'">')
     values = [render(r) for r in records]
     assert all(len(v) == len(headers) for v in values)
     # Use stable column IDs, even when labels contain spaces or punctuation.
@@ -78,6 +90,8 @@ def table(name, headers, filters, render, label, rows=None):
         attrs = ' '.join(f'data-{k}="{esc(r[k])}"' for k in filters)
         if name == 'seeds':
             attrs += f' data-extra="{esc(r["doi"]+" "+r["categories"])}"'
+        if name == 'seed-bibliography':
+            attrs += f' data-extra="{esc(r["doi"])}"'
         return ('<tr '+attrs+'>' if attrs else '<tr>')
     tbody, count = re.subn(r'<tr>', row_tag, tbody)
     assert count == len(records)
@@ -104,6 +118,27 @@ seeds=read('seeds')
 table('seeds',['Reference','Work','Reading','Original','Search','Cluster'],
       dict(comparison='Reading sample',original='Original list',search='Search list',search_result='Search outcome'),
       source,'Source register',seeds)
+
+
+# F1 report table. Keep the full attribution and DOI searchable without extra columns.
+seed_names = {'Design': 'design seed', 'Agency': 'agent and decision-styles seed'}
+seed_keys = {badge: key for key, badge in seed_names.items()}
+
+
+def bibliography_row(r):
+    authors = ('<details><summary>' + esc(r['attribution']) + '</summary>'
+               '<span class="meta">' + esc(r['authors']) + '</span></details>')
+    title = esc(r['title'])
+    if r['url']:
+        assert r['url'].startswith('https://')
+        title = f'<a href="{esc(r["url"])}">{title}</a>'
+    badge = f'<span class="pill">{esc(r["seed"])}</span>'
+    return [authors, esc(r['year']), title, esc(r['publication']), badge]
+
+
+bibliography = [dict(r, comparison=seed_keys[r['seed']]) for r in read('seed-bibliography')]
+table('seed-bibliography', ['Authors', 'Year', 'Title', 'Publication', 'Seed'],
+      {'comparison': 'Seed'}, bibliography_row, 'Seed bibliography', bibliography)
 
 
 def more(x,style=False):
@@ -189,5 +224,5 @@ table('s3',['Type of work','Design seed','Agency seed'],{},
 
 # Commit the generated includes so a fresh Quarto build needs no Python packages.
 snapshots = [Path('tables.py'), *sorted(Path('data').glob('*.csv')), *sorted(out.glob('*.md'))]
-digest = {str(p):sha256(p.read_bytes()).hexdigest() for p in snapshots}
+digest = {p.as_posix():sha256(p.read_bytes()).hexdigest() for p in snapshots}
 (out/'manifest.json').write_text(json.dumps(digest,indent=2)+'\n')
