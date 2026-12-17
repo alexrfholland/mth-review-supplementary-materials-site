@@ -6,7 +6,8 @@
 <option value="Design">design seed</option>
 <option value="Agent">agent taxonomy</option>
 <option value="Style">decision-style taxonomy</option>
-<option value="Both">Both taxonomies</option></select></form>
+<option value="Both">Both taxonomies</option>
+</select></form>
 <output aria-live="polite">111 works</output>
 <a href="../data/seed-bibliography.csv" download>CSV ↓</a></div>
 <div class="table-frame" role="region" tabindex="0" aria-label="Seed bibliography">

@@ -15,6 +15,7 @@ Explore 31,399 research works across 61 clusters. Follow individual citations, c
 | Data table | Coverage | How we produced it | Download |
 |:---|:---|:---|:---|
 | [Seeds · 111 works](appendices/seeds.qmd) | [Design seed · 31](appendices/seeds.html?comparison=Design) · [Agent taxonomy · 47](appendices/seeds.html?comparison=Agent) · [Decision-style taxonomy · 36](appendices/seeds.html?comparison=Style) | [Sampling and coding](appendices/coding.qmd) | [CSV](data/seed-bibliography.csv) |
+| [Additional references · 887 works](appendices/additional-references.qmd) | [Added from Zotero · 528](appendices/additional-references.html?comparison=Additional) · [Also in citation search · 359](appendices/additional-references.html?comparison=Shared) | [Citation search](appendices/corpus.qmd#reconcile-the-work-counts) | [CSV](data/additional-references.csv) |
 | [Agent kinds](appendices/agents.qmd) | 18 kinds · 54 formulations | [Schema](appendices/coding.qmd#schema) | [CSV](data/agents.csv) |
 | [Decision styles](appendices/styles.qmd) | 59 styles · 11 families · 177 formulations | [Semantic scoring](appendices/scoring.qmd) | [CSV](data/styles.csv) |
 | [Styles by agent](appendices/pairs.qmd) | 429 rated pairs · [Top five per kind](appendices/pairs.html?leaders=Top+five) | [Lift](appendices/lift.qmd) · [Goal scales](appendices/scales.qmd) | [CSV](data/pairs.csv) |

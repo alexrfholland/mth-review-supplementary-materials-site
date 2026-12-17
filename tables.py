@@ -49,14 +49,20 @@ def table(name, headers, filters, render, label, rows=None):
     import pandas as pd
     filename = "clusters" if name == "policy" else name
     records = read(name) if rows is None else rows
-    if name == 'seed-bibliography':
+    bibliography = name in ('seed-bibliography', 'additional-references')
+    if bibliography:
+        search = 'Search the bibliography' if name == 'seed-bibliography' else 'Search Zotero references'
+        keys = {key for r in records for key in r['comparison'].split()}
+        options = {key: text for key, text in badge_names.items() if key in keys}
+        if any({'Agent', 'Style'} <= set(r['comparison'].split()) for r in records):
+            options['Both'] = 'Both taxonomies'
         body = [
-            '<section class="catalogue bibliography" aria-label="Seed bibliography">',
+            f'<section class="catalogue bibliography" aria-label="{esc(label)}">',
             '<div class="seed-tools"><form class="filters" hidden>',
-            '<input name="find" type="search" aria-label="Search the bibliography" placeholder="Search the bibliography">',
-            '<select name="comparison" aria-label="Filter by seed"><option value="">All works</option>',
-            *(f'<option value="{key}">{badge}</option>' for key, badge in seed_names.items()),
-            '<option value="Both">Both taxonomies</option></select></form>',
+            f'<input name="find" type="search" aria-label="{search}" placeholder="{search}">',
+            f'<select name="comparison" aria-label="Filter by {headers[-1].lower()}"><option value="">All works</option>',
+            *(f'<option value="{key}">{esc(text)}</option>' for key, text in options.items()),
+            '</select></form>',
             f'<output aria-live="polite">{len(records)} works</output>',
             f'<a href="../data/{filename}.csv" download>CSV ↓</a></div>',
         ]
@@ -86,7 +92,7 @@ def table(name, headers, filters, render, label, rows=None):
     def row_tag(_):
         r = next(rest)
         attrs = ' '.join(f'data-{k}="{esc(r[k])}"' for k in filters)
-        if name == 'seed-bibliography':
+        if bibliography:
             attrs += f' data-extra="{esc(r["doi"])}"'
         return ('<tr '+attrs+'>' if attrs else '<tr>')
     tbody, count = re.subn(r'<tr>', row_tag, tbody)
@@ -99,8 +105,9 @@ def table(name, headers, filters, render, label, rows=None):
 
 
 # F1 report table. Keep the full attribution and DOI searchable without extra columns.
-seed_names = {'Design': 'design seed', 'Agent': 'agent taxonomy', 'Style': 'decision-style taxonomy'}
-seed_keys = {badge: key for key, badge in seed_names.items()}
+badge_names = {'Additional': 'added from Zotero', 'Shared': 'also in citation search',
+               'Design': 'design seed', 'Agent': 'agent taxonomy', 'Style': 'decision-style taxonomy'}
+badge_keys = {badge: key for key, badge in badge_names.items()}
 
 
 def bibliography_row(r):
@@ -110,16 +117,21 @@ def bibliography_row(r):
     if r['url']:
         assert r['url'].startswith('https://')
         title = f'<a href="{esc(r["url"])}">{title}</a>'
-    badges = ' '.join(f'<span class="pill" data-badge="{key}">{seed_names[key]}</span>'
+    badges = ' '.join(f'<span class="pill" data-badge="{key}">{badge_names[key]}</span>'
                       for key in r['comparison'].split())
     return [authors, esc(r['year']), title, esc(r['publication']), badges]
 
 
-bibliography = read('seed-bibliography')
-for row in bibliography:
-    row['comparison'] = ' '.join(seed_keys[tag] for tag in row['classification'].split('; '))
-table('seed-bibliography', ['Authors', 'Year', 'Title', 'Publication', 'Seed'],
-      {'comparison': 'Seed'}, bibliography_row, 'Seed bibliography', bibliography)
+def bibliography_table(name, column, label):
+    rows = read(name)
+    for row in rows:
+        row['comparison'] = ' '.join(badge_keys[tag] for tag in row['classification'].split('; '))
+    table(name, ['Authors', 'Year', 'Title', 'Publication', column],
+          {'comparison': column}, bibliography_row, label, rows)
+
+
+bibliography_table('seed-bibliography', 'Seed', 'Seed bibliography')
+bibliography_table('additional-references', 'Source', 'Additional references from Zotero')
 
 
 def more(x,style=False):

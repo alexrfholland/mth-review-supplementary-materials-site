@@ -10,7 +10,7 @@ from urllib.parse import unquote, urlsplit
 for filename, expected in json.loads(Path('appendices/_tables/manifest.json').read_text()).items():
     assert sha256(Path(filename).read_bytes()).hexdigest() == expected, f"Rebuild Great Tables with tables.py for {filename}"
 root = Path('_site').resolve()
-counts = {'agents': 18, 'styles': 59, 'seeds': 394, 'seed-bibliography': 111, 'pairs': 429, 'earlier-ranks': 90,
+counts = {'agents': 18, 'styles': 59, 'seeds': 394, 'seed-bibliography': 111, 'additional-references': 887, 'pairs': 429, 'earlier-ranks': 90,
           'clusters': 61, 's1': 18, 's2': 93, 's3': 2}
 page_counts = {**counts, 'seeds': counts['seed-bibliography'], 'policy': 61}
 page_counts.pop('seed-bibliography')
@@ -63,6 +63,21 @@ for r in bib:
 assert {key:len(v) for key,v in groups.items()} == {'Design':31, 'Agent':47, 'Style':36}
 assert len(groups['Agent'] | groups['Style']) == 80
 assert len(groups['Agent'] & groups['Style']) == 3
+# Reconcile the number added to the search and the shared seed labels.
+refs = data['additional-references']
+assert list(refs[0]) == list(bib[0])
+assert len({r['title'] for r in refs}) == len(refs)
+assert len({r['doi'] for r in refs if r['doi']}) == sum(bool(r['doi']) for r in refs) == 870
+routes = {'Additional': 'added from Zotero', 'Shared': 'also in citation search'}
+seed_labels = {r['doi'].lower(): r['classification'] for r in bib if r['doi']}
+for r in refs:
+    assert all(r[k] for k in ('authors','attribution','year','title','publication','classification'))
+    assert r['year'].isdigit() and (unquote(r['url']) == 'https://doi.org/' + r['doi'] if r['doi'] else not r['url'])
+    route, _, other = r['classification'].partition('; ')
+    assert route in routes.values() and other == seed_labels.get(r['doi'].lower(), '')
+assert sum(r['classification'] == routes['Additional'] for r in refs) == 528
+assert sum(r['classification'].startswith(routes['Shared']) for r in refs) == 359
+assert sum('; ' in r['classification'] for r in refs) == 5
 pairs = data['pairs']
 assert len({(r['kind'],r['style']) for r in pairs}) == len(pairs)
 assert sum(r['atlas']=='Pass' for r in pairs) == 381
@@ -108,6 +123,12 @@ for page in sorted(pages):
     doc.feed(html)
     if path.stem in page_counts:
         assert doc.n == page_counts[path.stem], (path.name,doc.n)
+    if path.stem == 'additional-references':
+        for key, label in {**routes, **seeds}.items():
+            total = sum(label in r['classification'].split('; ') for r in refs)
+            assert html.count(f'<span class="pill" data-badge="{key}">{label}</span>') == total
+        assert all(r['url'] in doc.refs for r in refs if r['url'])
+        assert 'additional-references.csv' in html
     if path.stem == 'seeds':
         for key, label in seeds.items():
             assert html.count(f'<span class="pill" data-badge="{key}">{label}</span>') == len(groups[key])

@@ -25,7 +25,7 @@ We retained eligible articles, preprints and proceedings or conference papers. A
 |:---|---:|
 | Combined search membership before resolving identifiers | 33,173 |
 | Distinct works after resolving identifiers | 33,159 |
-| Add 887 previously selected design works, of which 359 already occur in the search | 33,687 |
+| Add 528 of the [887 design works from Zotero](additional-references.qmd). The citation search already includes the other 359. | 33,687 |
 | Exclude 2,194 works under the relevance rule | 31,493 |
 | Omit 94 works in clusters 41, 43 and 44 from the displayed map | 31,399 |
 

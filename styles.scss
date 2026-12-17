@@ -152,7 +152,7 @@ main table:not(.records) td:first-child { font-weight: 500; }
   .table-frame { background:linear-gradient(to left,#e3e3e3,transparent 10px) right / 100% 100% no-repeat; }
 }
 
-/* Full-window seed bibliography. Only the table body scrolls. */
+/* Full-window bibliographies. Only the table body scrolls. */
 .seed-page :is(.version, #title-block-header, footer.footer) { display:none; }
 .seed-page #quarto-content {
   display:block; width:100%; max-width:none; margin:0; padding:0;
@@ -174,62 +174,64 @@ main table:not(.records) td:first-child { font-weight: 500; }
   }
   .bibliography .table-frame { max-height:none; }
 }
-.records.seed-bibliography { min-width:0; margin:0; }
-.seed-bibliography th button:after { right:auto; margin-left:6px; }
-.seed-bibliography th[aria-sort="none"] button:not(:hover):not(:focus-visible):after { content:none; }
-.seed-bibliography th:first-child button, .seed-bibliography td:first-child { padding-left:12px; }
-.seed-bibliography th:last-child button, .seed-bibliography td:last-child { padding-right:12px; }
-.seed-bibliography th:first-child { width:16%; }
-.seed-bibliography th:nth-child(2) { width:58px; }
-.seed-bibliography th:nth-child(4) { width:24%; }
-.seed-bibliography th:last-child { width:175px; }
-.seed-bibliography td { padding:5px 7px; }
-.seed-bibliography td:nth-child(4) { color:#4e4e4e; }
-.seed-bibliography td a { color:inherit; text-decoration:none; font-weight:500; }
-.seed-bibliography td a:hover, .seed-bibliography td a:focus-visible { text-decoration:underline; }
-.seed-bibliography summary { color:inherit; font-size:inherit; text-decoration:none; }
-.seed-bibliography summary:hover { text-decoration:underline dotted; text-underline-offset:3px; }
-.seed-bibliography details[open] { margin:0; }
-.seed-bibliography details[open] summary { font-weight:600; }
-.seed-bibliography .meta { margin-top:.25rem; }
-.seed-bibliography .pill {
+.bibliography .records { min-width:0; margin:0; }
+.bibliography th button:after { right:auto; margin-left:6px; }
+.bibliography th[aria-sort="none"] button:not(:hover):not(:focus-visible):after { content:none; }
+.bibliography th:first-child button, .bibliography td:first-child { padding-left:12px; }
+.bibliography th:last-child button, .bibliography td:last-child { padding-right:12px; }
+.bibliography th:first-child { width:16%; }
+.bibliography th:nth-child(2) { width:58px; }
+.bibliography th:nth-child(4) { width:24%; }
+.bibliography th:last-child { width:175px; }
+.bibliography td { padding:5px 7px; }
+.bibliography td:nth-child(4) { color:#4e4e4e; }
+.bibliography td a { color:inherit; text-decoration:none; font-weight:500; }
+.bibliography td a:hover, .bibliography td a:focus-visible { text-decoration:underline; }
+.bibliography summary { color:inherit; font-size:inherit; text-decoration:none; }
+.bibliography summary:hover { text-decoration:underline dotted; text-underline-offset:3px; }
+.bibliography details[open] { margin:0; }
+.bibliography details[open] summary { font-weight:600; }
+.bibliography .meta { margin-top:.25rem; }
+.bibliography .pill {
   display:block; border-radius:999px; padding:2px 7px; text-align:center;
   font-weight:600; line-height:1.35; font-size:11px;
 }
-.seed-bibliography [data-badge="Design"] { background:#4527a0; color:#fff; }
-.seed-bibliography [data-badge="Agent"] { background:#e7e7e7; color:#292929; }
-.seed-bibliography .pill + .pill { margin-top:3px; }
-.seed-bibliography [data-badge="Style"] { background:#ff9800; color:#301800; }
+.bibliography [data-badge="Additional"] { background:#dedede; color:#252525; }
+.bibliography [data-badge="Shared"] { background:#f1f1f1; color:#444; }
+.bibliography [data-badge="Design"] { background:#4527a0; color:#fff; }
+.bibliography [data-badge="Agent"] { background:#e7e7e7; color:#292929; }
+.bibliography .pill + .pill { margin-top:3px; }
+.bibliography [data-badge="Style"] { background:#ff9800; color:#301800; }
 @media (max-width:740px) {
   .seed-tools { display:grid; grid-template-columns:1fr auto auto; gap:6px 10px; padding:8px; }
   .seed-tools .filters { display:contents; }
   .seed-tools input { grid-column:1/-1; max-width:none; }
   .seed-tools .filters select { width:100%; font-size:12px; }
-  .seed-bibliography th button:after { right:2px; margin:0; }
-  .seed-bibliography th:first-child button { padding-left:8px; }
-  .records.seed-bibliography { display:block; }
-  .seed-bibliography thead, .seed-bibliography tbody { display:block; }
-  .seed-bibliography thead { position:sticky; top:0; z-index:3; }
-  .seed-bibliography thead tr { display:flex; background:#f4f4f4; }
-  .records.seed-bibliography thead tr th { position:static; flex:1 0 auto; width:auto; box-shadow:none; white-space:nowrap; }
-  .seed-bibliography th button { font-size:11px; padding:7px 11px 7px 4px; }
-  .seed-bibliography tbody tr {
+  .bibliography th button:after { right:2px; margin:0; }
+  .bibliography th:first-child button { padding-left:8px; }
+  .bibliography .records { display:block; }
+  .bibliography thead, .bibliography tbody { display:block; }
+  .bibliography thead { position:sticky; top:0; z-index:3; }
+  .bibliography thead tr { display:flex; background:#f4f4f4; }
+  .bibliography .records thead tr th { position:static; flex:1 0 auto; width:auto; box-shadow:none; white-space:nowrap; }
+  .bibliography th button { font-size:11px; padding:7px 11px 7px 4px; }
+  .bibliography tbody tr {
     display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:start;
     padding:7px 8px; gap:3px 7px; border-bottom:1px solid #ddd;
   }
-  .seed-bibliography tbody tr:nth-child(even of :not([hidden])) { background:#f8f8f8; }
-  .records.seed-bibliography tbody tr td { position:static; background:none; padding:0; border:none; box-shadow:none; }
-  .seed-bibliography td:nth-child(3), .seed-bibliography td:nth-child(4) { grid-column:1/-1; }
-  .seed-bibliography td:last-child { grid-row:1; grid-column:3; }
-  .seed-bibliography .pill { font-size:10px; padding:2px 6px; max-width:46vw; text-wrap:balance; }
+  .bibliography tbody tr:nth-child(even of :not([hidden])) { background:#f8f8f8; }
+  .bibliography .records tbody tr td { position:static; background:none; padding:0; border:none; box-shadow:none; }
+  .bibliography td:nth-child(3), .bibliography td:nth-child(4) { grid-column:1/-1; }
+  .bibliography td:last-child { grid-row:1; grid-column:3; }
+  .bibliography .pill { font-size:10px; padding:2px 6px; max-width:46vw; text-wrap:balance; }
 }
 @media (max-width:370px) {
   .seed-tools { grid-template-columns:1fr auto; gap:6px; }
   .seed-tools input { grid-column:1; }
   .seed-tools output { grid-row:1; grid-column:2; text-align:right; }
   .seed-tools a { justify-self:end; }
-  .seed-bibliography th button { padding:7px 11px 7px 3px; }
-  .seed-bibliography .pill { max-width:37vw; }
+  .bibliography th button { padding:7px 11px 7px 3px; }
+  .bibliography .pill { max-width:37vw; }
 }
 @media print {
   .seed-tools { display:none; }

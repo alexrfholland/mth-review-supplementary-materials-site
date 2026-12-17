@@ -68,6 +68,8 @@ website:
             contents:
               - text: "Seeds"
                 href: appendices/seeds.qmd
+              - text: "Additional references"
+                href: appendices/additional-references.qmd
               - text: "Agent kinds"
                 href: appendices/agents.qmd
               - text: "Decision styles"
