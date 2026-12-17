@@ -182,9 +182,10 @@ main table:not(.records) td:first-child { font-weight: 500; }
 .seed-bibliography .meta { margin-top:.25rem; }
 .seed-bibliography .pill {
   display:block; border-radius:999px; padding:2px 7px; text-align:center;
-  font-weight:600; line-height:1.35; font-size:11px; color:#292929; background:#e7e7e7;
+  font-weight:600; line-height:1.35; font-size:11px;
 }
-.seed-bibliography tr[data-comparison="Design"] .pill { background:#393939; color:#fff; }
+.seed-bibliography tr[data-comparison="Design"] .pill { background:#4527a0; color:#fff; }
+.seed-bibliography tr[data-comparison="Agency"] .pill { background:#ff9800; color:#301800; }
 @media (min-width:992px) {
   .seed-page .version { display:none; }
 }
