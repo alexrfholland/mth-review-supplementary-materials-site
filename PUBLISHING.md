@@ -2,11 +2,12 @@
 
 This repository contains the Quarto source and public snapshots for the [supplementary materials](https://alexrfholland.github.io/mth-review-supplementary-materials-site/). The [interactive Atlas](https://more-than-human-participation-atlas.gigglycarp1.chatgpt.site/) has a separate release cycle.
 
-Edit the prose in `index.qmd` and `appendices/*.qmd`. Keep approved public fields in the UTF-8 CSV files under `data/`. The pre-render step runs `tables.py` to build the tables and filters. The cluster and policy pages draw on the same CSV. The site needs only Quarto and Python 3 with its standard library.
+Edit the prose in `index.qmd` and `appendices/*.qmd`. Keep approved public fields in the UTF-8 CSV files under `data/`. Run `python3 tables.py` before Quarto reads the project on a fresh checkout. Quarto checks that the table includes exist before it runs the pre-render hook. The hook refreshes those files on subsequent renders. The cluster and policy pages draw on the same CSV. The site needs only Quarto and Python 3 with its standard library.
 
 Run the complete build from the repository root.
 
 ```sh
+python3 tables.py
 quarto render .
 python3 check_site.py
 ```
