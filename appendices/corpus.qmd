@@ -34,7 +34,7 @@ We retained eligible articles, preprints and proceedings or conference papers. A
 A starting work can lead to a literature that has little connection with the other seeds. We used two tests together to identify these cases.
 
 1. Count [extended direct citation](network.qmd) links to corpus works beyond the starting works that retrieved the candidate and their citation sets.
-2. Find the highest cosine similarity of the candidate’s unadjusted text vector to the other seed vectors. Rank that score among works with vectors.
+2. Find the highest cosine similarity of the candidate’s unadjusted text vector to the vectors of seeds other than those that retrieved it. Rank that score among works with vectors.
 3. Flag the work only when it has **at most one** such link and its score falls **below the tenth percentile**. Exempt the 307 starting works in the pre-screen corpus and the 887 original design works. A missing vector leaves the second test unanswered.
 
 ## Sensitivity

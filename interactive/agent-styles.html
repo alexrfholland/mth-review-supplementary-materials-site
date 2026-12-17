@@ -27,6 +27,9 @@ h1{font-size:24px;margin:0 0 6px}
 .key{display:flex;gap:14px;align-items:center;font-size:12.5px;color:var(--muted)}
 .chip i{font-style:normal;color:var(--muted);font-size:11px;margin-left:3px}
 .sub{font-size:12.5px;margin:8px 0 3px;color:var(--muted)}
+.key[hidden]{display:none}
+.grp.cert{flex-wrap:wrap;row-gap:2px}
+.hint{flex-basis:100%;font-size:11.5px;color:var(--muted);font-style:italic}
 .none{color:var(--muted);font-size:12.5px}
 .note{color:var(--muted);font-size:12.5px;margin-top:22px;max-width:900px}
 </style></head><body><main>
@@ -40,15 +43,16 @@ h1{font-size:24px;margin:0 0 6px}
 <label><input type="radio" name="w" value="cluster"> Cluster</label>
 <label><input type="radio" name="w" value="policy"> Cluster × policy</label>
 <label><input type="checkbox" id="y20"> Attention from 2020 only</label></div>
-<div class="grp"><span class="t">Bar</span>
-<input type="range" id="bar" min="1" max="10" step="0.5" value="1.5"> <span id="barv"></span></div>
+<div class="grp cert"><span class="t">Certainty</span>
+<input type="range" id="bar" min="1" max="10" step="0.5" value="1.5"> <span id="barv"></span>
+<em class="hint">The low end of each lift's likely range (95%, chance only). A pair shows when this low end reaches the slider value.</em></div>
 <label><input type="checkbox" id="min10" checked> At least 10 papers</label>
 <div class="grp"><span class="t">Compare with</span>
 <label><input type="checkbox" class="sub" value="seeds"> Seeds only (design + agent and decision style seeds, 305)</label>
 <label><input type="checkbox" class="sub" value="design_zotero"> Design seeds + handpicked Zotero (910)</label>
 <label><input type="checkbox" class="sub" value="design_snowball"> Design pattern: the snowball from the design seeds (2,890)</label></div>
 </div>
-<p class="key"><span class="chip">also in the subset</span><span class="chip nd">not in the subset</span><span class="chip do">subset only</span></p>
+<p class="key" id="key" hidden><span class="chip" id="k1"></span><span class="chip nd" id="k2"></span><span class="chip do" id="k3"></span></p>
 <p class="sum" id="sum"></p>
 <div class="grid" id="grid"></div>
 <p class="note">Method: 31,399 atlas papers on the 61-cluster map; subsets: the seeds (the 305 design and agent and decision style seed papers found on the map), the design seeds + handpicked Zotero corpus (910), and the design pattern (2,890 papers snowballed from the design seeds, the more-than-human design lens). Ticking one unticks the others; with none ticked the page shows the whole atlas alone. Tags are confirmed agent kind and decision style tags. Lift = papers with both tags ÷ (papers with the agent kind × papers with the decision style ÷ papers in the set), worked out inside the chosen set. Low-end lift = lift × (lower limit of the exact 95% Poisson interval for the papers with both tags ÷ that number); under weighting, the effective number of papers, (sum of weights)² ÷ sum of squared weights, is used. It covers chance only. A decision style is listed when its low-end lift is at least the slider value (and, if ticked, at least 10 papers carry both tags). "Cluster" counts each paper by its cluster's attention per paper, half from academic citations and half from policy. "Attention from 2020 only" counts only citations and policy documents dated 2020 or later; it has no effect with no weighting. "Cluster × policy" uses the cluster's policy attention only: the Overton policy documents citing the cluster's papers, each counted as 1 + its own citations. Complexity, space and time come from the coding of the 350 unweighted pairs (16 Dec 2026, AI-coded, agreed bands, not yet reviewed); other pairs show as "not coded". * marks the 12 human-only decision styles, which only humans and humans with other species and places can take.</p>
@@ -84,7 +88,8 @@ function draw(){
  document.getElementById('grid').innerHTML=ks.map(([k,l])=>{tot+=l.length; if(l.length)with_++;
   return `<section class="card"><h2>${esc(NAME[k]||k)}</h2><div class="n">${l.length} decision style${l.length==1?'':'s'}</div>`+
   (l.length?`<div class="chips">${l.map(x=>chip(x,x[0])).join('')}</div>`:`<div class="none">none at this bar</div>`)+`</section>`}).join('');
- document.getElementById('barv').textContent='low-end lift ≥ '+b.toFixed(1);
+ const kk=document.getElementById('key'); kk.hidden=!ds; if(ds){document.getElementById('k1').textContent='also in '+LAB[ds]; document.getElementById('k2').textContent='not in '+LAB[ds]; document.getElementById('k3').textContent='only in '+LAB[ds];}
+ document.getElementById('barv').textContent='≥ '+b.toFixed(1);
  document.getElementById('sum').textContent=`Whole atlas, ${w0=='none'?'no weighting':w0=='cluster'?'weighted by cluster attention':'weighted by cluster × policy'}${w0!='none'&&y20?' (attention from 2020 on)':''}: ${tot} pairs across ${with_} ${gb=='kind'?'of 18 agent kinds':'groups'}; ${ds?'red ones do not pass in '+LAB[ds]+' at the same settings':'tick a subset to compare'}, dashed ones pass only in the subset (numbers then are the subset's). Pairs are sorted by low-end lift; each chip shows the lift, then the papers with both tags.`;
 }
 document.querySelectorAll('input.sub').forEach(i=>i.addEventListener('change',()=>{if(i.checked)document.querySelectorAll('input.sub').forEach(j=>{if(j!==i)j.checked=false})}));

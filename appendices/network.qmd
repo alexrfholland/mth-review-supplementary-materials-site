@@ -2,7 +2,7 @@
 title: "Extended direct citation and text similarity"
 ---
 
-The [screened corpus](corpus.qmd) contains 31,493 works. Two works can belong to the same literature even if neither cites the other. We retain works outside the corpus when they connect at least two of its members. This is the extended direct citation construction in protocol B1 ([Ahlgren et al., 2020](https://doi.org/10.1162/qss_a_00027)).
+The [screened corpus](corpus.qmd) contains 31,493 works. Two works can belong to the same literature even if neither cites the other. We retain works outside the corpus when they connect at least two of its members. This follows the extended direct citation construction of [Ahlgren et al. (2020)](https://doi.org/10.1162/qss_a_00027).
 
 ## 1. Build the citation links
 
@@ -16,7 +16,7 @@ Thus, if two corpus works cite the same outside paper, the path runs through tha
 
 ## 2. Add semantic neighbours
 
-Protocol B2 encodes titles and available abstracts with Qwen3-Embedding-8B ([Zhang et al., 2025](https://arxiv.org/abs/2506.05176)). For the network we apply a fixed least-squares concept erasure transformation to reduce the signal of document type ([Belrose et al., 2023](https://arxiv.org/abs/2306.03819)).
+We encode titles and available abstracts with Qwen3-Embedding-8B ([Zhang et al., 2025](https://arxiv.org/abs/2506.05176)). For the network we apply a fixed least-squares concept erasure transformation to reduce the signal of document type ([Belrose et al., 2023](https://arxiv.org/abs/2306.03819)).
 
 For each work with a vector, select its ten nearest corpus neighbours by cosine similarity. Set negative similarities to zero. Works without a vector retain their citation links.
 
@@ -24,7 +24,7 @@ For each work with a vector, select its ten nearest corpus neighbours by cosine 
 
 Normalise each layer separately. Divide each corpus work’s outgoing weights by their sum and add the two directions for each pair. Outside works contribute no outgoing weight of their own. This limits the influence of long reference lists ([Waltman et al., 2020](https://doi.org/10.1162/qss_a_00035)).
 
-For example, work A has four citation neighbours and B has ten. Their link receives 1/4 + 1/10 = 0.35. A link from A to an outside work receives only 1/4. For each distinct link, combine **0.9 × citation weight + 0.1 × semantic weight**. A missing layer contributes zero. The A–B link would therefore carry 0.315 if it had no semantic contribution.
+For example, work A has four citation neighbours and B has ten. Their link receives 1/4 + 1/10 = 0.35. A link from A to an outside work receives only 1/4. For each distinct link, combine **0.9 × citation weight + 0.1 × semantic weight**. A missing layer contributes zero. The link between A and B would therefore carry 0.315 if it had no semantic contribution.
 
 ## 4. Check the network {#run}
 

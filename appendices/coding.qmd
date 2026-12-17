@@ -21,7 +21,7 @@ The original inventories contained 45 design works and 320 agency works. Two occ
 
 1. Compare published accounts of who can act and what counts as a choice. For each potential agent, record which taxonomies recognise it, exclude it or leave its status open.
 2. Use best-fit framework synthesis to compare the accounts with the provisional categories and describe cases the categories miss ([Carroll, Booth and Cooper, 2011](https://doi.org/10.1186/1471-2288-11-29), [Carroll et al., 2013](https://doi.org/10.1186/1471-2288-13-37)).
-3. Describe what settles the choice. In **assessment** an agent weighs what it registers. In **variation** it generates, tries or retains alternatives. In **interaction** agents influence one another’s choices.
+3. Group the styles by how agents come to commit to one course of action among several. In *assessment*, an agent assesses the options that it registers. In *variation*, agents generate or retain alternatives, and outcomes select among them. In *interaction*, agents reach a commitment with others.
 4. Write a definition and two further search formulations for each of [18 agent kinds](agents.qmd) and [59 decision styles](styles.qmd). Group the styles into 11 families. Keep separate the test of a style and the language used to retrieve a passage.
 
 ## 3. Code the texts {#coding}
@@ -32,7 +32,7 @@ We used [semantic matching](scoring.qmd) to locate relevant text. Similarity can
 
 ## 4. Compare design methods {#methods}
 
-Two coders read the abstract or opening and selected passages for the strongest agent and style matches in each design work. They assigned one or two principal methods, identified the agents, recorded the styles evident in the passages and assessed whether the method supported, overrode or overlooked the agent’s choices.
+Four AI coders, two for each half of the sample, tagged each design work from a reading pack. Each pack held the work's abstract or opening, its five highest-scoring agent kinds and eight highest-scoring decision styles, and the passage that scored highest for each. Coders judged from the pack alone. They assigned one or two principal method groups, named the agents the work had in mind and recorded the decision styles that the passages showed. They then judged whether the methods supported the agents' own decision styles, undermined them or ignored them. Both coders of each half gave every work the same principal group.
 
 | Whose decision? | Example of the distinction |
 |:---|:---|

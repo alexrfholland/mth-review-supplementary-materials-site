@@ -30,6 +30,6 @@ The analysis of 6 December used Qwen3-Embedding-8B, Harrier 27B and Nemotron 3.5
 
 ## 3. Check the interpretation
 
-The source run recorded scores from all three models for 27,428 of 31,493 works. The number of available models therefore varies. The [cluster table](clusters.qmd) displays up to five leading tags of each type that reach 5% of a cluster’s works. A low share can reflect text coverage as well as subject matter.
+The run scored 31,111 map works. Qwen3-Embedding-8B covered 27,428 of them, so the tags of the remaining works rest on the other two embedding models. The [cluster table](clusters.qmd) displays up to five leading tags of each type that reach 5% of a cluster’s works. A low share can reflect text coverage as well as subject matter.
 
-A work can describe formal analysis by scientists studying animals. Its tags can point to animals and formal analysis even when the scientists make the choice. We retained that distinction in the [scale protocol](scales.qmd#how-we-assigned-the-bands).
+A work can describe *formal analysis* by scientists studying animals. Its tags can point to animals and *formal analysis* even when the scientists make the choice. We retained that distinction in the [scale protocol](scales.qmd#how-we-assigned-the-bands).

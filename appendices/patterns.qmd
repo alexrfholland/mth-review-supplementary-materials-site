@@ -15,25 +15,41 @@ The direct roots come from the [citation search](corpus.qmd). A work can occur o
 
 ## 2. Draw the outlines in Figure 2
 
-Compute the reference shares across the source layout, before the three cluster exclusions. Count distinct directed links within that layout and remove self-links. Apply the same test to each cluster.
+We compare each cluster with the visible Atlas as a whole. We count each directed citation between two visible works once and leave out citations from a work to itself.
 
 | Test | Numerator within the cluster | Denominator | Minimum |
 |:---|:---|:---|:---|
-| Works | Design works | All works | At least 10 and a share of at least 2,890 / 31,493 (9.18%) |
-| Citations | Citations going to design works | All outgoing citations to works in the layout | At least 10 and a share of at least 27,416 / 283,259 (9.68%) |
+| Works | Design works | All works | At least 10 and a share of at least 2,890 in 31,399 (9.20%) |
+| Citations | Citations going to design works | All citations to visible works | At least 10 and a share of at least 27,396 in 282,853 (9.69%) |
 
-[Fifteen clusters](clusters.html?design_threshold=Works+and+citations) pass both tests. [Six](clusters.html?design_threshold=Citations+only) pass only the citation test, which gives them dotted outlines. The [cluster CSV](../data/clusters.csv) includes both citation counts. The calculation of distance from human goals remains provisional while we review which time and complexity ratings belong to each pair.
+Cluster 17, for example, holds 191 design works among 814 (23.46%) and directs 1,797 of its 7,013 citations (25.62%) to design works. It passes both tests and receives a solid outline.
 
-## 3. Screen policy documents {#policy}
+[Fifteen clusters](clusters.html?design_threshold=Works+and+citations) pass both tests. [Six](clusters.html?design_threshold=Citations+only) pass only the citation test, which gives them dotted outlines. The [cluster CSV](../data/clusters.csv) includes both citation counts. [Section 3](#colour) explains the colours.
+
+## 3. Colour the clusters in Figure 2 {#colour}
+
+Figure 2 colours each cluster by the goals of the agents and decision styles that its works discuss together. We test every pairing of an agent kind with a decision style inside each cluster, using the [6 December tags](scoring.qmd) and works from all years. Pairings that earlier comparisons restricted to humans take part as well.
+
+1. For a cluster with *N* works, let *a* works carry the agent tag, *b* the style tag and *n* both. Lift equals *nN* / (*ab*). Multiply lift by the lower limit of the exact two-sided 95% Poisson interval for *n*, divided by *n*. A pairing qualifies when *n* reaches 10 and this lower limit reaches 1.5. These are counts of works without policy weights.
+2. Give each qualifying pairing its [goal ratings](scales.qmd) and a weight of *n*. A work can support several pairings.
+3. Score time as short −1, middle 0 and long +1, and complexity as simple −2, anticipatory −1 and representational 0. Average both scores across the cluster's pairings, weighted by *n*. Opposite time ratings can cancel.
+4. Read the colour from the two averages on a continuous surface built from [ColorBrewer](https://colorbrewer2.org/) palettes. White at the top centre marks middle time and representational goals, which we take as the human reference.
+5. Lighten clusters whose pairings concentrate at middle space. If *m* is the share of a cluster's pairing weight rated middle in space, mix its colour towards white by 0.75 × *m*^3.6^. Small and large ratings have the same effect.
+
+For this figure we provisionally rate *representation and guardianship* at middle time with representational goals, and every pairing with proposed superintelligence as representational. We leave out *formal analysis* by individual animals. Of 582 qualifying combinations of cluster and pairing, 10 lack ratings and we exclude one. The remaining 571 colour 48 clusters. The other 13 clusters have no qualifying pairing and appear grey.
+
+Cluster 17 shows how the rule works. Four qualifying pairings account for 81 matches in 46 distinct works. All four have middle space, middle time and anticipatory goals, so the cluster takes a very pale colour.
+
+## 4. Screen policy documents {#policy}
 
 We used Overton to trace policy documents that cite research in the Atlas ([Szomszor and Adie, 2022](https://doi.org/10.1162/qss_a_00204)). The 1 December screen starts with 91,231 documents. Restricting the records to the Publication series and English leaves 55,402. Of these, 79 cite no eligible mapped work and 35,851 cite only one. The remaining 19,472 cite at least two distinct eligible map DOIs.
 
 Count each policy document once in every cluster it cites. Divide by the cluster’s visible work count and multiply by 100. This gives [policy uptake](policy.qmd). A document can appear in several clusters. The [lift weights](lift.qmd#weighting) use a separate count of links between documents and individual works.
 
-## 4. Distinguish the map selections
+## 5. Distinguish the map selections
 
 The [earlier policy map](../media/policy-map.jpg) places 475 of 504 documents. The [live Atlas](../live.qmd) offers 423 curated documents and places 403. Its policy bubbles show this selection. The shading uses the broader policy screen. Positions can move with the linked regions as readers adjust the layout.
 
-## 5. Compare periods
+## 6. Compare periods
 
-For a cluster’s share of research attention, divide its work count in a period by the Atlas work count in that period. For comparisons between 2010–2014 and 2020–2024, recalculate the baseline in each window. This allows for growth in the literature ([Bornmann, Haunschild and Mutz, 2021](https://doi.org/10.1057/s41599-021-00903-w)). The final comparison of trends by goal scale still depends on the ratings used in Figure 2.
+For a cluster’s share of research attention, divide its work count in a period by the Atlas work count in that period. For comparisons between 2010 to 2014 and 2020 to 2024, recalculate the baseline in each period. This allows for growth in the literature ([Bornmann, Haunschild and Mutz, 2021](https://doi.org/10.1057/s41599-021-00903-w)). The final comparison of trends by goal scale still depends on the ratings used in Figure 2.

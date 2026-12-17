@@ -22,7 +22,7 @@ We examined large clusters by comparing citation densities within and between gr
 
 We compared distinctive terms in titles and abstracts with two rankings of central works. One ranks similarity to the mean text vector. The other uses extended citation weights. Each supplies up to ten works ([Glänzel and Thijs, 2017](https://doi.org/10.1007/s11192-017-2301-6)). Their differences can reveal a shared vocabulary across works that seldom cite one another.
 
-Models proposed and reviewed labels using those rankings, the parent group and the neighbouring topics in the classification. The [cluster catalogue](clusters.qmd) preserves 44 Atlas descriptions and distinguishes 17 proposed descriptions drawn from cluster readings. The sequence of decisions for individual subdivisions still needs reconciliation with the final membership lists.
+Claude Opus agents proposed names for groups, clusters and topics from those rankings, the parent group and the neighbouring topics. Three further Opus agents reviewed the names in one pass. On 26 November 2026 we renamed the 44 clusters under one naming rule, with Opus proposals and one Opus review. The [cluster catalogue](clusters.qmd) preserves 44 Atlas descriptions and distinguishes 17 proposed descriptions drawn from cluster readings. The sequence of decisions for individual subdivisions still needs reconciliation with the final membership lists.
 
 ## 3. Place the works {#layout}
 

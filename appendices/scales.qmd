@@ -2,6 +2,7 @@
 title: "Scales of goals"
 ---
 
+These bands form Table 1 of the article.
 The bands describe the goal that an agent pursues through a particular style. An action can take seconds and draw on experience accumulated over years. Its consequences may endure even longer. The temporal rating concerns the memory and future that inform the choice.
 
 ## Spatial scale
@@ -63,10 +64,10 @@ To what extent does the agent represent the future it seeks?
 
 ## How we assigned the bands
 
-Three independent AI coders rated each pair and recorded confidence and a reason on each scale. A fourth compared the original 350 sets of ratings. All three agreed on 305 spatial ratings, 283 temporal ratings and 299 complexity ratings. Fleiss’ kappa was 0.85, 0.81 and 0.85 respectively. These figures describe the first round only.
+Three Claude Opus agents rated each pair independently, without seeing earlier ratings, and recorded a confidence and a one-sentence reason on each scale. A fourth agent compared the 350 original sets of ratings and recorded an adjudicated rating. All three agreed on 305 spatial ratings, 283 temporal ratings and 299 complexity ratings. Fleiss’ kappa was 0.85, 0.81 and 0.85 respectively. These figures describe the first round only.
 
-Review of the first round changed 18 records. Further rounds added 37 and 43 pairs. We excluded formal analysis by individual animals from the scale calculations because the available studies support that interpretation for the researchers. This leaves 429 rated pairs.
+Review of the first round changed 18 records. Further rounds added 37 and 43 pairs. We excluded *formal analysis* by individual animals from the scale calculations because the available studies support that interpretation for the researchers. This leaves 429 rated pairs.
 
-For voting and averaging by families and social groups we assign middle time to allow for knowledge accumulated over a lifetime. The time horizon of representation and guardianship and the ratings for proposed superintelligence remain under review.
+We assign middle time to *voting and averaging* by families and social groups, because group members can draw on knowledge accumulated within their lifetimes when they choose routes. We also assign middle time to *veto and consent*, *resistance* and *state-dependent choice* by individual animals. The time horizon of *representation and guardianship* and the ratings for proposed superintelligence remain under review.
 
 [Compare the rated pairs](pairs.qmd)

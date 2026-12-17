@@ -19,7 +19,7 @@ title: "Appendix A. Protocols and tables"
 | Figure | Construction | What to check |
 |:---|:---|:---|
 | [1. Atlas](../media/atlas.jpg) | [Network weights](network.qmd) and [Layout C](mapping.qmd#layout) | The displayed map omits 94 works across three clusters. |
-| [2. Design pattern](patterns.qmd){#design-pattern} | [Work and citation thresholds](patterns.qmd#design) | The review follows 2,890 works. The live design selection contains 3,527. |
-| [3. Agent and style pairs](lift.qmd){#pair-method} | [Policy-weighted lift](lift.qmd#weighting) and [goal ratings](scales.qmd) | The design and Atlas estimates have different denominators. |
+| [2. Design pattern and goals](patterns.qmd){#design-pattern} | [Work and citation thresholds](patterns.qmd#design) and [cluster colours](patterns.qmd#colour) | The colours count pairings inside each cluster without policy weights. The review follows 2,890 works. The live design selection contains 3,527. |
+| [3. Agent and style pairs](lift.qmd){#pair-method} | [Policy-weighted lift](lift.qmd#weighting) and [goal ratings](scales.qmd) | Filled circles use lift within the 2,890 design works and outlines use lift across the Atlas. Both weight works by policy attention. |
 
 The [earlier top-five comparison](earlier-ranks.qmd) preserves the frequency ranking used on 15 December. The current pair table ranks by the lower limit of lift.

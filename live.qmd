@@ -18,7 +18,7 @@ Each dot represents one research work. Start with the same 31,399 works, then ch
 
 The live **More-than-human design** selection contains 3,527 works. For the review we followed the design seed routes to 2,890 works. The [design protocol](appendices/patterns.qmd) separates the two. The live boundaries use region-level prevalence. The [pair table](appendices/pairs.qmd) measures joint tags on individual works.
 
-For example, [cells and microbes with gradient tracking](appendices/pairs.html?kind=Cells+and+microbes&style=Gradient+tracking) occur together in 474 works. Compare the [definition](appendices/styles.html?find=Gradient+tracking) with the cases. A paper can discuss both concepts while attributing the decision to a different agent.
+For example, [cells and microbes with *gradient tracking*](appendices/pairs.html?kind=Cells+and+microbes&style=Gradient+tracking) occur together in 474 works. Compare the [definition](appendices/styles.html?find=Gradient+tracking) with the cases. A paper can discuss both concepts while attributing the decision to a different agent.
 
 ### Model data
 

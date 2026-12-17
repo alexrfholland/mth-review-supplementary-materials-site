@@ -30,7 +30,7 @@ Let *N* be the sum of all work weights, *A* the sum for the agent kind, *S* the 
 |:---|---:|---:|
 | All works (*N*) | 31,399 | 2,917,635.00 |
 | Cells and microbes (*A*) | 1,009 | 7,873.29 |
-| Gradient tracking (*S*) | 843 | 5,803.14 |
+| *Gradient tracking* (*S*) | 843 | 5,803.14 |
 | [Both tags](pairs.html?kind=Cells+and+microbes&style=Gradient+tracking) (*B*) | 474 | 3,332.01 |
 
 The expected joint weight is about 15.66. The observed weight gives **lift 212.77**, with a lower limit of **179.03**. This high ratio describes how the literature and policy weights concentrate the two tags. To attribute the decision to a cell or microbe, inspect the cases themselves.
@@ -50,6 +50,6 @@ A pair passes when **at least 10 distinct works** carry both tags and the **lowe
 | Pass in the Atlas alone | 356 |
 | Below both thresholds | 47 |
 
-The filled circles represent 26 design matches, with area proportional to design lift. The outlines use Atlas lift. Paler outlines indicate weaker support. Time and complexity come from the [goal ratings](scales.qmd). The 17 December corrections to the ratings can place a pair differently from the trial illustration.
+The filled circles represent 26 design matches, with area proportional to design lift. The outlines use Atlas lift. Paler outlines indicate weaker support. Each circle takes the colour of the broad group that holds its main cluster, the cluster with the most works carrying both tags. Time and complexity come from the [goal ratings](scales.qmd). The 17 December corrections to the ratings can place a pair differently from the trial illustration.
 
 We checked both estimates and lower limits for all 429 pairs by recomputing them from the saved work memberships, tags and weights. All counts matched, and each estimate agreed to the precision of the four-decimal export. The [15 December ranking](earlier-ranks.qmd) used shares of combinations and a different set of eligible styles.
