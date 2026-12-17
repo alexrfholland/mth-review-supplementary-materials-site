@@ -5,7 +5,7 @@ import json
 import re
 from html import escape as esc
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.parse import unquote, urlencode
 
 out = Path("appendices/_tables")
 out.mkdir(exist_ok=True)
@@ -54,14 +54,22 @@ def table(name, headers, filters, render, label, rows=None):
         search = 'Search the bibliography' if name == 'seed-bibliography' else 'Search Zotero references'
         keys = {key for r in records for key in r['comparison'].split()}
         options = {key: text for key, text in badge_names.items() if key in keys}
+        all_works = 'All works'
+        bookmarks = {}
+        if name == 'additional-references':
+            all_works = 'All Zotero works'
+            options.pop('Zotero')
+            # Preserve links to the two original corpus counts without adding badges.
+            bookmarks = {'Additional': 'Added to the search from Zotero', 'Shared': 'In the search including seeds'}
         if any({'Agent', 'Style'} <= set(r['comparison'].split()) for r in records):
             options['Both'] = 'Both taxonomies'
         body = [
             f'<section class="catalogue bibliography" aria-label="{esc(label)}">',
             '<div class="seed-tools"><form class="filters" hidden>',
             f'<input name="find" type="search" aria-label="{search}" placeholder="{search}">',
-            f'<select name="comparison" aria-label="Filter by {headers[-1].lower()}"><option value="">All works</option>',
+            f'<select name="comparison" aria-label="Filter by {headers[-1].lower()}"><option value="">{all_works}</option>',
             *(f'<option value="{key}">{esc(text)}</option>' for key, text in options.items()),
+            *(f'<option hidden value="{key}">{esc(text)}</option>' for key, text in bookmarks.items()),
             '</select></form>',
             f'<output aria-live="polite">{len(records)} works</output>',
             f'<a href="../data/{filename}.csv" download>CSV ↓</a></div>',
@@ -105,7 +113,7 @@ def table(name, headers, filters, render, label, rows=None):
 
 
 # F1 report table. Keep the full attribution and DOI searchable without extra columns.
-badge_names = {'Additional': 'added from Zotero', 'Shared': 'also in citation search',
+badge_names = {'Zotero': 'Zotero', 'Snowball': 'Atlas via seed snowballing',
                'Design': 'design seed', 'Agent': 'agent taxonomy', 'Style': 'decision-style taxonomy'}
 badge_keys = {badge: key for key, badge in badge_names.items()}
 
@@ -118,7 +126,7 @@ def bibliography_row(r):
         assert r['url'].startswith('https://')
         title = f'<a href="{esc(r["url"])}">{title}</a>'
     badges = ' '.join(f'<span class="pill" data-badge="{key}">{badge_names[key]}</span>'
-                      for key in r['comparison'].split())
+                      for key in r['comparison'].split() if key in badge_names)
     return [authors, esc(r['year']), title, esc(r['publication']), badges]
 
 
@@ -126,6 +134,11 @@ def bibliography_table(name, column, label):
     rows = read(name)
     for row in rows:
         row['comparison'] = ' '.join(badge_keys[tag] for tag in row['classification'].split('; '))
+    if name == 'additional-references':
+        roots = {unquote(r['doi']).lower() for r in read('seeds') if r['search'] and r['doi']}
+        for row in rows:
+            included = row['doi'].lower() in roots or 'Snowball' in row['comparison'].split()
+            row['comparison'] += ' Shared' if included else ' Additional'
     table(name, ['Authors', 'Year', 'Title', 'Publication', column],
           {'comparison': column}, bibliography_row, label, rows)
 

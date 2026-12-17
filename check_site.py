@@ -68,16 +68,24 @@ refs = data['additional-references']
 assert list(refs[0]) == list(bib[0])
 assert len({r['title'] for r in refs}) == len(refs)
 assert len({r['doi'] for r in refs if r['doi']}) == sum(bool(r['doi']) for r in refs) == 870
-routes = {'Additional': 'added from Zotero', 'Shared': 'also in citation search'}
+routes = {'Zotero': 'Zotero', 'Snowball': 'Atlas via seed snowballing'}
+roots = {unquote(r['doi']).lower() for r in data['seeds'] if r['search'] and r['doi']}
+snowballed = set()
 seed_labels = {r['doi'].lower(): r['classification'] for r in bib if r['doi']}
 for r in refs:
     assert all(r[k] for k in ('authors','attribution','year','title','publication','classification'))
     assert r['year'].isdigit() and (unquote(r['url']) == 'https://doi.org/' + r['doi'] if r['doi'] else not r['url'])
-    route, _, other = r['classification'].partition('; ')
-    assert route in routes.values() and other == seed_labels.get(r['doi'].lower(), '')
-assert sum(r['classification'] == routes['Additional'] for r in refs) == 528
-assert sum(r['classification'].startswith(routes['Shared']) for r in refs) == 359
-assert sum('; ' in r['classification'] for r in refs) == 5
+    badges = r['classification'].split('; ')
+    assert badges.pop(0) == routes['Zotero']
+    if badges and badges[0] == routes['Snowball']:
+        assert r['doi']
+        snowballed.add(r['doi'])
+        badges.pop(0)
+    assert '; '.join(badges) == seed_labels.get(r['doi'], '')
+assert len(snowballed) == 353
+assert len({r['doi'] for r in refs} & roots - snowballed) == 6
+assert sum(r['doi'] not in roots | snowballed for r in refs) == 528
+assert sum(r['doi'] in seed_labels for r in refs) == 5
 pairs = data['pairs']
 assert len({(r['kind'],r['style']) for r in pairs}) == len(pairs)
 assert sum(r['atlas']=='Pass' for r in pairs) == 381

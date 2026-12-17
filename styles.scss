@@ -196,8 +196,8 @@ main table:not(.records) td:first-child { font-weight: 500; }
   display:block; border-radius:999px; padding:2px 7px; text-align:center;
   font-weight:600; line-height:1.35; font-size:11px;
 }
-.bibliography [data-badge="Additional"] { background:#dedede; color:#252525; }
-.bibliography [data-badge="Shared"] { background:#f1f1f1; color:#444; }
+.bibliography [data-badge="Snowball"] { background:#dedede; color:#252525; }
+.bibliography [data-badge="Zotero"] { background:#f1f1f1; color:#444; }
 .bibliography [data-badge="Design"] { background:#4527a0; color:#fff; }
 .bibliography [data-badge="Agent"] { background:#e7e7e7; color:#292929; }
 .bibliography .pill + .pill { margin-top:3px; }
