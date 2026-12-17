@@ -4,7 +4,7 @@ title: "Decision styles by agent"
 
 [Top five per agent · 90](pairs.html?leaders=Top+five) · [Atlas threshold · 381](pairs.html?atlas=Pass) · [Design threshold · 26](pairs.html?design=Pass) · [All rated pairs · 429](pairs.qmd)
 
-**n** counts works with both tags. Bold lift values pass the threshold. We rank styles by the lower limit of Atlas lift. Co-occurrence alone leaves open who makes the decision. [Lift protocol](lift.qmd) · [Scales of goals](scales.qmd) · [Earlier ranking](earlier-ranks.qmd)
+**n** counts works with both tags. Bold lift values pass the threshold. We rank styles by the lower limit of Atlas lift. Co-occurrence alone leaves open who makes the decision. [Lift protocol](lift.qmd) · [Interactive version](../agent-styles.qmd) · [Scales of goals](scales.qmd) · [Earlier ranking](earlier-ranks.qmd)
 
 {{< include _tables/pairs.md >}}
 

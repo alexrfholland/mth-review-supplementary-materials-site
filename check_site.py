@@ -12,8 +12,16 @@ for filename, expected in json.loads(Path('appendices/_tables/manifest.json').re
 root = Path('_site').resolve()
 counts = {'agents': 18, 'styles': 59, 'seeds': 394, 'pairs': 429, 'earlier-ranks': 90,
           'clusters': 61, 's1': 18, 's2': 93, 's3': 2}
-pages = {'index.html','live.html'} | {'appendices/' + k + '.html' for k in (*counts, 'flow', 'scales', 'protocol', 'policy', 'coding', 'corpus', 'network', 'mapping', 'scoring', 'patterns', 'lift', 'flows')}
-assert pages == {str(p.relative_to(root)) for p in root.rglob('*.html')}
+pages = {'index.html','live.html','agent-styles.html','style-trends.html'} | {'appendices/' + k + '.html' for k in (*counts, 'flow', 'scales', 'protocol', 'policy', 'coding', 'corpus', 'network', 'mapping', 'scoring', 'patterns', 'lift', 'flows')}
+apps = {'interactive/agent-styles.html','interactive/style-trends.html'}
+assert pages | apps == {p.relative_to(root).as_posix() for p in root.rglob('*.html')}
+for filename, expected in json.loads(Path('interactive/manifest.json').read_text()).items():
+    assert sha256(Path(filename).read_bytes()).hexdigest() == expected, f"Rebuild the interactive data with interactive.py for {filename}"
+    if filename.startswith('interactive/'):
+        assert (root / filename).read_bytes() == Path(filename).read_bytes(), filename
+app = json.loads((root / 'interactive/agent-styles.json').read_text(encoding='utf-8'))
+assert len(app['kinds']) == 18 and len(app['data']) == 20 and len(app['grp']) == 59, 'interactive data'
+assert sum(x[5] >= 1.5 and x[3] >= 10 for v in app['data']['atlas|none'].values() for x in v) == 293
 assert {x.stem for x in root.rglob('*.csv')} == set(counts)
 data = {}
 for name, expected in counts.items():
@@ -78,7 +86,7 @@ for page in sorted(pages):
     doc.feed(html)
     if path.stem in counts or path.stem=='policy':
         assert doc.n == counts.get(path.stem, 61), (path.name,doc.n)
-for path in [*docs, *root.rglob('*.csv'), root / 'search.json']:
+for path in [*docs, *(root / p for p in apps), *root.rglob('*.csv'), root / 'search.json']:
     assert not re.search(r'file:/{2}|/(?:Users|home)/[\w.~-]+/|_scratch/|zotero://|\.sqlite\b|\bTODO\b',path.read_text(encoding='utf-8'),re.I), path
 for path, doc in docs.items():
     for link in doc.refs:

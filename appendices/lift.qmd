@@ -4,7 +4,7 @@ title: "Lift for agent kinds and decision styles"
 
 **Question.** Within a particular body of work, how much more often do we find an agent kind and a decision style together than we would expect from the frequency of each tag?
 
-[All 429 rated pairs](pairs.qmd) · [Top five for each kind](pairs.html?leaders=Top+five) · [26 design matches](pairs.html?design=Pass) · [CSV](../data/pairs.csv)
+[All 429 rated pairs](pairs.qmd) · [Interactive pairs](../agent-styles.qmd) · [Trends](../style-trends.qmd) · [Top five for each kind](pairs.html?leaders=Top+five) · [26 design matches](pairs.html?design=Pass) · [CSV](../data/pairs.csv)
 
 ## 1. Fix the set and tags
 

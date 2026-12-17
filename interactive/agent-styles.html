@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decision styles of each agent kind</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f1d1a;--muted:#6b665e;--line:#e3dfd6;--chip:#f1eee7;--acc:#2f6b4f}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1a18;--fg:#ece8e0;--muted:#a39d92;--line:#3a3732;--chip:#2a2825;--acc:#7cc4a0}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:24px;margin:0 0 6px}
+.lead{color:var(--muted);max-width:760px;margin:0 0 18px}
+.ctl{display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:18px}
+.ctl label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.ctl .grp{display:flex;gap:12px;align-items:center}
+.ctl .t{color:var(--muted);font-size:13px}
+.sum{color:var(--muted);font-size:13px;margin:-6px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card h2{font-size:15px;margin:0 0 2px}
+.card .n{color:var(--muted);font-size:12.5px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{background:var(--chip);border-radius:6px;padding:2px 7px;font-size:12.5px}
+.chip b{font-weight:600;color:var(--acc);margin-left:4px}
+.chip.nd{background:#fbe3df;color:#b3261e}
+.chip.nd b{color:#b3261e}
+.chip.do{background:transparent;border:1px dashed var(--acc)}
+@media (prefers-color-scheme:dark){.chip.nd{background:#4a2420;color:#f2b8ae}.chip.nd b{color:#f2b8ae}}
+.key{display:flex;gap:14px;align-items:center;font-size:12.5px;color:var(--muted)}
+.chip i{font-style:normal;color:var(--muted);font-size:11px;margin-left:3px}
+.sub{font-size:12.5px;margin:8px 0 3px;color:var(--muted)}
+.none{color:var(--muted);font-size:12.5px}
+.note{color:var(--muted);font-size:12.5px;margin-top:22px;max-width:900px}
+</style></head><body><main>
+<h1>Decision styles of each agent kind</h1>
+<p class="lead">For each agent kind, the decision styles that appear with it more often than chance. The number is the lift: how many times more papers carry both tags than chance would give. The slider filters on the low end of each lift's likely range, so a pair stays only if it is both strong and backed by enough papers. Lists vary in length; nothing is cut at five.</p>
+<div class="ctl">
+<div class="grp"><span class="t">Group by</span>
+<select id="gb"><option value="kind">Agent kind</option><option value="style">Decision style</option><option value="family">Decision style family</option><option value="group">Assessment, variation or interaction</option><option value="cx">Complexity</option><option value="sp">Space</option><option value="tm">Time</option></select></div>
+<div class="grp"><span class="t">Attention weighting</span>
+<label><input type="radio" name="w" value="none" checked> None</label>
+<label><input type="radio" name="w" value="cluster"> Cluster</label>
+<label><input type="radio" name="w" value="policy"> Cluster × policy</label>
+<label><input type="checkbox" id="y20"> Attention from 2020 only</label></div>
+<div class="grp"><span class="t">Bar</span>
+<input type="range" id="bar" min="1" max="10" step="0.5" value="1.5"> <span id="barv"></span></div>
+<label><input type="checkbox" id="min10" checked> At least 10 papers</label>
+<div class="grp"><span class="t">Compare with</span>
+<label><input type="checkbox" class="sub" value="seeds"> Seeds only (design + agent and decision style seeds, 305)</label>
+<label><input type="checkbox" class="sub" value="design_zotero"> Design seeds + handpicked Zotero (910)</label>
+<label><input type="checkbox" class="sub" value="design_snowball"> Design pattern: the snowball from the design seeds (2,890)</label></div>
+</div>
+<p class="key"><span class="chip">also in the subset</span><span class="chip nd">not in the subset</span><span class="chip do">subset only</span></p>
+<p class="sum" id="sum"></p>
+<div class="grid" id="grid"></div>
+<p class="note">Method: 31,399 atlas papers on the 61-cluster map; subsets: the seeds (the 305 design and agent and decision style seed papers found on the map), the design seeds + handpicked Zotero corpus (910), and the design pattern (2,890 papers snowballed from the design seeds, the more-than-human design lens). Ticking one unticks the others; with none ticked the page shows the whole atlas alone. Tags are confirmed agent kind and decision style tags. Lift = papers with both tags ÷ (papers with the agent kind × papers with the decision style ÷ papers in the set), worked out inside the chosen set. Low-end lift = lift × (lower limit of the exact 95% Poisson interval for the papers with both tags ÷ that number); under weighting, the effective number of papers, (sum of weights)² ÷ sum of squared weights, is used. It covers chance only. A decision style is listed when its low-end lift is at least the slider value (and, if ticked, at least 10 papers carry both tags). "Cluster" counts each paper by its cluster's attention per paper, half from academic citations and half from policy. "Attention from 2020 only" counts only citations and policy documents dated 2020 or later; it has no effect with no weighting. "Cluster × policy" uses the cluster's policy attention only: the Overton policy documents citing the cluster's papers, each counted as 1 + its own citations. Complexity, space and time come from the coding of the 350 unweighted pairs (16 Dec 2026, AI-coded, agreed bands, not yet reviewed); other pairs show as "not coded". * marks the 12 human-only decision styles, which only humans and humans with other species and places can take.</p>
+</main>
+<script>
+let P;
+const NAME={abiotic:"Abiotic processes and prebiotic chemistry",animals:"Animals as single organisms",cells:"Cells and microbes",colonies:"Colonies, holobionts and symbiotic partners",composites:"Composites of living bodies and machines",cultures:"Communities and cultures",ecosystems:"Ecosystems and landscapes",gaia:"The biosphere, or Gaia",genes:"Genes and regulatory networks",humans:"Human individuals and institutions",hybrid:"Hybrid entities and earth beings",people_with:"Humans with other species and places",plants:"Plants and fungi",populations:"Populations, species and lineages",social:"Families and social groups",superintelligence:"Proposed superintelligence",technologies:"Technologies, infrastructures and artificial intelligence systems",tissues:"Tissues, organs and immune systems"};
+const SHORT={abiotic:"Abiotic",animals:"Animals",cells:"Cells and microbes",colonies:"Colonies",composites:"Composites",cultures:"Communities and cultures",ecosystems:"Ecosystems",gaia:"Gaia",genes:"Genes",humans:"Humans",hybrid:"Hybrid entities",people_with:"Humans with other species",plants:"Plants and fungi",populations:"Populations",social:"Families and social groups",superintelligence:"Superintelligence",technologies:"Technologies and AI",tissues:"Tissues"};
+const ORD={cx:['simple','anticipatory','representational','not coded'],sp:['small','middle','large','not coded'],tm:['short','middle','long','not coded'],group:['Assessment','Variation','Interaction']};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function draw(){
+ const w0=document.querySelector('input[name=w]:checked').value, y20=document.getElementById('y20').checked, w=(w0!='none'&&y20)?w0+'_2020':w0, b=+document.getElementById('bar').value, m10=document.getElementById('min10').checked, d=false;
+ const ok=x=>x[5]>=b&&(!m10||x[3]>=10);
+ const a0=k=>((P.data['atlas|'+w]||{})[k]||[]).map(x=>x[0]);
+ const sel=document.querySelector('input.sub:checked'), ds=sel?sel.value:null, LAB={seeds:'the seeds',design_zotero:'the design seeds + handpicked Zotero papers',design_snowball:'the design pattern'};
+ const A=P.data['atlas|'+w]||{}, G=ds?(P.data[ds+'|'+w]||{}):null;
+ const ks=P.kinds.map(k=>{const g=new Set(G?(G[k]||[]).filter(ok).map(x=>x[0]):a0(k)); const a=(A[k]||[]).filter(ok); const an=new Set(a.map(x=>x[0]));
+  const l=a.map(x=>[...x,g.has(x[0])?'':'nd'])
+  .concat((G?(G[k]||[]):[]).filter(x=>ok(x)&&!an.has(x[0])).map(x=>[...x,'do'])); return [k,l]}).sort((a,c)=>c[1].length-a[1].length||NAME[a[0]].localeCompare(NAME[c[0]]));
+ let tot=0,with_=0; const gb=document.getElementById('gb').value;
+ const chip=(x,lab)=>`<span class="chip ${x[6]}">${esc(lab)}${x[4]&&lab==x[0]?'*':''}<b>${x[2].toFixed(1)}</b><i>${x[3]}</i></span>`;
+ if(gb!='kind'){
+  const F=[]; ks.forEach(([k,l])=>l.forEach(x=>F.push([k,x])));
+  const key=([k,x])=>{const s=P.sc[k+'|'+x[0]]; return gb=='style'?x[0]:gb=='family'?x[1]:gb=='group'?(P.grp[x[0]]||''):gb=='cx'?(s?s[0]:'not coded'):gb=='sp'?(s?s[1]:'not coded'):(s?s[2]:'not coded')};
+  const M=new Map(); F.forEach(f=>{const g=key(f); if(!M.has(g))M.set(g,[]); M.get(g).push(f)});
+  let gs=[...M.keys()]; gs.sort((a,c)=>ORD[gb]?ORD[gb].indexOf(a)-ORD[gb].indexOf(c):(M.get(c).length-M.get(a).length||a.localeCompare(c)));
+  tot=F.length;
+  document.getElementById('grid').innerHTML=gs.map(g=>{const L=M.get(g); const byS=new Map(); L.forEach(([k,x])=>{if(!byS.has(x[0]))byS.set(x[0],[]); byS.get(x[0]).push([k,x])});
+   const body=gb=='style'?`<div class="chips">${L.map(([k,x])=>chip(x,SHORT[k]||k)).join('')}</div>`:[...byS.entries()].sort((a,c)=>c[1].length-a[1].length).map(([s,v])=>`<div class="sub">${esc(s)}${v[0][1][4]?'*':''}</div><div class="chips">${v.map(([k,x])=>chip(x,SHORT[k]||k)).join('')}</div>`).join('');
+   return `<section class="card"><h2>${esc(g)}</h2><div class="n">${L.length} pair${L.length==1?'':'s'}</div>${body}</section>`}).join('');
+  with_=gs.length;
+ } else
+ document.getElementById('grid').innerHTML=ks.map(([k,l])=>{tot+=l.length; if(l.length)with_++;
+  return `<section class="card"><h2>${esc(NAME[k]||k)}</h2><div class="n">${l.length} decision style${l.length==1?'':'s'}</div>`+
+  (l.length?`<div class="chips">${l.map(x=>chip(x,x[0])).join('')}</div>`:`<div class="none">none at this bar</div>`)+`</section>`}).join('');
+ document.getElementById('barv').textContent='low-end lift ≥ '+b.toFixed(1);
+ document.getElementById('sum').textContent=`Whole atlas, ${w0=='none'?'no weighting':w0=='cluster'?'weighted by cluster attention':'weighted by cluster × policy'}${w0!='none'&&y20?' (attention from 2020 on)':''}: ${tot} pairs across ${with_} ${gb=='kind'?'of 18 agent kinds':'groups'}; ${ds?'red ones do not pass in '+LAB[ds]+' at the same settings':'tick a subset to compare'}, dashed ones pass only in the subset (numbers then are the subset's). Pairs are sorted by low-end lift; each chip shows the lift, then the papers with both tags.`;
+}
+document.querySelectorAll('input.sub').forEach(i=>i.addEventListener('change',()=>{if(i.checked)document.querySelectorAll('input.sub').forEach(j=>{if(j!==i)j.checked=false})}));
+document.getElementById('gb').addEventListener('change',draw);
+document.querySelectorAll('input').forEach(i=>i.addEventListener(i.type=='range'?'input':'change',draw)); fetch('agent-styles.json').then(r=>r.json()).then(d=>{P=d;draw()});
+</script></body></html>

@@ -5,11 +5,15 @@ project:
   render:
     - index.qmd
     - live.qmd
+    - agent-styles.qmd
+    - style-trends.qmd
     - appendices/*.qmd
   resources:
     - data/*.csv
     - media/*.jpg
     - filter.js
+    - interactive/*.html
+    - interactive/*.json
 website:
   title: "More-than-human participation"
   site-url: https://alexrfholland.github.io/mth-review-supplementary-materials-site/
@@ -32,6 +36,10 @@ website:
             href: live.qmd
           - text: "Open the Atlas ↗"
             href: https://more-than-human-participation-atlas.gigglycarp1.chatgpt.site/
+          - text: "Decision styles of each agent kind"
+            href: agent-styles.qmd
+          - text: "Decision styles: rising or falling"
+            href: style-trends.qmd
       - section: "2. Protocols and tables"
         contents:
           - text: "Appendix A · Protocol index"

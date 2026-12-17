@@ -1,0 +1,13 @@
+---
+title: "Decision styles: rising or falling"
+---
+
+How the share of each decision style changed between 2010–14 and 2020–24 in research, policy and the design pattern. [Open full screen ↗](interactive/style-trends.html) · [Lift protocol](appendices/lift.qmd)
+
+```{=html}
+<iframe class="app" src="interactive/style-trends.html" title="Decision style trends" loading="eager" style="width:100%;border:0;min-height:900px;display:block"></iframe>
+<script>
+(function(){const f=document.querySelector("iframe.app");const fit=()=>{try{f.style.height=f.contentWindow.document.documentElement.scrollHeight+"px"}catch(e){}};
+f.addEventListener("load",()=>{fit();try{new ResizeObserver(fit).observe(f.contentWindow.document.body)}catch(e){}});window.addEventListener("resize",fit)})();
+</script>
+```

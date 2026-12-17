@@ -23,6 +23,18 @@ python3 check_site.py
 
 Commit the CSVs, generated includes in `appendices/_tables/` and manifest together. The manifest covers the source CSVs, generator and table markup. Validation checks these hashes, row counts, release totals and links. Review the counts in the prose and tests when a new edition uses different data.
 
+## Refresh the interactive pages
+
+`agent-styles.qmd` and `style-trends.qmd` frame two self-contained pages in `interactive/`. The agent kind page reads `interactive/agent-styles.json`. Rebuild that file from a lift package (`lift.parquet` from the lift protocol) and the agreed pair scale ratings, then render and validate:
+
+```sh
+python3 interactive.py <lift package folder> <pair scale ratings CSV>
+quarto render .
+python3 check_site.py
+```
+
+`interactive.py` needs pandas and pyarrow. It also records hashes in `interactive/manifest.json`, so run it again after editing either page. Commit the pages, JSON and manifest together.
+
 GitHub Actions checks pull requests. A push to main deploys the validated website to GitHub Pages. [Check deployment history](https://github.com/alexrfholland/mth-review-supplementary-materials-site/actions).
 
 The upstream citation search, coding, network and lift analyses have separate workflows. This repository builds the website from the resulting snapshots.
