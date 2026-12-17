@@ -1,7 +1,11 @@
 ---
 title: "Seeds"
-page-navigation: false
+title-block-style: none
 body-classes: seed-page
+page-layout: custom
+sidebar: false
+navbar: false
+page-navigation: false
 ---
 
 {{< include _tables/seed-bibliography.md >}}
