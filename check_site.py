@@ -3,12 +3,16 @@ from csv import DictReader
 from html.parser import HTMLParser
 from pathlib import Path
 import re
+import json
+from hashlib import sha256
 from urllib.parse import unquote, urlsplit
 
+for filename, expected in json.loads(Path('appendices/_tables/manifest.json').read_text()).items():
+    assert sha256(Path(filename).read_bytes()).hexdigest() == expected, f"Rebuild Great Tables with tables.py for {filename}"
 root = Path('_site').resolve()
 counts = {'agents': 18, 'styles': 59, 'seeds': 394, 'pairs': 429, 'earlier-ranks': 90,
           'clusters': 61, 's1': 18, 's2': 93, 's3': 2}
-pages = {'index.html'} | {'appendices/' + k + '.html' for k in (*counts, 'flow', 'scales', 'protocol', 'policy')}
+pages = {'index.html','live.html'} | {'appendices/' + k + '.html' for k in (*counts, 'flow', 'scales', 'protocol', 'policy', 'coding', 'corpus', 'network', 'mapping', 'scoring', 'patterns', 'lift', 'flows')}
 assert pages == {str(p.relative_to(root)) for p in root.rglob('*.html')}
 assert {x.stem for x in root.rglob('*.csv')} == set(counts)
 data = {}

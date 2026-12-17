@@ -1,0 +1,37 @@
+---
+title: "Clustering, naming and mapping"
+---
+
+The [weighted network](network.qmd) determines which works connect. The partition determines which works we count together. The layout gives each work a position for inspection. Changing the layout can move a work without changing its cluster.
+
+## 1. Identify groups, clusters and topics
+
+We ran the Leiden algorithm at different resolutions ([Traag, Waltman and van Eck, 2019](https://doi.org/10.1038/s41598-019-41695-z)). We derived broad groups and clusters separately. We assigned each cluster to the group with the most works in it, so the two sets of boundaries can cross. Within each cluster we partitioned the local network into topics.
+
+| Stage | Groups | Clusters | Topics | Works |
+|:---|---:|---:|---:|---:|
+| Initial partition | 17 | 44 | 192 | 31,493 |
+| After reviewing subdivisions | 17 | 64 | 181 | 31,493 |
+| Visible Atlas | 17 | 61 | 177 | 31,399 |
+
+For the initial partition we compared each set of members with its closest match across four starts. We divided the size of the intersection by the size of the union. A set counted as stable when this Jaccard similarity reached 0.5 in at least three starts, including the reference start. Fourteen groups, 36 clusters and 172 topics met that rule. These figures concern the initial partition.
+
+We examined large clusters by comparing citation densities within and between groups of topics. We also reran Leiden within selected clusters. These checks informed the subdivisions. The visible map omits 94 works from clusters 41, 43 and 44, preserving all other identifiers. Thirteen principal groups and four satellites account for the 17 groups.
+
+## 2. Name the regions
+
+We compared distinctive terms in titles and abstracts with two rankings of central works. One ranks similarity to the mean text vector. The other uses extended citation weights. Each supplies up to ten works ([Glänzel and Thijs, 2017](https://doi.org/10.1007/s11192-017-2301-6)). Their differences can reveal a shared vocabulary across works that seldom cite one another.
+
+Models proposed and reviewed labels using those rankings, the parent group and the neighbouring topics in the classification. The [cluster catalogue](clusters.qmd) preserves 44 Atlas descriptions and distinguishes 17 proposed descriptions drawn from cluster readings. The sequence of decisions for individual subdivisions still needs reconciliation with the final membership lists.
+
+## 3. Place the works {#layout}
+
+| Layout C step | Procedure |
+|:---|:---|
+| Represent network neighbourhoods | Start ten weighted walks of 40 steps at each corpus work. Use node2vec with return parameter 1, outward parameter 2, 64 dimensions, window 5 and three epochs ([Grover and Leskovec, 2016](https://doi.org/10.1145/2939672.2939754)). |
+| Set the initial positions | Centre group 12 on the design works. Set the distances of the other principal groups from it by disciplinary distance and their directions by metric multidimensional scaling. Start satellites beside their parents. |
+| Align the starting arrangement | Compare rotations and reflections against the design positions. Refine the remaining positions through 20 rounds of averaging over linked neighbours in the same group. |
+| Project to the plane | Initialise UMAP at these positions, using cosine distance, 15 neighbours, minimum distance 0.1, spread 1.5, 200 epochs and random seed 1 ([McInnes, Healy and Melville, 2018](https://doi.org/10.48550/arXiv.1802.03426)). |
+| Register the map | Align the resulting design works to their reference positions. Move the family centres outwards by a factor of 1.2 around the design centre, retaining the offsets of works within each family. |
+
+[Figure 1](../media/atlas.jpg) uses these positions. In the [live model](../live.qmd), the layout controls let readers compare the original positions with arrangements based on disciplinary distance or the prevalence of selected agent kinds and decision families. The controls give equal weight to active input groups and then to the chosen concepts within a group.

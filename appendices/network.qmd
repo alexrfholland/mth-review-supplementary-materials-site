@@ -1,0 +1,41 @@
+---
+title: "Extended direct citation and text similarity"
+---
+
+The [screened corpus](corpus.qmd) contains 31,493 works. Two works can belong to the same literature even if neither cites the other. We retain works outside the corpus when they connect at least two of its members. This is the extended direct citation construction in protocol B1 ([Ahlgren et al., 2020](https://doi.org/10.1162/qss_a_00027)).
+
+## 1. Build the citation links
+
+| Relationship | Rule |
+|:---|:---|
+| Two corpus works | Join them when either cites the other. Collapse repeated and reciprocal records to one binary relation. |
+| A work outside the corpus | Retain it as a connecting node if it cites or receives citations from at least two distinct corpus works. Keep each link to that node. |
+| Two outside works | Leave their mutual links out. Outside nodes connect the corpus and do not enter the displayed work count. |
+
+Thus, if two corpus works cite the same outside paper, the path runs through that paper. A direct citation between the two would add a separate link. We preserve the direction of each original citation for [knowledge-flow analysis](flows.qmd).
+
+## 2. Add semantic neighbours
+
+Protocol B2 encodes titles and available abstracts with Qwen3-Embedding-8B ([Zhang et al., 2025](https://arxiv.org/abs/2506.05176)). For the network we apply a fixed least-squares concept erasure transformation to reduce the signal of document type ([Belrose et al., 2023](https://arxiv.org/abs/2306.03819)).
+
+For each work with a vector, select its ten nearest corpus neighbours by cosine similarity. Set negative similarities to zero. Works without a vector retain their citation links.
+
+## 3. Normalise and combine
+
+Normalise each layer separately. Divide each corpus work’s outgoing weights by their sum and add the two directions for each pair. Outside works contribute no outgoing weight of their own. This limits the influence of long reference lists ([Waltman et al., 2020](https://doi.org/10.1162/qss_a_00035)).
+
+For example, work A has four citation neighbours and B has ten. Their link receives 1/4 + 1/10 = 0.35. A link from A to an outside work receives only 1/4. For each distinct link, combine **0.9 × citation weight + 0.1 × semantic weight**. A missing layer contributes zero. The A–B link would therefore carry 0.315 if it had no semantic contribution.
+
+## 4. Check the network {#run}
+
+| Component | Recorded result |
+|:---|---:|
+| Corpus works | 31,493 |
+| Outside works with at least two corpus partners | 307,618 |
+| Extended citation links | 1,547,660 |
+| Semantic links | 229,298 |
+| Distinct links after combining both layers | 1,727,542 |
+| Works with citation links only because they lack vectors | 865 |
+| Works connected through text alone | 44 |
+
+Both layers can contribute to one link. We checked that each non-empty row summed to one before combining directions. The resulting network had one connected component. The [clustering protocol](mapping.qmd) explains how we produced the visible regions.

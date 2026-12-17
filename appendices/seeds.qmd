@@ -1,13 +1,11 @@
 ---
-title: "Seed register"
+title: "Seeds"
 ---
 
-The register brings together **394 distinct records**. A work can play several roles. Choose a **Comparison** to see what we read, or a **Citation search** to see where the Atlas began. The symbol ∅ marks a work outside that list.
+[Design · 31](seeds.html?comparison=Design) · [Agency · 141 provisional](seeds.html?comparison=Agency) · [All search roots · 329](seeds.html?search=Any+root) · [Design roots · 42](seeds.html?search=Design+incl.+shared) · [Agency roots · 289](seeds.html?search=Agency+incl.+shared) · [All records · 394](seeds.qmd)
 
-* **Comparison.** We retained 31 design works after four exclusions. The current agency list contains 141 works after moving 38 cases to a separate category. The stopping analysis reports 142. We are checking which record accounts for the difference.
-* **Original list.** The initial inventories contain 45 design works and 320 agency works. Two occur in both, giving 363 distinct works.
-* **Citation search.** On 24 November 2026 we used 42 design and 289 agency starting works, including two shared works. Of the 329 distinct works, 318 matched directly and 305 appear on the map. Select **Both** to see the two shared works.
-
-All works in the provisional comparison have titles. Some wider inventory entries still rely on author and year. [Table S3](s3.qmd) illustrates the types of sources.
+**Reading** identifies the comparison sample. **Original** and **Search** record membership in the initial inventory and citation search. A dot marks no entry. [Sampling and exclusions](coding.qmd) · [Search and screening](corpus.qmd)
 
 {{< include _tables/seeds.md >}}
+
+**Reading the register.** Cases and excluded works sit outside the two reading samples. The search columns distinguish direct matches from visible clusters. Search includes titles, author, year, DOI and source categories. Eleven records outside both the comparison and the citation search still lack a title.

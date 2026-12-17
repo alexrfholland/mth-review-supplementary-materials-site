@@ -1,0 +1,34 @@
+---
+title: "Knowledge flows in the live Atlas"
+---
+
+The [live model](../live.qmd) compares 61 clusters, 177 topics and 121 selectable sets. The 359 possible endpoints yield 64,620 unordered comparisons when each set can also be compared with itself. Citation counts preserve direction even when a comparison contains both directions.
+
+## 1. Compare the disciplines that works cite
+
+For each region, pool references and form a profile of shares across disciplines. Protocol B9 uses distances between disciplinary categories based on one minus the cosine similarity of their citation profiles ([Rafols, Porter and Leydesdorff, 2010](https://doi.org/10.1002/asi.21368)).
+
+For two profiles A and B, compute the expected distance between a draw from A and a draw from B. Subtract half the sum of the two corresponding within-profile expectations. This Rao dissimilarity adjusts the comparison for the breadth of each profile. The live **Disciplinary distance** view uses these outgoing references.
+
+## 2. Measure diffusion to citing audiences
+
+Reverse the direction to ask which disciplines cite a region. Include citing works beyond the Atlas. Assign the citing works to Dimensions Fields of Research divisions and rescale each target work’s division counts to its coded links. When only aggregated counts are available, estimate the coded fraction from the records with individual links.
+
+Pool those counts into shares. Multiply the shares of each ordered pair of divisions by their distance and sum the products. This yields Rao–Stirling diversity ([Stirling, 2007](https://doi.org/10.1098/rsif.2007.0213)). A sensitivity calculation gives each target work with at least ten coded or estimated coded links equal weight. [Download diffusion and coverage by cluster](https://more-than-human-participation-atlas.gigglycarp1.chatgpt.site/cluster-diffusion.csv).
+
+## 3. Compare observed and expected citations
+
+The displayed network has 282,853 distinct directed citation links. For comparisons across clusters, remove within-cluster links and fit expected counts to the observed outgoing and incoming totals. Alternate row and column adjustment while keeping the diagonal at zero. Check that the fitted margins reproduce the observed totals ([Zhou, Guns and Engels, 2023](https://doi.org/10.1002/asi.24829)).
+
+Divide observed citations plus 0.5 by expected citations plus 0.5 in each direction. The cluster bridge test uses the larger ratio.
+
+| Test for a bridge | Rule |
+|:---|:---|
+| Cluster size | At least 50 works in each cluster |
+| Support | At least 10 citations from at least five distinct citing works, counting both directions together |
+| Relative exchange | Ratio at least 2 for a bridge and at least 3 for a strong bridge |
+| Individual bridge work | At least two references to works in the other cluster or citations from at least two of its works |
+
+## 4. Trace the route
+
+Select two regions in the Atlas. Follow a numbered arrow from a citing work to a reference and inspect the works in between. Two works that cite the same source can be close in the [extended citation network](network.qmd) even when no directed path connects them. A recorded path establishes a sequence of references. Reading the papers establishes which ideas travelled along it.

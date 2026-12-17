@@ -8,85 +8,58 @@ The bands describe the goal that an agent pursues through a particular style. An
 
 How far away can the things an agent cares about be?
 
-### Small
+| Band | Extent of the goal | Example |
+|:---|:---|:---|
+| **Small** | It cares only about its immediate surroundings. Under about 10 cm. | A bacterium following a local chemical gradient. |
+| **Middle** | It cares about a home range, a place or a settlement. About 10 cm to 10 km. | A rat caring about its burrow and foraging ground, but not the next town. A household caring about its neighbourhood. |
+| **Large** | It cares about regions, oceans or the whole planet. Over about 10 km. | A European eel migrating thousands of kilometres across the Atlantic to spawn. |
 
-It cares only about its immediate surroundings. Under about 10 cm.
+<details>
+<summary>Theoretical sources</summary>
 
-A bacterium following a local chemical gradient.
+- **Small** · Basal cognition and cellular decision-making ([Lyon et al., 2021](https://doi.org/10.1098/rstb.2019.0750), [Perkins and Swain, 2009](https://doi.org/10.1038/msb.2009.83)).
+- **Middle** · Collective animal behaviour ([Conradt and Roper, 2005](https://doi.org/10.1016/j.tree.2005.05.008)).
+- **Large** · Earth-system science and Gaia ([Lenton et al., 2018](https://doi.org/10.1016/j.tree.2018.05.006)).
 
-Basal cognition and cellular decision-making ([Lyon et al., 2021](https://doi.org/10.1098/rstb.2019.0750), [Perkins and Swain, 2009](https://doi.org/10.1038/msb.2009.83)).
-
-### Middle
-
-It cares about a home range, a place or a settlement. About 10 cm to 10 km.
-
-A rat caring about its burrow and foraging ground, but not the next town. A household caring about its neighbourhood.
-
-Collective animal behaviour ([Conradt and Roper, 2005](https://doi.org/10.1016/j.tree.2005.05.008)).
-
-### Large
-
-It cares about regions, oceans or the whole planet. Over about 10 km.
-
-A European eel migrating thousands of kilometres across the Atlantic to spawn.
-
-Earth-system science and Gaia ([Lenton et al., 2018](https://doi.org/10.1016/j.tree.2018.05.006)).
+</details>
 
 ## Temporal scale
 
 How far back does the agent remember and how far ahead do its goals extend?
 
-### Short
+| Band | Extent of the goal | Example |
+|:---|:---|:---|
+| **Short** | It responds to the present, with minimal memory. Under a second to days. | A bacterium reacting to the last few seconds of a gradient. |
+| **Middle** | It remembers and plans within one lifetime. Days to a lifetime. | A rat caching food for the winter, but not caring what happens in two months. A council strategy planning 10 to 40 years ahead. |
+| **Long** | It remembers or works for futures beyond the lifetime of its members. Beyond a lifetime. | A forest moving through succession over centuries, carrying the legacy of past fires in its soil and seed bank. |
 
-It responds to the present, with minimal memory. Under a second to days.
+<details>
+<summary>Theoretical sources</summary>
 
-A bacterium reacting to the last few seconds of a gradient.
+- **Short** · Cellular decision-making ([Perkins and Swain, 2009](https://doi.org/10.1038/msb.2009.83)).
+- **Middle** · Bounded rationality and decision theory ([Simon, 1955](https://doi.org/10.2307/1884852)).
+- **Long** · Evolution and ecosystems as learning systems ([Power et al., 2015](https://doi.org/10.1186/s13062-015-0094-1), [Watson and Szathmáry, 2016](https://doi.org/10.1016/j.tree.2015.11.009)).
 
-Cellular decision-making ([Perkins and Swain, 2009](https://doi.org/10.1038/msb.2009.83)).
-
-### Middle
-
-It remembers and plans within one lifetime. Days to a lifetime.
-
-A rat caching food for the winter, but not caring what happens in two months. A council strategy planning 10 to 40 years ahead.
-
-Bounded rationality and decision theory ([Simon, 1955](https://doi.org/10.2307/1884852)).
-
-### Long
-
-It remembers or works for futures beyond the lifetime of its members. Beyond a lifetime.
-
-A forest moving through succession over centuries, carrying the legacy of past fires in its soil and seed bank.
-
-Evolution and ecosystems as learning systems ([Power et al., 2015](https://doi.org/10.1186/s13062-015-0094-1), [Watson and Szathmáry, 2016](https://doi.org/10.1016/j.tree.2015.11.009)).
+</details>
 
 ## Complexity of goals
 
 To what extent does the agent represent the future it seeks?
 
-### Simple
+| Band | Extent of the goal | Example |
+|:---|:---|:---|
+| **Simple** | It acts on present conditions with no forward model. Futures are consequences only. | Fungi decaying a fallen log. |
+| **Anticipatory** | It acts on cues that correlate with future states. Futures are biased but not represented. | A tree shedding its leaves ahead of winter, or a beaver damming at the sound of running water. |
+| **Representational** | It represents a future state and selects acts to bring it about. Futures are proposed. | A scrub-jay caching food for a breakfast it will want, a honeybee swarm choosing a nest site, or a council adopting a canopy target. |
 
-It acts on present conditions with no forward model. Futures are consequences only.
+<details>
+<summary>Theoretical sources</summary>
 
-Fungi decaying a fallen log.
+- **Simple** · Cybernetics and homeostasis ([Rosenblueth, Wiener and Bigelow, 1943](https://doi.org/10.1086/286788)).
+- **Anticipatory** · Anticipatory systems ([Rosen, 2012](https://doi.org/10.1007/978-1-4614-1269-4)).
+- **Representational** · Future planning in animals ([Raby et al., 2007](https://doi.org/10.1038/nature05575)), decision theory and planning ([Simon, 1955](https://doi.org/10.2307/1884852)), active inference ([Friston, 2010](https://doi.org/10.1038/nrn2787)), institutional theory ([Ostrom, 1990](https://doi.org/10.1017/cbo9780511807763)) and design reasoning ([Cross, 1982](https://doi.org/10.1016/0142-694x%2882%2990040-0)).
 
-Cybernetics and homeostasis ([Rosenblueth, Wiener and Bigelow, 1943](https://doi.org/10.1086/286788)).
-
-### Anticipatory
-
-It acts on cues that correlate with future states. Futures are biased but not represented.
-
-A tree shedding its leaves ahead of winter, or a beaver damming at the sound of running water.
-
-Anticipatory systems ([Rosen, 2012](https://doi.org/10.1007/978-1-4614-1269-4)).
-
-### Representational
-
-It represents a future state and selects acts to bring it about. Futures are proposed.
-
-A scrub-jay caching food for a breakfast it will want, a honeybee swarm choosing a nest site, or a council adopting a canopy target.
-
-Future planning in animals ([Raby et al., 2007](https://doi.org/10.1038/nature05575)), decision theory and planning ([Simon, 1955](https://doi.org/10.2307/1884852)), active inference ([Friston, 2010](https://doi.org/10.1038/nrn2787)), institutional theory ([Ostrom, 1990](https://doi.org/10.1017/cbo9780511807763)) and design reasoning ([Cross, 1982](https://doi.org/10.1016/0142-694x%2882%2990040-0)).
+</details>
 
 ## How we assigned the bands
 

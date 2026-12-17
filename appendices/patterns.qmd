@@ -1,0 +1,39 @@
+---
+title: "Design pattern and policy uptake"
+---
+
+## 1. Identify the design pattern {#design}
+
+| Set | Visible works | Use |
+|:---|---:|:---|
+| Direct design roots | 38 | Starting works in 12 clusters |
+| Design pattern in the review | 2,890 | Works reached by design discovery routes across 49 clusters |
+| Wider design selection in the live model | 3,527 | The Atlas’s broader design view |
+| Entire visible Atlas | 31,399 | Reference population for the [pair comparison](lift.qmd) |
+
+The direct roots come from the [citation search](corpus.qmd). A work can occur on several routes. Count each work once in a set. The [reading sample](seeds.html?comparison=Design) of 31 serves the comparison of methods.
+
+## 2. Draw the outlines in Figure 2
+
+Compute the reference shares across the source layout, before the three cluster exclusions. Count distinct directed links within that layout and remove self-links. Apply the same test to each cluster.
+
+| Test | Numerator within the cluster | Denominator | Minimum |
+|:---|:---|:---|:---|
+| Works | Design works | All works | At least 10 and a share of at least 2,890 / 31,493 (9.18%) |
+| Citations | Citations going to design works | All outgoing citations to works in the layout | At least 10 and a share of at least 27,416 / 283,259 (9.68%) |
+
+[Fifteen clusters](clusters.html?design_threshold=Works+and+citations) pass both tests. [Six](clusters.html?design_threshold=Citations+only) pass only the citation test, which gives them dotted outlines. The [cluster CSV](../data/clusters.csv) includes both citation counts. The calculation of distance from human goals remains provisional while we review which time and complexity ratings belong to each pair.
+
+## 3. Screen policy documents {#policy}
+
+We used Overton to trace policy documents that cite research in the Atlas ([Szomszor and Adie, 2022](https://doi.org/10.1162/qss_a_00204)). The 1 December screen starts with 91,231 documents. Restricting the records to the Publication series and English leaves 55,402. Of these, 79 cite no eligible mapped work and 35,851 cite only one. The remaining 19,472 cite at least two distinct eligible map DOIs.
+
+Count each policy document once in every cluster it cites. Divide by the cluster’s visible work count and multiply by 100. This gives [policy uptake](policy.qmd). A document can appear in several clusters. The [lift weights](lift.qmd#weighting) use a separate count of links between documents and individual works.
+
+## 4. Distinguish the map selections
+
+The [earlier policy map](../media/policy-map.jpg) places 475 of 504 documents. The [live Atlas](../live.qmd) offers 423 curated documents and places 403. Its policy bubbles show this selection. The shading uses the broader policy screen. Positions can move with the linked regions as readers adjust the layout.
+
+## 5. Compare periods
+
+For a cluster’s share of research attention, divide its work count in a period by the Atlas work count in that period. For comparisons between 2010–2014 and 2020–2024, recalculate the baseline in each window. This allows for growth in the literature ([Bornmann, Haunschild and Mutz, 2021](https://doi.org/10.1057/s41599-021-00903-w)). The final comparison of trends by goal scale still depends on the ratings used in Figure 2.

@@ -2,14 +2,10 @@
 title: "Decision styles by agent"
 ---
 
-Select an agent and a [level of goal complexity](scales.qmd), or choose **Top five** to see the leading styles for all 18 agents. The table ranks each agent’s styles by the lower limit of policy-weighted lift across the Atlas. Apply a complexity filter to keep the original ranks within that selection.
+[Top five per agent · 90](pairs.html?leaders=Top+five) · [Atlas threshold · 381](pairs.html?atlas=Pass) · [Design threshold · 26](pairs.html?design=Pass) · [All rated pairs · 429](pairs.qmd)
 
-**Lift** describes how often a work carries both tags compared with what we would expect if they occurred independently. A lift of 2 means twice as often. **Pass** requires at least ten works and a lower limit of at least 1.5. Counts refer to works before weighting.
-
-The Atlas contains 31,399 works, including 2,890 in the design pattern. Of 429 rated pairs, 381 pass in the Atlas and 26 pass in design. Twenty-five pass in both. We retain the 47 pairs below both thresholds so readers can inspect their ratings.
-
-::: {.note}
-A joint match can describe what researchers do to study an agent. We need case evidence before attributing that style to the agent. [Appendix A](protocol.qmd#pair-method) explains the calculation and exclusions. The [15 December comparison](earlier-ranks.qmd) used a different ranking.
-:::
+**n** counts works with both tags. Bold lift values pass the threshold. We rank styles by the lower limit of Atlas lift. Co-occurrence alone leaves open who makes the decision. [Lift protocol](lift.qmd) · [Scales of goals](scales.qmd) · [Earlier ranking](earlier-ranks.qmd)
 
 {{< include _tables/pairs.md >}}
+
+Each group of three numbers gives the work count, policy-weighted lift and its lower limit for that set. A dot marks an unavailable estimate or a pair below the Atlas ranking threshold. **Cluster** links to the cluster with the most works carrying both tags.

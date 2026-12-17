@@ -1,10 +1,19 @@
 # Publishing the review supplement
 
-This repository contains the Quarto source and public snapshots for the [supplementary materials](https://alexrfholland.github.io/mth-review-supplementary-materials-site/). The [interactive Atlas](https://more-than-human-participation-atlas.gigglycarp1.chatgpt.site/) has a separate release cycle.
+The [supplementary materials](https://alexrfholland.github.io/mth-review-supplementary-materials-site/) link to the separately published [live model](https://more-than-human-participation-atlas.gigglycarp1.chatgpt.site/). The remaining pages document the methods and the fixed datasets. Updating this site leaves the Atlas unchanged.
 
-Edit the prose in `index.qmd` and `appendices/*.qmd`. Keep approved public fields in the UTF-8 CSV files under `data/`. Run `python3 tables.py` before Quarto reads the project on a fresh checkout. Quarto checks that the table includes exist before it runs the pre-render hook. The hook refreshes those files on subsequent renders. The cluster and policy pages draw on the same CSV. The site needs only Quarto and Python 3 with its standard library.
+## Edit and check
 
-Run the complete build from the repository root.
+Edit the Quarto pages in the root or in `appendices/`. Build and validate a checkout with Quarto and Python 3.
+
+```sh
+quarto render .
+python3 check_site.py
+```
+
+## Refresh tables
+
+The public UTF-8 CSV files under `data/` supply every table. The cluster and policy tables share a file. The review uses Great Tables 1.1.0 with pandas 3.1.0 on Python 3.12 to refresh the table includes. In an environment with those packages, run the following after changing the CSVs or generator.
 
 ```sh
 python3 tables.py
@@ -12,8 +21,8 @@ quarto render .
 python3 check_site.py
 ```
 
-To preview the result locally use `quarto preview .`. On a new release, review changed counts, ranks, descriptions, dates, interpretive notes and corresponding validation checks together. Keep identifiers for clusters stable. A filtered page can be shared using its URL. Each CSV download always contains the full table.
+Commit the CSVs, generated includes in `appendices/_tables/` and manifest together. The manifest covers the source CSVs, generator and table markup. Validation checks these hashes, row counts, release totals and links. Review the counts in the prose and tests when a new edition uses different data.
 
-GitHub Actions checks pull requests. Each push to main builds and validates the site, then deploys the rendered directory to GitHub Pages. Check the deployment in [Actions](https://github.com/alexrfholland/mth-review-supplementary-materials-site/actions). To rerun the current release choose the build and deploy workflow on main.
+GitHub Actions checks pull requests. A push to main deploys the validated website to GitHub Pages. [Check deployment history](https://github.com/alexrfholland/mth-review-supplementary-materials-site/actions).
 
-The site uses fixed research snapshots. Rebuilding the site regenerates the tables from the supplied data. The upstream literature search, coding, Atlas and lift estimates have their own workflows.
+The upstream citation search, coding, network and lift analyses have separate workflows. This repository builds the website from the resulting snapshots.

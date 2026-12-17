@@ -1,0 +1,41 @@
+---
+title: "Seeds and coding"
+---
+
+We asked what methods of more-than-human design accommodate and how widely agents make decisions. The two questions require different samples. We drew purposefully on comparative works, including reviews, handbooks and taxonomies ([Suri, 2011](https://doi.org/10.3316/QRJ1102063)).
+
+## 1. Select the reading samples
+
+| Sample | Selection criterion | Recorded comparison |
+|:---|:---|:---|
+| [Design](seeds.html?comparison=Design) | Cover current practice and speculative proposals for including others in design. | 35 works reviewed, four excluded, 31 retained |
+| [Agency](seeds.html?comparison=Agency) | Vary the kind of agent and how it decides, including accounts open to empirical tests. | 179 records, 38 reclassified as cases, 141 retained provisionally |
+
+The stopping rule compares coverage of distinct agent kinds and decision styles after repeated random draws of the same size from each sample. We sought consistently wider coverage in agency. The stopping analysis reports 142 agency works. The identifier-based register gives 141. The membership difference and the draw history remain unresolved, so we give no numerical estimate of the stopping margin.
+
+The original inventories contained 45 design works and 320 agency works. Two occurred in both. The resulting 363 distinct works, the reading samples and the [329 search roots](corpus.qmd) serve different purposes. [Table S3](s3.qmd) gives examples by source type.
+
+## 2. Build the schema {#schema}
+
+1. Compare published accounts of who can act and what counts as a choice. For each potential agent, record which taxonomies recognise it, exclude it or leave its status open.
+2. Use best-fit framework synthesis to compare the accounts with the provisional categories and describe cases the categories miss ([Carroll, Booth and Cooper, 2011](https://doi.org/10.1186/1471-2288-11-29), [Carroll et al., 2013](https://doi.org/10.1186/1471-2288-13-37)).
+3. Describe what settles the choice. In **assessment** an agent weighs what it registers. In **variation** it generates, tries or retains alternatives. In **interaction** agents influence one another’s choices.
+4. Write a definition and two further search formulations for each of [18 agent kinds](agents.qmd) and [59 decision styles](styles.qmd). Group the styles into 11 families. Keep separate the test of a style and the language used to retrieve a passage.
+
+## 3. Code the texts {#coding}
+
+Two language models independently applied a template with the definitions to taxonomies of agents. For each judgement, the relevant evidence is the passage that describes what the agent can do. [Table S1](s1.qmd) records the firm and proposed cases and the points of disagreement. The extent of author verification against full texts and the role of search scores in each coding round remain under review.
+
+We used [semantic matching](scoring.qmd) to locate relevant text. Similarity can retrieve a discussion of a choice that a human makes on behalf of another agent. The reader must establish who made the choice. See [Ziems et al. (2024)](https://doi.org/10.1162/coli_a_00502) and [Khraisha et al. (2024)](https://doi.org/10.1002/jrsm.1715) on model-assisted coding.
+
+## 4. Compare design methods {#methods}
+
+Two coders read the abstract or opening and selected passages for the strongest agent and style matches in each design work. They assigned one or two principal methods, identified the agents, recorded the styles evident in the passages and assessed whether the method supported, overrode or overlooked the agent’s choices.
+
+| Whose decision? | Example of the distinction |
+|:---|:---|
+| The being itself | An animal leaves an interface. |
+| Humans acting for another being | A guardian speaks for a river. |
+| The designer | A designer chooses specifications for a habitat. |
+
+The method groups cover computational design, sensing and interfaces, guardianship, role-play, participatory frameworks, applied experiments, ethnographic approaches and speculation. Coders could name another group where needed. [Table S2](s2.qmd) compares examples by family. [Goal ratings](scales.qmd) attach to a kind of agent using a particular style.

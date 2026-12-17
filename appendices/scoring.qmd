@@ -1,0 +1,35 @@
+---
+title: "Semantic scoring"
+---
+
+We describe each [agent kind](agents.qmd) and [decision style](styles.qmd) in three ways. The 77 concepts therefore supply 231 search formulations. Comparing text with these formulations helps locate accounts that use different terms for the same choice ([Schopf, Braun and Matthes, 2022](https://doi.org/10.1145/3582768.3582795)).
+
+## Which scores does each result use?
+
+| Use | Text and comparison | Result |
+|:---|:---|:---|
+| [Seed coding](coding.qmd) | Compare definitions with passages from available full texts. | Passages for reading and coding |
+| [Live model](../live.qmd) | Match titles and available abstracts against separate formulations. For each concept retain the highest cosine similarity. | Individual highlighted works and region outlines |
+| [Cluster and pair tables](pairs.qmd) | Match each work to concept vectors with three embedding models, then rerank shortlisted matches. | Tags used to count co-occurrences and calculate lift |
+
+## 1. Draw the live boundaries
+
+The live model has work-level scores for 30,538 visible works. The agent rule uses the top 5% of the original score distribution for each kind. Individual styles use the top 10% in the screened score distribution, including ties. For a parent selector, count a work once if any child matches. The separate family score and the union of individual style matches can differ.
+
+Divide the share of scored works matching a concept in a cluster or topic by its share across the scored map. The automatic outline starts at 1.5 times the map share and tries 1.05 if it finds no region. The reader can also choose a local share of 20%. We smooth the positions of all works in qualifying units and keep regions with at least 20 contributing works. Use **Exact work dots** to inspect which individual records matched.
+
+## 2. Select tags for the review
+
+The analysis of 6 December used Qwen3-Embedding-8B, Harrier 27B and Nemotron 3.5 Embed 8B. Each model produced its own ranks. We processed the source map before restricting the resulting tags to the visible population.
+
+1. Average the three query vectors for each concept within each model. Compare the resulting vector with each work by cosine similarity. Rank works separately for every concept and model.
+2. Average the available percentiles. Shortlist each work’s five highest agent kinds and five highest styles. Also include each model’s top 300 works per concept. Combine duplicate candidates.
+3. Use the Nemotron 3.5 reranker to score each shortlisted work and concept together. Rank its score against the other shortlisted map works for that concept.
+4. Retain a tag when every available embedding model ranks the work at or above the 95th percentile and the reranker places it at or above the median.
+5. For a cluster, divide the number of works with the tag by all visible works in that cluster. For a pair, identify works that carry both tags and calculate [lift](lift.qmd).
+
+## 3. Check the interpretation
+
+The source run recorded scores from all three models for 27,428 of 31,493 works. The number of available models therefore varies. The [cluster table](clusters.qmd) displays up to five leading tags of each type that reach 5% of a cluster’s works. A low share can reflect text coverage as well as subject matter.
+
+A work can describe formal analysis by scientists studying animals. Its tags can point to animals and formal analysis even when the scientists make the choice. We retained that distinction in the [scale protocol](scales.qmd#how-we-assigned-the-bands).

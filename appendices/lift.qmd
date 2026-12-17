@@ -1,0 +1,55 @@
+---
+title: "Lift for agent kinds and decision styles"
+---
+
+**Question.** Within a particular body of work, how much more often do we find an agent kind and a decision style together than we would expect from the frequency of each tag?
+
+[All 429 rated pairs](pairs.qmd) · [Top five for each kind](pairs.html?leaders=Top+five) · [26 design matches](pairs.html?design=Pass) · [CSV](../data/pairs.csv)
+
+## 1. Fix the set and tags
+
+Use the [6 December semantic tags](scoring.qmd). Consider all 18 × 59 combinations, including styles that earlier comparisons restricted to human agents. Calculate each association separately within the 31,399 visible Atlas works and the 2,890 works in the design pattern. The design works belong to both sets.
+
+For a single tag, lift compares its share within a set to its share across the Atlas. For a pair, the reference is the frequency expected under independence **inside the same set**. In a comparison by date, restrict all inputs to the same period.
+
+## 2. Weight works by policy attention {#weighting}
+
+1. Match the scholarly DOIs in Overton references to visible research works. Count each distinct policy document and work combination once.
+2. Give each link a weight of one plus the policy document’s own Overton citation count. Use one when that count is missing.
+3. Sum the weights of links to the works in each cluster. Divide by that cluster’s number of works. Each work in the cluster receives this weight.
+
+A policy that cites two works in one cluster contributes two links here and one document to the [uptake rate](policy.qmd). The unweighted calculation gives every research work a weight of one.
+
+## 3. Calculate pair lift
+
+Let *N* be the sum of all work weights, *A* the sum for the agent kind, *S* the sum for the style and *B* the sum for works tagged with both. The expected joint weight is *A × S / N*. Divide the observed joint weight by that expectation.
+
+**Lift = B × N / (A × S)**
+
+| Example from the Atlas | Work count | Sum of weights |
+|:---|---:|---:|
+| All works (*N*) | 31,399 | 2,917,635.00 |
+| Cells and microbes (*A*) | 1,009 | 7,873.29 |
+| Gradient tracking (*S*) | 843 | 5,803.14 |
+| [Both tags](pairs.html?kind=Cells+and+microbes&style=Gradient+tracking) (*B*) | 474 | 3,332.01 |
+
+The expected joint weight is about 15.66. The observed weight gives **lift 212.77**, with a lower limit of **179.03**. This high ratio describes how the literature and policy weights concentrate the two tags. To attribute the decision to a cell or microbe, inspect the cases themselves.
+
+## 4. Set the lower limit and threshold
+
+For the jointly tagged works, square the sum of weights and divide by the sum of squared weights to obtain the effective count *nₑ*. Evaluate the 2.5th percentile of the chi-squared distribution with *2nₑ* degrees of freedom and divide by two. This gives the lower Poisson count limit *L*. Multiply lift by *L / nₑ*. The interval accounts for counting variation. It leaves tagging errors and uncertainty about attribution unresolved.
+
+A pair passes when **at least 10 distinct works** carry both tags and the **lower limit reaches 1.5**. We use the ordinary work count for the minimum. When either tag has zero weight, lift is undefined. We rank passing styles for each agent by descending Atlas lower limit.
+
+## 5. Read Figure 3 and check the totals
+
+| Result among 429 rated pairs | Pairs |
+|:---|---:|
+| Pass in both design and the Atlas | 25 |
+| Pass in design alone | 1 |
+| Pass in the Atlas alone | 356 |
+| Below both thresholds | 47 |
+
+The filled circles represent 26 design matches, with area proportional to design lift. The outlines use Atlas lift. Paler outlines indicate weaker support. Time and complexity come from the [goal ratings](scales.qmd). The 17 December corrections to the ratings can place a pair differently from the trial illustration.
+
+We checked both estimates and lower limits for all 429 pairs by recomputing them from the saved work memberships, tags and weights. All counts matched, and each estimate agreed to the precision of the four-decimal export. The [15 December ranking](earlier-ranks.qmd) used shares of combinations and a different set of eligible styles.

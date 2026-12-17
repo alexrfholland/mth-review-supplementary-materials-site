@@ -1,70 +1,25 @@
 ---
-title: "Appendix A. How we built the Atlas"
-toc: true
-toc-title: "Seven steps"
-toc-depth: 2
+title: "Appendix A. Protocols and tables"
 ---
 
-This protocol follows the comparison from the two seeds to the [interactive Atlas](https://more-than-human-participation-atlas.gigglycarp1.chatgpt.site/). [Figure S1](flow.qmd) gives an overview. We distinguish a decision that an agent makes from a decision that someone else makes on its behalf.
+[Figure S1](flow.qmd) connects seven review steps. The protocols below describe the decisions within each step. Each table records the result at the level of a work, an agent, a decision style, a pair or a cluster.
 
-## 1. Select two seeds
+| Step | Input and operation | Protocol | Output |
+|:---|:---|:---|:---|
+| 1. Sample | Select comparative accounts of design and agency. | [Sampling and exclusions](coding.qmd) | [Seeds](seeds.qmd) · [Source types](s3.qmd) |
+| 2. Define | Compare taxonomies and formulate the schema. | [Framework synthesis](coding.qmd#schema) | [18 kinds](agents.qmd) · [59 styles](styles.qmd) |
+| 3. Code | Identify who makes each decision and what settles the choice. | [Text coding](coding.qmd#coding) · [Definition scoring](scoring.qmd) | [Accounts of agents](s1.qmd) |
+| 4. Compare | Compare the agents’ choices with those designers make for them. | [Design methods](coding.qmd#methods) · [Scales of goals](scales.qmd) | [93 examples](s2.qmd) |
+| 5. Extend | Follow citations, screen works and combine citation and text links. | [Citation search](corpus.qmd) · [Extended direct citation](network.qmd) | [Research network](network.qmd#run) |
+| 6. Map | Cluster the network, name regions and place the works. | [Clustering and layout](mapping.qmd) · [Design and policy](patterns.qmd) | [61 clusters](clusters.qmd) · [Policy rates](policy.qmd) |
+| 7. Analyse | Measure joint tags, compare periods and trace citations between regions. | [Pair lift](lift.qmd) · [Knowledge flows](flows.qmd) | [429 rated pairs](pairs.qmd) · [Live model](../live.qmd) |
 
-We sampled the literature purposefully ([Suri, 2011](https://doi.org/10.3316/QRJ1102063)). For design we sought the range of existing methods and speculative proposals for more-than-human design. For agency we sought the widest range of agents and ways of deciding for which researchers offer empirical evidence or a testable account. We started with reviews, handbooks and anthologies and added taxonomies and frameworks to find kinds of agents that broad surveys might miss. [Table S3](s3.qmd) gives examples.
+## Which protocol produced each figure?
 
-We compared the coverage of agent kinds and styles in repeated random samples of equal size. Our stopping rule asked whether the agency sample consistently covered a substantially wider range. The [register](seeds.qmd) identifies 31 design works and provisionally 141 agency works. The stopping analysis reports 142 agency works. We need to reconcile membership and document the draws before reporting a numerical stopping result.
+| Figure | Construction | What to check |
+|:---|:---|:---|
+| [1. Atlas](../media/atlas.jpg) | [Network weights](network.qmd) and [Layout C](mapping.qmd#layout) | The displayed map omits 94 works across three clusters. |
+| [2. Design pattern](patterns.qmd){#design-pattern} | [Work and citation thresholds](patterns.qmd#design) | The review follows 2,890 works. The live design selection contains 3,527. |
+| [3. Agent and style pairs](lift.qmd){#pair-method} | [Policy-weighted lift](lift.qmd#weighting) and [goal ratings](scales.qmd) | The design and Atlas estimates have different denominators. |
 
-## 2. Build the schema
-
-We used best-fit framework synthesis to compare existing classifications with accounts of decision-making ([Carroll, Booth and Cooper, 2011](https://doi.org/10.1186/1471-2288-11-29), [Carroll et al., 2013](https://doi.org/10.1186/1471-2288-13-37)). We recorded where taxonomies recognise an agent, exclude it or leave its status open. [Table S1](s1.qmd) retains these disagreements.
-
-We distinguished [18 agent kinds](agents.qmd) and [59 decision styles](styles.qmd). We grouped the styles into 11 families under assessment, variation and interaction. An agent may use several styles, and agents of several kinds may use the same style. We wrote three formulations per concept so the search could recognise accounts that use different terms.
-
-## 3. Apply the definitions
-
-For the seeds, we compared passages from the available full texts with the definitions using semantic similarity ([Schopf, Braun and Matthes, 2022](https://doi.org/10.1145/3582768.3582795)). Two language models independently coded accounts of agents against a template containing the definitions. Related approaches describe both the uses and the limits of model-assisted coding ([Ziems et al., 2024](https://doi.org/10.1162/coli_a_00502), [Khraisha et al., 2024](https://doi.org/10.1002/jrsm.1715)). The extent of full-text verification and the role of scores in selecting passages for each coding task remain under review.
-
-For the Atlas, we scored titles and available abstracts. The 6 December analysis used Qwen, Harrier and Nemotron to rank texts separately for each definition. We retained a tag when every available model put the work in its top 5% for the query and the Nemotron reranker placed the match in the top half of the shortlist. Multiple tags can apply to the same work. A missing tag may reflect limited text coverage or the threshold.
-
-## 4. Compare design methods with agents’ choices
-
-For each of 35 design works, two coders read an abstract or opening passage and selected passages for agent kinds and decision styles. The comparison retains 31 works. Coders identified the main methods, the agents in view, who made each choice and whether the method supported, overrode or overlooked an agent’s own decision.
-
-We distinguished computational design, sensing and interfaces, representation and guardianship, role-play, participatory frameworks, applied experiments, ethnographic approaches and speculation. Coders could describe another method when none fitted. For example, an animal may leave an interface, a guardian may speak for a river, or a designer may choose specifications for a habitat. These are three different decisions. [Table S2](s2.qmd) identifies who decides in each example.
-
-For each agent and style we considered the spatial reach, duration and complexity of the goal. The [scale guide](scales.qmd) gives the bands and their theoretical sources.
-
-## 5. Grow the citation network
-
-We followed citations from 329 starting works through Dimensions ([Hook, Porter and Herzog, 2018](https://doi.org/10.3389/frma.2018.00023), [Wohlin, 2014](https://doi.org/10.1145/2601248.2601268)). OpenAlex supplied additional metadata, including year, venue and discipline. The [seed register](seeds.qmd) separates direct matches from works reached through citations.
-
-We used extended direct citation to link works, giving less weight to similarity between titles and abstracts ([Ahlgren et al., 2020](https://doi.org/10.1162/qss_a_00027), [Waltman et al., 2020](https://doi.org/10.1162/qss_a_00035), [Boyack and Klavans, 2020](https://doi.org/10.1162/qss_a_00085)). We grouped the network at several resolutions with the Leiden algorithm ([Traag, Waltman and van Eck, 2019](https://doi.org/10.1038/s41598-019-41695-z)).
-
-## 6. Map research and policy
-
-The projection places closely linked works near one another ([Grover and Leskovec, 2016](https://doi.org/10.1145/2939672.2939754), [McInnes, Healy and Melville, 2018](https://doi.org/10.48550/arXiv.1802.03426)). We use each [cluster](clusters.qmd) as a unit of human attention. The layout contains 31,493 works. Omitting clusters 41, 43 and 44 leaves 31,399 works in the visible Atlas.
-
-### The design pattern {#design-pattern}
-
-The design pattern comprises 2,890 visible works reached through design seed routes. The interactive Atlas also includes a broader design selection of 3,527. Use the smaller set for the comparisons here.
-
-The cluster outlines use the original layout as the reference. The work threshold requires at least ten design works and a share at least as high as 2,890 of 31,493 (9.18%). The citation threshold requires at least ten links to the design pattern and a share at least as high as 27,416 of 283,259 (9.68%). We count distinct directed links between works in the layout, excluding self-links. Fifteen clusters meet both thresholds. Six meet only the citation threshold.
-
-### Policy and knowledge flows
-
-We used Overton to trace policy documents citing mapped works ([Szomszor and Adie, 2022](https://doi.org/10.1162/qss_a_00204)). The [policy uptake table](policy.qmd) gives the screen and rates. For diffusion we examine the breadth of disciplines citing a cluster ([Stirling, 2007](https://doi.org/10.1098/rsif.2007.0213)). For exchange we compare citation counts between clusters with counts expected from their incoming and outgoing links ([Zhou, Guns and Engels, 2023](https://doi.org/10.1002/asi.24829)). Citation paths trace the intermediate works connecting two regions.
-
-## 7. Compare decision styles {#pair-method}
-
-The [pair table](pairs.qmd) compares the design pattern with the whole Atlas. We consider all 18 × 59 possible combinations before selecting pairs to rate. The 17 December trial permits every style for every agent kind at the search stage.
-
-**Weighting.** For each cluster we sum one plus the policy document’s own Overton citation count across policy links to its works. We divide by the number of works in that cluster and assign the resulting weight to every work there. The uptake table instead counts distinct documents in each cluster.
-
-**Lift.** Within each set, let *N* be the sum of weights of all works, *A* the sum for works tagged with the agent, *S* the sum for the style, and *B* the sum for works tagged with both. Lift equals *B × N / (A × S)*. Independence would give a lift of one. We calculate the design and Atlas values separately.
-
-**Lower limit.** We estimate the effective count of jointly tagged works by dividing the square of their total weight by the sum of their squared weights. We multiply lift by the lower endpoint of the 95% Poisson interval for that effective count, divided by the effective count. This addresses counting variation only. Errors in tagging and uncertainty about who decides remain.
-
-**Selection and ordering.** A pair passes in a set if at least ten works carry both tags and the lower limit reaches 1.5. We use the unweighted count for the ten-work minimum. Within each agent kind we order passing Atlas pairs by descending lower limit. The top-five filter selects the first five of those ranks. The earlier [frequency analysis](earlier-ranks.qmd) used another denominator.
-
-**Reading the circles in Figure 3.** Filled circles pass in design. For these, area follows design lift. Outlines use Atlas lift. Paler outlines indicate weaker support. The [ratings](scales.qmd) describe a goal in the context of a particular pairing. The table includes rated pairs below the thresholds and incorporates subsequent scale corrections. It can therefore differ from the trial illustration.
-
-For comparisons over time, we consider a cluster’s share of all works in the same period, including the windows 2010–2014 and 2020–2024. This allows for growth in the literature ([Bornmann, Haunschild and Mutz, 2021](https://doi.org/10.1057/s41599-021-00903-w)). The Atlas measures attention. A strong association calls for a reading of the underlying cases before drawing conclusions about the agent’s behaviour.
+The [earlier top-five comparison](earlier-ranks.qmd) preserves the frequency ranking used on 15 December. The current pair table ranks by the lower limit of lift.

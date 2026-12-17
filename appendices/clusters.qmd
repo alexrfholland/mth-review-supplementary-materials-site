@@ -2,19 +2,8 @@
 title: "Atlas clusters"
 ---
 
-The [interactive Atlas](https://more-than-human-participation-atlas.gigglycarp1.chatgpt.site/) displays **31,399 works in 61 clusters**. It groups the clusters into 17 broader areas and divides them into 177 topics. The numbers preserve the original map identifiers. The visible map omits clusters 41, 43 and 44.
+[All 61](clusters.qmd) · [44 Atlas descriptions](clusters.html?origin=Atlas) · [17 proposed](clusters.html?origin=Proposed) · [Full map](../media/atlas.jpg) · [Mapping](mapping.qmd) · [Design thresholds](patterns.qmd)
 
-The Atlas supplies 44 descriptions. We propose the other 17 from readings of the clusters. **Leading tags** lists up to five agent kinds and five styles that each occur in at least 5% of the cluster’s works. A work can carry several tags.
-
-<details>
-<summary>How to read the design and policy counts</summary>
-
-The design search places 38 starting works in 12 clusters. Following citations from the design seed reaches 2,890 works across 49 clusters. The design comparison marks 15 clusters that meet both the work and citation thresholds and six that meet only the citation threshold. [Appendix A](protocol.qmd#design-pattern) gives the denominators. The live Atlas also offers a broader design selection of 3,527 works.
-
-The [policy table](policy.qmd) counts distinct citing documents within each cluster. A document can cite several clusters.
-
-</details>
-
-[Open the full map image](../media/atlas.jpg)
+**Roots** counts design starting works. **Design** and **Share** show works reached through design and their share of the cluster. **Policy** counts distinct citing documents. **Tags** lists up to five kinds and styles each present in at least 5% of the cluster’s works.
 
 {{< include _tables/clusters.md >}}

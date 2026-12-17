@@ -2,9 +2,9 @@ lang: en-GB
 project:
   type: website
   output-dir: _site
-  pre-render: python3 tables.py
   render:
     - index.qmd
+    - live.qmd
     - appendices/*.qmd
   resources:
     - data/*.csv
@@ -22,46 +22,66 @@ website:
     title: "More-than-human participation"
     search: true
     style: docked
-    collapse-level: 2
+    collapse-level: 3
     contents:
-      - text: "Overview"
+      - text: "Supplementary materials"
         href: index.qmd
-      - section: "Methods"
+      - section: "1. Live model"
         contents:
-          - text: "Appendix A · Protocol"
-            href: appendices/protocol.qmd
-          - text: "Figure S1 · Review steps"
-            href: appendices/flow.qmd
-          - text: "Seed register"
-            href: appendices/seeds.qmd
-      - section: "Agents and decisions"
-        contents:
-          - text: "Agent kinds"
-            href: appendices/agents.qmd
-          - text: "Decision styles"
-            href: appendices/styles.qmd
-          - text: "Styles by agent"
-            href: appendices/pairs.qmd
-          - text: "Scales of goals"
-            href: appendices/scales.qmd
-      - section: "Atlas"
-        contents:
-          - text: "Interactive Atlas ↗"
+          - text: "Using the Atlas"
+            href: live.qmd
+          - text: "Open the Atlas ↗"
             href: https://more-than-human-participation-atlas.gigglycarp1.chatgpt.site/
-          - text: "Cluster descriptions"
-            href: appendices/clusters.qmd
-          - text: "Policy uptake"
-            href: appendices/policy.qmd
-      - section: "Supplementary tables"
+      - section: "2. Protocols and tables"
         contents:
-          - text: "S1 · Accounts of agents"
-            href: appendices/s1.qmd
-          - text: "S2 · Decisions in the two seeds"
-            href: appendices/s2.qmd
-          - text: "S3 · Types of sources"
-            href: appendices/s3.qmd
-      - text: "Earlier top-five comparison"
-        href: appendices/earlier-ranks.qmd
+          - text: "Appendix A · Protocol index"
+            href: appendices/protocol.qmd
+          - section: "Protocols"
+            contents:
+              - text: "Seeds and coding"
+                href: appendices/coding.qmd
+              - text: "Citation search and screening"
+                href: appendices/corpus.qmd
+              - text: "Extended direct citation"
+                href: appendices/network.qmd
+              - text: "Clustering and mapping"
+                href: appendices/mapping.qmd
+              - text: "Semantic scoring"
+                href: appendices/scoring.qmd
+              - text: "Design and policy"
+                href: appendices/patterns.qmd
+              - text: "Lift"
+                href: appendices/lift.qmd
+              - text: "Scales of goals"
+                href: appendices/scales.qmd
+              - text: "Knowledge flows"
+                href: appendices/flows.qmd
+          - section: "Data tables"
+            contents:
+              - text: "Seeds"
+                href: appendices/seeds.qmd
+              - text: "Agent kinds"
+                href: appendices/agents.qmd
+              - text: "Decision styles"
+                href: appendices/styles.qmd
+              - text: "Styles by agent"
+                href: appendices/pairs.qmd
+              - text: "Clusters"
+                href: appendices/clusters.qmd
+              - text: "Policy uptake"
+                href: appendices/policy.qmd
+          - section: "Article supplements"
+            contents:
+              - text: "Figure S1 · Review steps"
+                href: appendices/flow.qmd
+              - text: "S1 · Accounts of agents"
+                href: appendices/s1.qmd
+              - text: "S2 · Decisions in the seeds"
+                href: appendices/s2.qmd
+              - text: "S3 · Source types"
+                href: appendices/s3.qmd
+              - text: "Earlier top five"
+                href: appendices/earlier-ranks.qmd
   page-footer:
     left: "Review in progress · 17 December 2026"
     right:
@@ -72,7 +92,7 @@ format:
     theme: [default, styles.scss]
     toc: false
     grid:
-      body-width: 1000px
+      body-width: 1160px
       sidebar-width: 265px
     include-before-body:
       text: |

@@ -1,0 +1,44 @@
+---
+title: "Citation search and relevance screening"
+---
+
+The [register](seeds.qmd) records how each starting work entered the search. We followed one generation of references and citing works in Dimensions up to **24 November 2026** ([Wohlin, 2014](https://doi.org/10.1145/2601248.2601268), [Hook, Porter and Herzog, 2018](https://doi.org/10.3389/frma.2018.00023)). OpenAlex provided additional metadata including year, venue and discipline.
+
+## 1. Identify the roots
+
+Combine the design and agency lists by DOI and then by work identifier. Keep both memberships when a work occurs in both lists. Search for books and chapters without a DOI by author and year. Keep the four matches checked by hand as starting works. Books and chapters can lead to research works while remaining outside the map.
+
+The search used [42 design roots](seeds.html?search=Design+incl.+shared) and [289 agency roots](seeds.html?search=Agency+incl.+shared). Two appear in both lists. Of 329 distinct roots, 318 matched directly and 305 appear in the final map.
+
+## 2. Follow citations
+
+| Direction | Ranking within each starting work | Maximum |
+|:---|:---|---:|
+| References | Total citations descending, then work identifier ascending | 100 |
+| Citing works | Four independent lists of 50 by total citations, field citation ratio, Altmetric score and recency. Combine and remove duplicates. | 200 |
+
+We retained eligible articles, preprints and proceedings or conference papers. A work can enter along several routes. Keep the routes for attribution and count the work once in the corpus. A cap on each list limits how far a single widely cited work can determine the map.
+
+## 3. Reconcile the work counts
+
+| Operation | Works |
+|:---|---:|
+| Combined search membership before resolving identifiers | 33,173 |
+| Distinct works after resolving identifiers | 33,159 |
+| Add 887 previously selected design works, of which 359 already occur in the search | 33,687 |
+| Exclude 2,194 works under the relevance rule | 31,493 |
+| Omit 94 works in clusters 41, 43 and 44 from the displayed map | 31,399 |
+
+## 4. Screen for relevance
+
+A starting work can lead to a literature that has little connection with the other seeds. We used two tests together to identify these cases.
+
+1. Count [extended direct citation](network.qmd) links to corpus works beyond the starting works that retrieved the candidate and their citation sets.
+2. Find the highest cosine similarity of the candidate’s unadjusted text vector to the other seed vectors. Rank that score among works with vectors.
+3. Flag the work only when it has **at most one** such link and its score falls **below the tenth percentile**. Exempt the 307 starting works in the pre-screen corpus and the 887 original design works. A missing vector leaves the second test unanswered.
+
+## Sensitivity
+
+At the one-link limit, the fifth, tenth and twentieth percentile thresholds flagged 1,210, 2,194 and 3,696 works respectively. Repeating the chosen test with vectors adjusted for document type flagged 2,135 works. The two selections shared 1,880 works, a Jaccard similarity of 0.77. This comparison measures sensitivity to representation. It leaves the relevance of individual exclusions open to reading.
+
+[Continue to network construction](network.qmd)

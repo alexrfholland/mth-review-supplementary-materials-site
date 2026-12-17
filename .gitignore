@@ -1,6 +1,5 @@
 .quarto/
 _site/
-appendices/_tables/
 .DS_Store
 __pycache__/
 

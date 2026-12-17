@@ -32,9 +32,6 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Generate table includes before Quarto scans the project
-        run: python3 tables.py
-
       - name: Render site
         run: quarto render .
 

@@ -1,5 +1,7 @@
 """Render the public CSV snapshots as searchable, progressively enhanced Quarto tables."""
 import csv
+from hashlib import sha256
+import json
 import re
 from html import escape as esc
 from pathlib import Path
@@ -42,26 +44,46 @@ def cluster(c):
 
 
 def table(name, headers, filters, render, label, rows=None):
+    """Use the review's Great Tables format with the supplement's monochrome theme."""
+    from great_tables import GT
+    import pandas as pd
     filename = "clusters" if name == "policy" else name
     records = read(name) if rows is None else rows
     body = ['<section class="catalogue" aria-label="'+esc(label)+'">',
-            '<form class="filters" hidden><label>Search within this list<input name="find" type="search" placeholder="Type to filter"></label>']
+            '<form class="filters" hidden><label>Search<input name="find" type="search" placeholder="All columns"></label>']
     for field, prompt in filters.items():
-        values = sorted({r[field] for r in records if r[field]}, key=lambda t: int(t) if t.isdecimal() else t.casefold())
+        values = sorted({r[field] for r in records if r[field]}, key=lambda t: (0,int(t)) if t.isdecimal() else (1,t.casefold()))
         opts = ''.join(f'<option>{esc(val)}</option>' for val in values)
+        if name == 'seeds' and field == 'search':
+            opts = '<option>Any root</option><option>Design incl. shared</option><option>Agency incl. shared</option>'+opts
         body.append(f'<label>{esc(prompt)}<select name="{field}"><option value="">All</option>{opts}</select></label>')
     body += ['<button type="reset">Reset</button></form>', '<div class="countbar">',
              f'<output aria-live="polite">{len(records)} records</output>',
-             f'<a href="../data/{filename}.csv" download>Download full CSV ↓</a></div>',
-             '<div class="table-frame" role="region" tabindex="0" aria-label="'+esc(label)+'">',
-             f'<table class="records {name}"><thead><tr>'+''.join(f'<th scope="col">{esc(t)}</th>' for t in headers)+'</tr></thead><tbody>']
-    for row in records:
-        values = render(row)
-        assert len(values) == len(headers)
-        fields = ' '.join(f'data-{k}="{esc(row[k])}"' for k in filters)
-        cells = ''.join(f'<td data-label="{esc(t)}">{v}</td>' for t,v in zip(headers,values))
-        body.append(f'<tr {fields}>{cells}</tr>')
-    body.append('</tbody></table><p class="no-match" hidden>No matches. Clear a filter or reset the list.</p></div></section>')
+             f'<a href="../data/{filename}.csv" download>Full CSV ↓</a></div>',
+             '<div class="table-frame" role="region" tabindex="0" aria-label="'+esc(label)+'">']
+    values = [render(r) for r in records]
+    assert all(len(v) == len(headers) for v in values)
+    # Use stable column IDs, even when labels contain spaces or punctuation.
+    columns = [name+'-'+str(i) for i in range(len(headers))]
+    gt = (GT(pd.DataFrame(values, columns=columns), id='gt-'+name)
+          .cols_label(**dict(zip(columns, headers))).fmt(fns=lambda v: v))
+    doc = gt.as_raw_html(inline_css=False)
+    html = doc[doc.index('<table '):doc.index('</table>')+8]
+    html = html.replace('class="gt_table"',f'class="gt_table records {name}"')
+    html = html.replace('data-quarto-disable-processing="false"','data-quarto-disable-processing="true"')
+    before, tbody = html.split('<tbody',1)
+    rest = iter(records)
+    def row_tag(_):
+        r = next(rest)
+        attrs = ' '.join(f'data-{k}="{esc(r[k])}"' for k in filters)
+        if name == 'seeds':
+            attrs += f' data-extra="{esc(r["doi"]+" "+r["categories"])}"'
+        return ('<tr '+attrs+'>' if attrs else '<tr>')
+    tbody, count = re.subn(r'<tr>', row_tag, tbody)
+    assert count == len(records)
+    html = before+'<tbody'+tbody
+    body.extend(line.strip() for line in html.splitlines() if line.strip())
+    body.append('<p class="no-match" hidden>No matches. Clear a filter or reset the list.</p></div></section>')
     fence = chr(96)*3
     (out / (name+'.md')).write_text(fence+'{=html}\n'+'\n'.join(body)+'\n'+fence+'\n',encoding='utf-8')
 
@@ -71,27 +93,31 @@ def source(x):
     if x['url']:
         assert x['url'].startswith(('http://','https://'))
         title = f'<a href="{esc(x["url"])}">{title}</a>'
-    return [strong(x['citation'])+f'<div>{title}</div>'+sub(esc(x['categories'])),
-            esc(x['comparison']), esc(x['original']) or '∅',
-            esc(x['search'] or '∅')+sub(esc(x['search_result']))+cluster(x['cluster'])]
+    comp = {'Outside comparison':'·','Reclassified case':'Case','Excluded design work':'Excluded'}
+    c=x['cluster']
+    return [esc(x['citation']),f'<span title="{esc(x["categories"])}">{title}</span>',
+            esc(comp.get(x['comparison'],x['comparison'])),esc(x['original'] or '·'),
+            esc(x['search'] or '·'),link('clusters',c,id=c) if c else '·']
 
 
-table('seeds', ['Source','Comparison','Original list','Citation search'],
-      dict(comparison='Comparison', original='Original list', search='Citation search',search_result='Search outcome'),
-      source, 'Source register')
+seeds=read('seeds')
+table('seeds',['Reference','Work','Reading','Original','Search','Cluster'],
+      dict(comparison='Reading sample',original='Original list',search='Search list',search_result='Search outcome'),
+      source,'Source register',seeds)
 
 
-def semantic(x):
-    return (esc(x['definition'])+'<details><summary>Two further formulations</summary><ol start="2">'
-            +''.join('<li>'+esc(x[k])+'</li>' for k in ('form_2','form_3'))+'</ol></details>')
+def more(x,style=False):
+    other = (entry('How it works',esc(x['how']))+entry('Test',esc(x['test']))) if style else ''
+    return ('<details><summary>Details</summary>'+other+
+            entry('Second formulation',esc(x['form_2']))+entry('Third formulation',esc(x['form_3']))+'</details>')
 
 
-table('agents',['Kind of agent','Semantic definition'],{},
-      lambda x: [strong(x['name'])+sub(link('pairs','See associated styles',kind=x['name'])),
-                 semantic(x)],'Kinds of agents')
-table('styles',['Decision style','Semantic definition and test'],dict(group='Group',family='Family'),
-      lambda x:[strong(x['name'])+sub(esc(x['group'])+' · '+esc(x['family']))+sub(link('pairs','See associated agents',style=x['name'])),
-                semantic(x)+entry('How it works',esc(x['how']))+entry('Test',esc(x['test']))],'Decision styles')
+table('agents',['Agent kind','Semantic definition and variants','Styles'],{},
+      lambda x:[strong(x['name']),esc(x['definition'])+' '+more(x),
+                link('pairs','Top five',kind=x['name'],leaders='Top five')],'Agent kinds')
+table('styles',['Style','Family','Group','Semantic definition, test and variants'],dict(group='Group',family='Family'),
+      lambda x:[link('pairs',x['name'],style=x['name']),esc(x['family']),esc(x['group']),
+                esc(x['definition'])+' '+more(x,True)],'Decision styles')
 
 
 def goal(x):
@@ -99,51 +125,44 @@ def goal(x):
 
 
 def tag(x):
-    return (link('styles', x['style'],find=x['style'])+sub(esc(x['family'])))
-
-
-def metric(x,area):
-    start = area+'_policy_lift'
-    n = int(x['n_'+area])
-    if n == 0:
-        return '0 works'
-    values = f'{float(x[start]):,.2f}'+sub(f'Lower {float(x[start+"_low"]):,.2f}') if x[start] else 'Unavailable'
-    return (('<span class="pass">Pass</span> ' if x[area]=='Pass' else '')+values
-            +sub(f'{n:,} '+('work' if n==1 else 'works')))
+    return link('styles', x['style'],find=x['style'])+sub(esc(x['family']))
 
 
 def pair(x):
-    rank = 'Rank '+x['rank'] if x['rank'] else 'Below Atlas threshold'
-    return [link('agents',x['kind'],find=x['kind'])+sub(rank),
-            tag(x)+sub(cluster(x['main_cluster'])),goal(x),metric(x,'atlas'),metric(x,'design')]
+    def lift(area):
+        a=x[area+'_policy_lift']
+        b=x[area+'_policy_lift_low']
+        val=f'{float(a):.2f}' if a else '·'
+        return [(strong(val) if x[area]=='Pass' else val),f'{float(b):.2f}' if b else '·']
+    return [link('agents',x['kind'],find=x['kind']),x['rank'] or '·',
+            link('styles',x['style'],find=x['style']),x['space'],x['time'],x['complexity'],
+            x['n_atlas'],*lift('atlas'),x['n_design'],*lift('design'),
+            link('clusters',x['main_cluster'],id=x['main_cluster'])]
 
 
 pairs=read('pairs')
 for r in pairs:
     r['leaders']='Top five' if r['rank'] and int(r['rank'])<=5 else 'Other pairs'
-table('pairs',['Agent and rank','Decision style','Goal','Atlas lift','Design lift'],
-      dict(kind='Agent kind',style='Decision style',complexity='Complexity',leaders='Atlas ranking',design='Design threshold',atlas='Atlas threshold'),
+table('pairs',['Agent kind','Rank','Decision style','Space','Time','Complexity',
+               'Atlas n','Lift','Lower','Design n','Lift','Lower','Cluster'],
+      dict(kind='Agent kind',style='Style',complexity='Complexity',leaders='Rank',design='Design',atlas='Atlas'),
       pair,'Styles by agent',pairs)
-table('earlier-ranks',['Agent','Rank and style','Goal','Share of combinations'],
+table('earlier-ranks',['Agent','Rank','Style','Space','Time','Complexity','Works','Combinations','Share','Weak fit'],
       dict(kind='Agent kind',complexity='Earlier complexity band'),
-      lambda x:[esc(x['kind']),strong(x['rank']+'. ')+tag(x)+sub('Weak fit' if x['weak_fit'] else ''),
-                goal(x),strong(x['share'])+sub(x['rank_works']+' of '+x['denominator'])],
+      lambda x:[esc(x['kind']),x['rank'],link('styles',x['style'],find=x['style']),
+                x['space'],x['time'],x['complexity'],x['rank_works'],str(x['denominator']),x['share'],x['weak_fit'] or '·'],
       'Earlier top five')
 
 
 def desc(x):
     n = int(x['works'])
-    breakdown = (f'{int(x["route"]):,} design works ({int(x["route"])/n:.1%})'
-                 +sub(x['direct']+' direct design roots')+sub(x['design_threshold'])
-                 +sub(f'{int(x["policy"]):,} policy documents'))
-    return [strong(x['id']+' · '+x['name'])+sub(esc(x['group'])),
-            esc(x['scope'])+sub(esc(x['origin'])+' description')+
-            '<details><summary>Leading tags</summary>'+entry('Agents',esc(x['agents']) or 'None at 5%')+
-            entry('Styles',esc(x['styles']) or 'None at 5%')+'</details>',
-            strong(f'{n:,} works')+sub(breakdown)]
+    return [x['id'],strong(x['name'])+sub(esc(x['group'])),esc(x['scope'])+' <details><summary>Tags</summary>'+entry('Agents',esc(x['agents']) or 'None at 5%')+
+            entry('Styles',esc(x['styles']) or 'None at 5%')+'</details>',x['origin'],
+            f'{n:,}',x['direct'],x['route'],f'{int(x["route"])/n:.1%}',f'{int(x["policy"]):,}']
 
 
-table('clusters',['Cluster','Scope','Coverage'],dict(id='Cluster number',group='Group',origin='Description',design_threshold='Design threshold'),
+table('clusters',['ID','Cluster and group','Scope','Source','Works','Roots','Design','Share','Policy'],
+      dict(id='Cluster',group='Group',origin='Description',design_threshold='Design threshold'),
       desc,'Atlas clusters')
 policy=sorted(read('clusters'),key=lambda x:-int(x['policy'])/int(x['works']))
 peak=max(100*int(x['policy'])/int(x['works']) for x in policy)
@@ -167,3 +186,8 @@ table('s2',['Seed and family','Decision style and example','Agent and source'],d
                 esc(x['agent'])+sub(rich(x['reference']))],'Table S2')
 table('s3',['Type of work','Design seed','Agency seed'],{},
       lambda x:[strong(x['type']),rich(x['design']),rich(x['agency'])],'Table S3')
+
+# Commit the generated includes so a fresh Quarto build needs no Python packages.
+snapshots = [Path('tables.py'), *sorted(Path('data').glob('*.csv')), *sorted(out.glob('*.md'))]
+digest = {str(p):sha256(p.read_bytes()).hexdigest() for p in snapshots}
+(out/'manifest.json').write_text(json.dumps(digest,indent=2)+'\n')

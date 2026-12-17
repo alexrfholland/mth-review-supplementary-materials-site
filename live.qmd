@@ -1,0 +1,29 @@
+---
+title: "Live model"
+---
+
+**[Open the interactive Atlas ↗](https://more-than-human-participation-atlas.gigglycarp1.chatgpt.site/)** · [Atlas guide](https://more-than-human-participation-atlas.gigglycarp1.chatgpt.site/guide.html)
+
+Each dot represents one research work. Start with the same 31,399 works, then change which boundaries, links or policy documents the Atlas displays.
+
+| Question | Atlas control | What to read alongside it |
+|:---|:---|:---|
+| How did a work enter the map? | **Find** by title, author or DOI. Select the work and read **Found by**. | [Seed register](appendices/seeds.qmd) · [Search protocol](appendices/corpus.qmd) |
+| Where does a kind of agent appear? | Choose **Boundaries**, select a kind and switch on **Exact work dots** to inspect individual matches. | [Agent definitions](appendices/agents.qmd) · [Scoring](appendices/scoring.qmd) |
+| Which styles appear with it? | Add a style or family. Compare its outline with the agent’s outline and inspect the works. | [Decision styles](appendices/styles.qmd) · [Pairs and lift](appendices/lift.qmd) |
+| Which works connect two regions? | Select two regions and follow the numbered citation route. **Relationships** compares flows in both directions. | [Network](appendices/network.qmd) · [Knowledge flows](appendices/flows.qmd) |
+| What does policy cite? | Select **Policy**. Compare uptake per 100 works. Use the bubbles to inspect individual documents. | [Policy screen](appendices/patterns.qmd#policy) · [Rates](appendices/policy.qmd) |
+
+### Which results match the review?
+
+The live **More-than-human design** selection contains 3,527 works. For the review we followed the design seed routes to 2,890 works. The [design protocol](appendices/patterns.qmd) separates the two. The live boundaries use region-level prevalence. The [pair table](appendices/pairs.qmd) measures joint tags on individual works.
+
+For example, [cells and microbes with gradient tracking](appendices/pairs.html?kind=Cells+and+microbes&style=Gradient+tracking) occur together in 474 works. Compare the [definition](appendices/styles.html?find=Gradient+tracking) with the cases. A paper can discuss both concepts while attributing the decision to a different agent.
+
+### Model data
+
+- [Public Atlas extract, SQLite in a ZIP archive](https://more-than-human-participation-atlas.gigglycarp1.chatgpt.site/public-atlas.zip). The data dictionary describes the fields.
+- [Cluster diffusion and coverage, CSV](https://more-than-human-participation-atlas.gigglycarp1.chatgpt.site/cluster-diffusion.csv).
+- [Full-size research map](media/atlas.jpg) and [earlier policy map](media/policy-map.jpg).
+
+[Continue to the protocols and tables](appendices/protocol.qmd)
