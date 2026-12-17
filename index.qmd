@@ -2,61 +2,26 @@
 title: "Supplementary materials"
 ---
 
-::: {.hero}
-::: {}
-::: {.intro}
-How far do methods of more-than-human design accommodate the ways other beings make decisions?
-:::
+How far do methods of more-than-human design accommodate the ways other beings make decisions? The review compares accounts of agency with methods that human designers use to include others. The [interactive Atlas](https://more-than-human-participation-atlas.gigglycarp1.chatgpt.site/) traces how much attention these ways of deciding receive across research and policy.
 
-The review compares accounts of agency with methods that human designers use to include others. The Atlas then traces how much attention these ways of deciding receive across research and policy.
+## Supplementary data
 
-[Explore the interactive Atlas ↗](https://more-than-human-participation-atlas.gigglycarp1.chatgpt.site/){.btn .btn-primary}
+- [Seed register](appendices/seeds.qmd) with the two reading samples and the 329 starting works for the citation search
+- [Semantic definitions for all 18 agent kinds](appendices/agents.qmd)
+- [Definitions and tests for 59 decision styles in 11 families](appendices/styles.qmd)
+- [Top decision styles by agent](appendices/pairs.qmd) and the [spatial reach, time and complexity](appendices/scales.qmd) of each goal
+- [Descriptions of the 61 clusters](appendices/clusters.qmd) and the distribution of the 2,890 works in the design pattern
+- [Policy documents per 100 works in each cluster](appendices/policy.qmd)
 
-[Read the seven-step protocol](appendices/protocol.qmd)
-:::
+## Methods and tables
 
-::: {}
-[![](media/atlas.jpg){fig-alt="Map of 31,399 works arranged by their relationships in 61 coloured clusters."}](appendices/clusters.qmd)
-:::
-:::
+- [Appendix A. Review protocol](appendices/protocol.qmd)
+- [Figure S1. From the two seeds to the Atlas](appendices/flow.qmd)
+- [Table S1. Accounts of agents](appendices/s1.qmd)
+- [Table S2. Decisions in the two seeds](appendices/s2.qmd)
+- [Table S3. Types of sources](appendices/s3.qmd)
 
-## Explore the evidence
-
-::: {.directory}
-::: {}
-**[Which works did the review use?](appendices/seeds.qmd)**
-Trace the two reading samples and the 329 starting works for the citation search. [Table S3](appendices/s3.qmd) gives examples by source type.
-:::
-
-::: {}
-**[Which agents make decisions?](appendices/agents.qmd)**
-Read the definitions of 18 kinds of agents, then compare how [different taxonomies](appendices/s1.qmd) treat them.
-:::
-
-::: {}
-**[How do they decide?](appendices/styles.qmd)**
-Browse 59 decision styles in 11 families. [Table S2](appendices/s2.qmd) gives 93 examples from the two seeds.
-:::
-
-::: {}
-**[Which styles stand out for each agent?](appendices/pairs.qmd)**
-Compare 429 pairs by their association in the literature and by the [spatial reach, time and complexity of the goal](appendices/scales.qmd).
-:::
-
-::: {}
-**[What does each cluster cover?](appendices/clusters.qmd)**
-Browse the 61 descriptions and see where the 2,890 works in the design pattern occur.
-:::
-
-::: {}
-**[Which research does policy cite?](appendices/policy.qmd)**
-Compare the number of citing policy documents with the number of works in each cluster.
-:::
-:::
-
-::: {.banner}
 **Follow one example.** A bacterium can change direction as the concentration of a chemical rises or falls. Compare the [definition of gradient tracking](appendices/styles.html?find=Gradient+tracking) with the [styles associated with cells and microbes](appendices/pairs.html?kind=Cells+and+microbes). The Atlas finds 474 works with both tags. Reading the work tells us who follows the gradient.
-:::
 
 ## What remains open
 

@@ -14,17 +14,13 @@ website:
   title: "More-than-human participation"
   site-url: https://alexrfholland.github.io/mth-review-supplementary-materials-site/
   page-navigation: true
-  search: true
-  navbar:
-    title: "More-than-human participation"
-    background: "#123f40"
-    foreground: "#ffffff"
-    left:
-      - text: "Supplementary materials"
-        href: index.qmd
-      - text: "Interactive Atlas ↗"
-        href: https://more-than-human-participation-atlas.gigglycarp1.chatgpt.site/
+  bread-crumbs: false
+  search:
+    location: sidebar
+    type: textbox
   sidebar:
+    title: "More-than-human participation"
+    search: true
     style: docked
     collapse-level: 2
     contents:
@@ -50,6 +46,8 @@ website:
             href: appendices/scales.qmd
       - section: "Atlas"
         contents:
+          - text: "Interactive Atlas ↗"
+            href: https://more-than-human-participation-atlas.gigglycarp1.chatgpt.site/
           - text: "Cluster descriptions"
             href: appendices/clusters.qmd
           - text: "Policy uptake"
@@ -71,14 +69,18 @@ website:
         href: https://github.com/alexrfholland/mth-review-supplementary-materials-site
 format:
   html:
-    theme: [cosmo, styles.scss]
+    theme: [default, styles.scss]
     toc: false
     grid:
-      body-width: 1100px
-      sidebar-width: 285px
+      body-width: 1000px
+      sidebar-width: 265px
     include-before-body:
       text: |
-        <div class="version">Work in progress <span>17 December 2026</span></div>
+        <div class="version">
+          <span>Work in progress · 17 December 2026</span>
+          <button type="button" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Contents"><i class="bi bi-list" aria-hidden="true"></i></button>
+          <button type="button" aria-label="Search the supplement" onclick="window.quartoOpenSearch()"><i class="bi bi-search" aria-hidden="true"></i></button>
+        </div>
     include-after-body:
       text: |
         <script src="/filter.js" defer></script>

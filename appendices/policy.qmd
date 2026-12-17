@@ -8,7 +8,7 @@ We count each document once per cluster, even when it cites several works there.
 
 ## An earlier map of policy documents
 
-[![Earlier policy map showing the positions of 475 policy documents in relation to research clusters.](../media/policy-map.jpg){width=72%}](../media/policy-map.jpg)
+[Open the original policy map](../media/policy-map.jpg)
 
 The 30 November map places 475 of 504 policy documents. The [interactive Atlas](https://more-than-human-participation-atlas.gigglycarp1.chatgpt.site/) now places 403 of 423 curated documents. Both selections are smaller than the screen below, which counts citations across all eligible policy documents.
 
