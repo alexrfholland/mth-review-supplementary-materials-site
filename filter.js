@@ -16,7 +16,8 @@ for (const section of document.querySelectorAll(".catalogue")) {
   });
   const parameters = new URLSearchParams(location.search);
   // Preserve bookmarks for the original search and screening register.
-  if (bibliography && ["search","original","search_result"].some(key => parameters.has(key))) {
+  if (bibliography && (parameters.get("comparison") === "Agency" ||
+      ["search","original","search_result"].some(key => parameters.has(key)))) {
     location.replace("seed-register.html" + location.search + location.hash);
     continue;
   }
@@ -47,6 +48,10 @@ for (const section of document.querySelectorAll(".catalogue")) {
     frame.scrollTop = 0;
   }
   function matches(row, key, value) {
+    if (bibliography && key === "comparison") {
+      const badges = row.dataset.comparison.split(" ");
+      return value === "Both" ? badges.includes("Agent") && badges.includes("Style") : badges.includes(value);
+    }
     if (key==="search" && value==="Any root") return Boolean(row.dataset.search);
     if (key==="search" && value.endsWith(" incl. shared"))
       return row.dataset.search === "Both" || row.dataset.search === value.split(" ")[0];

@@ -11,7 +11,7 @@ The two samples serve different purposes. They inform the first comparison and s
 :::
 
 ::: {}
-**[Agency seed](seeds.html?comparison=Agency)**
+**[Agency seed](seed-register.html?comparison=Agency)**
 141 provisional works on who makes decisions and how.
 :::
 :::

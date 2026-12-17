@@ -1,5 +1,5 @@
 {
-  "tables.py": "66f476788721f6e4ebe029acea4366e2b84426049ff911a377be091a851cdac4",
+  "tables.py": "58de243bcbc837e11775f9525e47aa6f6290b7c975bf59fc3a30d104efcf066e",
   "data/agents.csv": "14a9f47bd14d1ce9696add8f68fc4314a11af5c8aa3a0cdbaf95beaa293f18d6",
   "data/clusters.csv": "bc72f0dc56a55bf777454a1fd25db436dbc99754cf5473311badda14f0d7bcd9",
   "data/earlier-ranks.csv": "0bca85cec5a228147f013c8c98a607be7bc01efeb7ae97aa63beb9180f082471",
@@ -7,7 +7,7 @@
   "data/s1.csv": "1901f2d3cc259a3c2dc3b7a80c85c49647fe4392a0134cd0bacab3a1a72cb34d",
   "data/s2.csv": "569a5b3783c7cc9e005db3ed787cae399c9bea94fdea87977426349295e38c39",
   "data/s3.csv": "04fb1b1ce47ed923e541ddf0b2ff25675d4b5d5571e55692af9bc4dec0ffba63",
-  "data/seed-bibliography.csv": "fed52f2127d225719e737c8db492878c2f481da80883be0184e0d27125c09de7",
+  "data/seed-bibliography.csv": "60ce2da0a4c05cb73ecc959242181f1c7f775f6032d5125d0a6073458d93ae7b",
   "data/seeds.csv": "fd5416c8de97d9f725bd54b9e262e19aec04a5d60768a6cfb0cd8aca63975560",
   "data/styles.csv": "3fbd9ac93f5dbf43e9d30c66ed8dd0e91523d65b4bb38a1e4d15d9ad32faec81",
   "appendices/_tables/agents.md": "87a6594cc00db2cdc44169e922c04c8f1aa1fb6a9dee666c6310ccbb42b3c7a4",
@@ -18,7 +18,7 @@
   "appendices/_tables/s1.md": "e47cb77b04e7f5845fd3b2e6d2b7af48b1b85af9a23d222d4fd4dcb04584e8c6",
   "appendices/_tables/s2.md": "606f07bd9124884ce16e44db6889754977b104160557b0ac852e613d9d1648f1",
   "appendices/_tables/s3.md": "c0c49e613cc32618281bac57b55efe2bfac572a2ca1b658edc34720fd9c9dfd2",
-  "appendices/_tables/seed-bibliography.md": "55c62d5c6b3c67a3e12ba568cb4d6bb74d236d5e7345b1024e40b2b1f1cb2b2f",
+  "appendices/_tables/seed-bibliography.md": "333979977f34c4466077989066c9ea804dae2a46c6893922afa2448874c0de04",
   "appendices/_tables/seeds.md": "394a23c3ece4f9d41c5e692012134e51b5043c39659fe8199b18b1914993ab97",
   "appendices/_tables/styles.md": "ec66d04b66908e37965cb0b4790eee1ddd46982668805bd754ab63b835809d92"
 }

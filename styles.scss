@@ -170,7 +170,7 @@ main table:not(.records) td:first-child { font-weight: 500; }
 .seed-bibliography th:first-child { width:16%; }
 .seed-bibliography th:nth-child(2) { width:58px; }
 .seed-bibliography th:nth-child(4) { width:24%; }
-.seed-bibliography th:last-child { width:204px; }
+.seed-bibliography th:last-child { width:168px; }
 .seed-bibliography td { padding:5px 7px; }
 .seed-bibliography td:nth-child(4) { color:#4e4e4e; }
 .seed-bibliography td a { text-decoration:none; font-weight:500; }
@@ -184,8 +184,10 @@ main table:not(.records) td:first-child { font-weight: 500; }
   display:block; border-radius:999px; padding:2px 7px; text-align:center;
   font-weight:600; line-height:1.35; font-size:11px;
 }
-.seed-bibliography tr[data-comparison="Design"] .pill { background:#4527a0; color:#fff; }
-.seed-bibliography tr[data-comparison="Agency"] .pill { background:#ff9800; color:#301800; }
+.seed-bibliography [data-badge="Design"] { background:#4527a0; color:#fff; }
+.seed-bibliography [data-badge="Agent"] { background:#e7e7e7; color:#292929; }
+.seed-bibliography .pill + .pill { margin-top:3px; }
+.seed-bibliography [data-badge="Style"] { background:#ff9800; color:#301800; }
 @media (min-width:992px) {
   .seed-page .version { display:none; }
 }

@@ -9,7 +9,9 @@ We asked what methods of more-than-human design accommodate and how widely agent
 | Sample | Selection criterion | Recorded comparison |
 |:---|:---|:---|
 | [Design](seeds.html?comparison=Design) | Cover current practice and speculative proposals for including others in design. | 35 works reviewed, four excluded, 31 retained |
-| [Agency](seeds.html?comparison=Agency) | Vary the kind of agent and how it decides, including accounts open to empirical tests. | 179 records, 38 reclassified as cases, 141 retained provisionally |
+| [Agency](seed-register.html?comparison=Agency) | Vary the kind of agent and how it decides, including accounts open to empirical tests. | 179 records, 38 reclassified as cases, 141 retained provisionally |
+
+The [seed bibliography](seeds.qmd) lists the 31 design works and the 80 works in the agency sample that classify agents or ways of deciding. [47 works classify agents](seeds.html?comparison=Agent), [36 classify ways of deciding](seeds.html?comparison=Style) and [three do both](seeds.html?comparison=Both). Each shared work appears once with both badges.
 
 The stopping rule compares coverage of distinct agent kinds and decision styles after repeated random draws of the same size from each sample. We sought consistently wider coverage in agency. The stopping analysis reports 142 agency works. The identifier-based register gives 141. The membership difference and the draw history remain unresolved, so we give no numerical estimate of the stopping margin.
 

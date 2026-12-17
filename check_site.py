@@ -10,7 +10,7 @@ from urllib.parse import unquote, urlsplit
 for filename, expected in json.loads(Path('appendices/_tables/manifest.json').read_text()).items():
     assert sha256(Path(filename).read_bytes()).hexdigest() == expected, f"Rebuild Great Tables with tables.py for {filename}"
 root = Path('_site').resolve()
-counts = {'agents': 18, 'styles': 59, 'seeds': 394, 'seed-bibliography': 172, 'pairs': 429, 'earlier-ranks': 90,
+counts = {'agents': 18, 'styles': 59, 'seeds': 394, 'seed-bibliography': 111, 'pairs': 429, 'earlier-ranks': 90,
           'clusters': 61, 's1': 18, 's2': 93, 's3': 2}
 page_counts = {**counts, 'seeds': counts['seed-bibliography'], 'seed-register': counts['seeds'], 'policy': 61}
 page_counts.pop('seed-bibliography')
@@ -43,19 +43,26 @@ assert sum(bool(r['search']) for r in data['seeds']) == 329
 assert sum(bool(r['cluster']) for r in data['seeds']) == 305
 assert sum(r['comparison'] == 'Design' for r in data['seeds']) == 31
 assert sum(r['comparison'] == 'Agency' for r in data['seeds']) == 141
-# The reading samples are subsets of the register. Match DOI where the register
-# has one, otherwise use the original attribution and year.
-seeds = {'Design': 'design seed', 'Agency': 'agent and decision-styles seed'}
+# Each source has one row, even when it contributes to both taxonomies.
+seeds = {'Design': 'design seed', 'Agent': 'agent taxonomy', 'Style': 'decision-style taxonomy'}
 bib = data['seed-bibliography']
-assert all(all(r[k] for k in ('authors','attribution','year','title','publication','seed')) for r in bib)
+assert all(all(r[k] for k in ('authors','attribution','year','title','publication','classification')) for r in bib)
 assert len({r['title'] for r in bib}) == len(bib)
-by_doi = {unquote(r['doi']).lower() for r in data['seeds'] if r['doi']}
-for key, label in seeds.items():
-    registered = {unquote(r['doi']).lower() or r['citation'] for r in data['seeds'] if r['comparison'] == key}
-    works = [r for r in bib if r['seed'] == label]
-    ids = {r['doi'].lower() if r['doi'].lower() in by_doi else
-           r['attribution'].removesuffix(' (eds)') + ', ' + r['year'] for r in works}
-    assert len(works) == len(registered) and ids == registered, (key, ids ^ registered)
+register = {unquote(r['doi']).lower() or r['citation']: r['comparison'] for r in data['seeds']}
+groups = {key: set() for key in seeds}
+for r in bib:
+    work = r['doi'].lower()
+    if work not in register:
+        work = r['attribution'].removesuffix(' (eds)') + ', ' + r['year']
+    badges = r['classification'].split('; ')
+    assert set(badges) <= set(seeds.values()) and len(badges) == len(set(badges))
+    for key, label in seeds.items():
+        if label in badges:
+            assert register[work] == ('Design' if key == 'Design' else 'Agency'), work
+            groups[key].add(work)
+assert {key:len(v) for key,v in groups.items()} == {'Design':31, 'Agent':47, 'Style':36}
+assert len(groups['Agent'] | groups['Style']) == 80
+assert len(groups['Agent'] & groups['Style']) == 3
 pairs = data['pairs']
 assert len({(r['kind'],r['style']) for r in pairs}) == len(pairs)
 assert sum(r['atlas']=='Pass' for r in pairs) == 381
@@ -103,7 +110,7 @@ for page in sorted(pages):
         assert doc.n == page_counts[path.stem], (path.name,doc.n)
     if path.stem == 'seeds':
         for key, label in seeds.items():
-            assert html.count(f'<span class="pill">{label}</span>') == sum(r['seed'] == label for r in bib)
+            assert html.count(f'<span class="pill" data-badge="{key}">{label}</span>') == len(groups[key])
         assert all(r['url'] in doc.refs for r in bib if r['url'])
         assert 'seed-bibliography.csv' in html and 'Search outcome' not in html
 for path in [*docs, *(root / p for p in apps), *root.rglob('*.csv'), root / 'search.json']:

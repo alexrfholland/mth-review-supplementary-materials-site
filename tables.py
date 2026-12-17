@@ -44,7 +44,7 @@ def cluster(c):
 
 
 def table(name, headers, filters, render, label, rows=None):
-    """Use the review's Great Tables format with the supplement's monochrome theme."""
+    """Render the review's Great Tables as Quarto fragments."""
     from great_tables import GT
     import pandas as pd
     filename = "clusters" if name == "policy" else name
@@ -54,9 +54,9 @@ def table(name, headers, filters, render, label, rows=None):
             '<section class="catalogue bibliography" aria-label="Seed bibliography">',
             '<div class="seed-tools"><form class="filters" hidden>',
             '<input name="find" type="search" aria-label="Search the bibliography" placeholder="Search the bibliography">',
-            '<select name="comparison" aria-label="Filter by seed"><option value="">All seeds</option>',
+            '<select name="comparison" aria-label="Filter by seed"><option value="">All works</option>',
             *(f'<option value="{key}">{badge}</option>' for key, badge in seed_names.items()),
-            '</select></form>',
+            '<option value="Both">Both taxonomies</option></select></form>',
             f'<output aria-live="polite">{len(records)} works</output>',
             f'<a href="../data/{filename}.csv" download>CSV ↓</a></div>',
         ]
@@ -121,7 +121,7 @@ table('seeds',['Reference','Work','Reading','Original','Search','Cluster'],
 
 
 # F1 report table. Keep the full attribution and DOI searchable without extra columns.
-seed_names = {'Design': 'design seed', 'Agency': 'agent and decision-styles seed'}
+seed_names = {'Design': 'design seed', 'Agent': 'agent taxonomy', 'Style': 'decision-style taxonomy'}
 seed_keys = {badge: key for key, badge in seed_names.items()}
 
 
@@ -132,11 +132,14 @@ def bibliography_row(r):
     if r['url']:
         assert r['url'].startswith('https://')
         title = f'<a href="{esc(r["url"])}">{title}</a>'
-    badge = f'<span class="pill">{esc(r["seed"])}</span>'
-    return [authors, esc(r['year']), title, esc(r['publication']), badge]
+    badges = ' '.join(f'<span class="pill" data-badge="{key}">{seed_names[key]}</span>'
+                      for key in r['comparison'].split())
+    return [authors, esc(r['year']), title, esc(r['publication']), badges]
 
 
-bibliography = [dict(r, comparison=seed_keys[r['seed']]) for r in read('seed-bibliography')]
+bibliography = read('seed-bibliography')
+for row in bibliography:
+    row['comparison'] = ' '.join(seed_keys[tag] for tag in row['classification'].split('; '))
 table('seed-bibliography', ['Authors', 'Year', 'Title', 'Publication', 'Seed'],
       {'comparison': 'Seed'}, bibliography_row, 'Seed bibliography', bibliography)
 

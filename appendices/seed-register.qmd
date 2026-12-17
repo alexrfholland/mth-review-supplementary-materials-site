@@ -2,7 +2,7 @@
 title: "Source register"
 ---
 
-[Design · 31](seeds.html?comparison=Design) · [Agency · 141 provisional](seeds.html?comparison=Agency) · [All search roots · 329](seed-register.html?search=Any+root) · [Design roots · 42](seed-register.html?search=Design+incl.+shared) · [Agency roots · 289](seed-register.html?search=Agency+incl.+shared) · [All records · 394](seed-register.qmd)
+[Design · 31](seeds.html?comparison=Design) · [Agency · 141 provisional](seed-register.html?comparison=Agency) · [All search roots · 329](seed-register.html?search=Any+root) · [Design roots · 42](seed-register.html?search=Design+incl.+shared) · [Agency roots · 289](seed-register.html?search=Agency+incl.+shared) · [All records · 394](seed-register.qmd)
 
 **Reading** identifies the comparison sample. **Original** and **Search** record membership in the initial inventory and citation search. A dot marks no entry. [Sampling and exclusions](coding.qmd) · [Search and screening](corpus.qmd)
 
