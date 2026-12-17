@@ -1,0 +1,63 @@
+---
+title: "Supplementary materials"
+---
+
+::: {.hero}
+::: {}
+::: {.intro}
+How far do methods of more-than-human design accommodate the ways other beings make decisions?
+:::
+
+The review compares accounts of agency with methods that human designers use to include others. The Atlas then traces how much attention these ways of deciding receive across research and policy.
+
+[Explore the interactive Atlas ↗](https://more-than-human-participation-atlas.gigglycarp1.chatgpt.site/){.btn .btn-primary}
+
+[Read the seven-step protocol](appendices/protocol.qmd)
+:::
+
+::: {}
+[![](media/atlas.jpg){fig-alt="Map of 31,399 works arranged by their relationships in 61 coloured clusters."}](appendices/clusters.qmd)
+:::
+:::
+
+## Explore the evidence
+
+::: {.directory}
+::: {}
+**[Which works did the review use?](appendices/seeds.qmd)**
+Trace the two reading samples and the 329 starting works for the citation search. [Table S3](appendices/s3.qmd) gives examples by source type.
+:::
+
+::: {}
+**[Which agents make decisions?](appendices/agents.qmd)**
+Read the definitions of 18 kinds of agents, then compare how [different taxonomies](appendices/s1.qmd) treat them.
+:::
+
+::: {}
+**[How do they decide?](appendices/styles.qmd)**
+Browse 59 decision styles in 11 families. [Table S2](appendices/s2.qmd) gives 93 examples from the two seeds.
+:::
+
+::: {}
+**[Which styles stand out for each agent?](appendices/pairs.qmd)**
+Compare 429 pairs by their association in the literature and by the [spatial reach, time and complexity of the goal](appendices/scales.qmd).
+:::
+
+::: {}
+**[What does each cluster cover?](appendices/clusters.qmd)**
+Browse the 61 descriptions and see where the 2,890 works in the design pattern occur.
+:::
+
+::: {}
+**[Which research does policy cite?](appendices/policy.qmd)**
+Compare the number of citing policy documents with the number of works in each cluster.
+:::
+:::
+
+::: {.banner}
+**Follow one example.** A bacterium can change direction as the concentration of a chemical rises or falls. Compare the [definition of gradient tracking](appendices/styles.html?find=Gradient+tracking) with the [styles associated with cells and microbes](appendices/pairs.html?kind=Cells+and+microbes). The Atlas finds 474 works with both tags. Reading the work tells us who follows the gradient.
+:::
+
+## What remains open
+
+This working edition records the evidence available on 17 December 2026. We still need to reconcile one agency seed record, check the full-text coding and review 17 proposed cluster descriptions. The goal ratings and the association thresholds remain provisional. [Appendix A](appendices/protocol.qmd) explains how these choices affect the results.

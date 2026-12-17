@@ -1,0 +1,29 @@
+---
+title: "Figure S1. From the two seeds to the Atlas"
+---
+
+The two samples serve different purposes. They inform the first comparison and supply starting points for a wider citation search.
+
+::: {.directory}
+::: {}
+**[Design seed](seeds.html?comparison=Design)**
+31 works on how designers include others in decisions.
+:::
+
+::: {}
+**[Agency seed](seeds.html?comparison=Agency)**
+141 provisional works on who makes decisions and how.
+:::
+:::
+
+<ol class="steps">
+<li><div><b>Select the two samples</b>Compare reviews, handbooks, taxonomies and frameworks.</div></li>
+<li><div><b>Define the schema</b>Describe 18 agent kinds and 59 styles in 11 families.</div></li>
+<li><div><b>Read and code the texts</b>Follow matches to passages. Identify the agent, the choice and the goal.</div></li>
+<li><div><b>Make the first comparison</b>Which styles do human designers support, override or overlook?</div></li>
+<li><div><b>Follow citations from both seeds</b>329 distinct starting works → 318 direct matches → 305 starting works on the map. Follow their citation networks to build the wider corpus.</div></li>
+<li><div><b>Map the network</b>31,399 visible works → 17 groups → 61 clusters → 177 topics. Add links from 19,472 policy documents.</div></li>
+<li><div><b>Compare design with the wider Atlas</b>Assess pairs of agents and decision styles across the whole map and within the 2,890 works reached from design.</div></li>
+</ol>
+
+[Read the protocol](protocol.qmd) · [Open the Atlas ↗](https://more-than-human-participation-atlas.gigglycarp1.chatgpt.site/)

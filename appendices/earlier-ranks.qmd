@@ -1,0 +1,13 @@
+---
+title: "Earlier top-five comparison"
+---
+
+::: {.note}
+**15 December 2026.** This table preserves the earlier frequency ranking for comparison. The [17 December analysis](pairs.qmd) uses lift and the current goal ratings.
+:::
+
+For each agent kind we counted works carrying both its tag and a style tag in the scored citation corpus. A work could contribute several combinations. Each share divides the pair’s count by the total number of eligible combinations for that agent. We retained five styles per kind.
+
+The earlier analysis required ten works and restricted twelve styles to *Human individuals and institutions* and *Humans with other species and places*. That left 47 eligible styles for each other agent kind. The table preserves the original complexity labels and flags twelve cases where the interpretation appeared weak.
+
+{{< include _tables/earlier-ranks.md >}}

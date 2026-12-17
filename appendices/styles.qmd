@@ -1,0 +1,11 @@
+---
+title: "Decision styles"
+---
+
+A decision style describes how an agent settles on a course of action. We group 59 styles into 11 families according to what settles the choice.
+
+**Assessment** concerns what agents register and weigh. **Variation** concerns how they generate, try or retain alternatives. **Interaction** concerns how agents settle choices together or influence one another.
+
+Each entry gives the three formulations used to search texts, the way the style works and a question for testing the interpretation. [Table S2](s2.qmd) places examples from the two seeds alongside one another.
+
+{{< include _tables/styles.md >}}

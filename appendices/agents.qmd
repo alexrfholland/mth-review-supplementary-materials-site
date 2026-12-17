@@ -1,0 +1,9 @@
+---
+title: "Kinds of agents"
+---
+
+The schema distinguishes 18 kinds of agents. For each kind we used three formulations to find relevant texts. Expand a definition to read its two variants. [Table S1](s1.qmd) records where taxonomies disagree about agency.
+
+The heading *Genes, regulatory networks and viruses* has a wider scope than its search label, *Genes and regulatory networks*. The original formulations below retain that distinction.
+
+{{< include _tables/agents.md >}}

@@ -1,0 +1,19 @@
+---
+title: "Policy uptake"
+---
+
+How many policy documents cite the research in a cluster? The 1 December screen retains 19,472 English-language documents in Overton’s Publication series. Each cites at least two distinct eligible research DOIs on the map.
+
+We count each document once per cluster, even when it cites several works there. A document can contribute to several clusters, so adding the rows would count it repeatedly. The rate divides the number of citing documents by the number of works in the cluster and multiplies by 100. It can exceed 100.
+
+## An earlier map of policy documents
+
+[![Earlier policy map showing the positions of 475 policy documents in relation to research clusters.](../media/policy-map.jpg){width=72%}](../media/policy-map.jpg)
+
+The 30 November map places 475 of 504 policy documents. The [interactive Atlas](https://more-than-human-participation-atlas.gigglycarp1.chatgpt.site/) now places 403 of 423 curated documents. Both selections are smaller than the screen below, which counts citations across all eligible policy documents.
+
+## Documents per 100 research works
+
+The table starts with the highest rate. The download includes the full cluster counts, descriptions and design measures.
+
+{{< include _tables/policy.md >}}

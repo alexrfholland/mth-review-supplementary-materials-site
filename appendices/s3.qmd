@@ -1,0 +1,7 @@
+---
+title: "Table S3. Types of sources"
+---
+
+These examples show how we assembled the two reading samples. The [seed register](seeds.qmd) lists the individual sources and distinguishes works in the comparison from starting works for the citation search.
+
+{{< include _tables/s3.md >}}

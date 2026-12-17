@@ -1,0 +1,9 @@
+---
+title: "Table S2. Decisions in the two seeds"
+---
+
+The table gives 32 examples from design reviews, handbooks, introductions and frameworks and 61 from agency reviews, taxonomies and theories. Each row identifies who decides, the decision style in italics and the source. Select a family to compare the two literatures.
+
+These examples cover 55 of the [59 styles in the schema](styles.qmd). The references and family assignments remain provisional.
+
+{{< include _tables/s2.md >}}

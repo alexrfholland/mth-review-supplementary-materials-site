@@ -1,0 +1,91 @@
+"""Check the rendered release with Python's standard library."""
+from csv import DictReader
+from html.parser import HTMLParser
+from pathlib import Path
+import re
+from urllib.parse import unquote, urlsplit
+
+root = Path('_site').resolve()
+counts = {'agents': 18, 'styles': 59, 'seeds': 394, 'pairs': 429, 'earlier-ranks': 90,
+          'clusters': 61, 's1': 18, 's2': 93, 's3': 2}
+pages = {'index.html'} | {'appendices/' + k + '.html' for k in (*counts, 'flow', 'scales', 'protocol', 'policy')}
+assert pages == {str(p.relative_to(root)) for p in root.rglob('*.html')}
+assert {x.stem for x in root.rglob('*.csv')} == set(counts)
+data = {}
+for name, expected in counts.items():
+    path = root / 'data' / (name + '.csv')
+    assert path.read_bytes() == (Path('data') / path.name).read_bytes()
+    with path.open(encoding='utf-8', newline='') as f:
+        rows = list(DictReader(f))
+    assert len(rows) == expected and all(None not in row and None not in row.values() for row in rows), name
+    data[name] = rows
+
+for k in ('agents','styles'):
+    assert all(all(r[field] for field in ('definition','form_2','form_3')) for r in data[k])
+assert len({r['family'] for r in data['styles']}) == 11
+assert sum(int(r['works']) for r in data['clusters']) == 31399
+assert sum(int(r['route']) for r in data['clusters']) == 2890
+assert sum(bool(r['search']) for r in data['seeds']) == 329
+assert sum(bool(r['cluster']) for r in data['seeds']) == 305
+assert sum(r['comparison'] == 'Design' for r in data['seeds']) == 31
+assert sum(r['comparison'] == 'Agency' for r in data['seeds']) == 141
+pairs = data['pairs']
+assert len({(r['kind'],r['style']) for r in pairs}) == len(pairs)
+assert sum(r['atlas']=='Pass' for r in pairs) == 381
+assert sum(r['design']=='Pass' for r in pairs) == 26
+assert len([r for r in pairs if r['rank'] and int(r['rank']) <= 5]) == 90
+assert {r['kind'] for r in pairs} == {r['name'] for r in data['agents']}
+assert {r['style'] for r in pairs} <= {r['name'] for r in data['styles']}
+assert not any(r['kind']=='Animals as single organisms' and r['style']=='Formal analysis' for r in pairs)
+assert [r['time'] for r in pairs if r['kind']=='Families and social groups' and r['style']=='Voting and averaging'] == ['Middle']
+assert all(r['complexity'] in {'Simple','Anticipatory','Representational'} for r in pairs)
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.refs = []
+        self.ids = set()
+        self.n = 0
+        self.tbody = False
+
+    def handle_starttag(self, tag, items):
+        attrs = dict(items)
+        if tag == 'tbody':
+            self.tbody = True
+        if tag == 'tr' and self.tbody:
+            self.n += 1
+        if attrs.get('id'):
+            self.ids.add(attrs['id'])
+        for attr in ('href','src'):
+            if attrs.get(attr):
+                self.refs.append(attrs[attr])
+
+    def handle_endtag(self, tag):
+        if tag == 'tbody':
+            self.tbody = False
+
+docs = {}
+for page in sorted(pages):
+    path = root / page
+    doc = docs[path] = Links()
+    html = path.read_text(encoding='utf-8')
+    assert 'Work in progress' in html and 'filter.js' in html
+    assert '{{< include' not in html
+    doc.feed(html)
+    if path.stem in counts or path.stem=='policy':
+        assert doc.n == counts.get(path.stem, 61), (path.name,doc.n)
+for path in [*docs, *root.rglob('*.csv'), root / 'search.json']:
+    assert not re.search(r'file:/{2}|/(?:Users|home)/[\w.~-]+/|_scratch/|zotero://|\.sqlite\b|\bTODO\b',path.read_text(encoding='utf-8'),re.I), path
+for path, doc in docs.items():
+    for link in doc.refs:
+        url = urlsplit(link)
+        if url.netloc or url.scheme:
+            assert url.scheme in ('https','http','data','mailto'), (path,link)
+            continue
+        dest = (path.parent / unquote(url.path)).resolve() if url.path else path
+        if dest.is_dir():
+            dest = dest / 'index.html'
+        assert root in dest.parents and dest.is_file(), (path,link)
+        if dest in docs and url.fragment and not url.fragment.startswith('tabset-'):
+            assert unquote(url.fragment) in docs[dest].ids, (path,link)
+print(f'Validated {len(pages)} pages, {len(data)} datasets, internal links, row counts and release totals.')

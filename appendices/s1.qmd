@@ -1,0 +1,9 @@
+---
+title: "Table S1. Accounts of agents"
+---
+
+Which taxonomies recognise each kind of agent, and which exclude it? An asterisk (∗) indicates that a taxonomy leaves the question open. **Firm** and **Proposed** record how the initial reading classified examples in each [decision family](styles.qmd). The [statistical associations](pairs.qmd) come from a separate analysis.
+
+This table preserves the initial comparison. We are checking the taxonomy coding against the full texts.
+
+{{< include _tables/s1.md >}}
