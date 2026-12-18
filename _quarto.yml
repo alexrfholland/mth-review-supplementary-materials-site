@@ -88,8 +88,10 @@ website:
                 href: appendices/s1.qmd
               - text: "S2 · Decisions in the seeds"
                 href: appendices/s2.qmd
-              - text: "S3 · Source types"
-                href: appendices/s3.qmd
+              - text: "S3a · Design seed"
+                href: appendices/seeds.html?comparison=Design
+              - text: "S3b · Agency seed"
+                href: appendices/seeds.html?comparison=Agency
               - text: "Earlier top five"
                 href: appendices/earlier-ranks.qmd
   page-footer:

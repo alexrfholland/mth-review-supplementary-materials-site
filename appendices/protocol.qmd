@@ -6,7 +6,7 @@ title: "Appendix A. Protocols and tables"
 
 | Step | Input and operation | Protocol | Output |
 |:---|:---|:---|:---|
-| 1. Sample | Select comparative accounts of design and agency. | [Sampling and exclusions](coding.qmd) | [Seeds](seeds.qmd) · [Source types](s3.qmd) |
+| 1. Sample | Select comparative accounts of design and agency. | [Sampling and exclusions](coding.qmd) | [Design seed](seeds.html?comparison=Design) · [Agency seed](seeds.html?comparison=Agency) |
 | 2. Define | Compare taxonomies and formulate the schema. | [Framework synthesis](coding.qmd#schema) | [18 kinds](agents.qmd) · [59 styles](styles.qmd) |
 | 3. Code | Identify who makes each decision and what settles the choice. | [Text coding](coding.qmd#coding) · [Definition scoring](scoring.qmd) | [Accounts of agents](s1.qmd) |
 | 4. Compare | Compare the agents’ choices with those designers make for them. | [Design methods](coding.qmd#methods) · [Scales of goals](scales.qmd) | [93 examples](s2.qmd) |

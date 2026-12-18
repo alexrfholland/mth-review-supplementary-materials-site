@@ -1,5 +1,5 @@
 {
-  "tables.py": "1879c6d7ba8cfc865829790ed31381d2e1a040492db22799f56b6c5c1d94ffbd",
+  "tables.py": "5cce5ddec8c0790160a21ef56110539804c96192ca00826b29d38e87106b5c7b",
   "data/additional-references.csv": "4097d2119a64a8d69dcf120ddf7ac1008cd24b7515b6fe72715efe45cfce04bf",
   "data/agents.csv": "14a9f47bd14d1ce9696add8f68fc4314a11af5c8aa3a0cdbaf95beaa293f18d6",
   "data/clusters.csv": "c579eb9a361edc4cb5ea45e7429b58c65ce874c8d971bff2734766bbd51f45cf",
@@ -19,7 +19,7 @@
   "appendices/_tables/policy.md": "ce6aa36e01072f6ad3495549f919da0769a71b4b7cf214863534e306adda7b7f",
   "appendices/_tables/s1.md": "e47cb77b04e7f5845fd3b2e6d2b7af48b1b85af9a23d222d4fd4dcb04584e8c6",
   "appendices/_tables/s2.md": "606f07bd9124884ce16e44db6889754977b104160557b0ac852e613d9d1648f1",
-  "appendices/_tables/s3.md": "c0c49e613cc32618281bac57b55efe2bfac572a2ca1b658edc34720fd9c9dfd2",
-  "appendices/_tables/seed-bibliography.md": "f3ee9c8ff40355c3b3a7f0fdceb8cf8ea410c230217f38e108c6b56007d98d5f",
+  "appendices/_tables/s3.md": "11ac16a832c4b0017d927f70309a397d761728d7a1ffa3705c880c8407729bc5",
+  "appendices/_tables/seed-bibliography.md": "074296be040c06400fad25831671b7994b2645b37b7d03de17c13482516113b3",
   "appendices/_tables/styles.md": "ec66d04b66908e37965cb0b4790eee1ddd46982668805bd754ab63b835809d92"
 }

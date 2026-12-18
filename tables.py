@@ -56,6 +56,8 @@ def table(name, headers, filters, render, label, rows=None):
         options = {key: text for key, text in badge_names.items() if key in keys}
         all_works = 'All works'
         bookmarks = {}
+        if name == 'seed-bibliography':
+            options = {'Design': badge_names['Design'], 'Agency': 'agency seed', **options}
         if name == 'additional-references':
             all_works = 'All Zotero works'
             options.pop('Zotero')
@@ -134,6 +136,9 @@ def bibliography_table(name, column, label):
     rows = read(name)
     for row in rows:
         row['comparison'] = ' '.join(badge_keys[tag] for tag in row['classification'].split('; '))
+        # The agency view includes either taxonomy, without an extra badge or duplicate row.
+        if name == 'seed-bibliography' and {'Agent', 'Style'}.intersection(row['comparison'].split()):
+            row['comparison'] += ' Agency'
     if name == 'additional-references':
         roots = {unquote(r['doi']).lower() for r in read('seeds') if r['search'] and r['doi']}
         for row in rows:
@@ -226,7 +231,7 @@ table('s2',['Seed and family','Decision style and example','Agent and source'],d
       lambda x:[strong(x['seed'])+sub(esc(x['family'])),rich(x['style'])+'<div>'+rich(x['example'])+'</div>',
                 esc(x['agent'])+sub(rich(x['reference']))],'Table S2')
 table('s3',['Type of work','Design seed','Agency seed'],{},
-      lambda x:[strong(x['type']),rich(x['design']),rich(x['agency'])],'Table S3')
+      lambda x:[strong(x['type']),rich(x['design']),rich(x['agency'])],'Examples by source type')
 
 # Commit the generated includes so a fresh Quarto build needs no Python packages.
 snapshots = [Path('tables.py'), *sorted(Path('data').glob('*.csv')), *sorted(out.glob('*.md'))]
