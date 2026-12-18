@@ -3,8 +3,8 @@
 <div class="seed-tools"><form class="filters" hidden>
 <input name="find" type="search" aria-label="Search the bibliography" placeholder="Search the bibliography">
 <select name="comparison" aria-label="Filter by seed"><option value="">All works</option>
-<option value="Design">design seed</option>
-<option value="Agency">agency seed</option>
+<option value="Design">S4 · Design seed</option>
+<option value="Agency">S5 · Agency seed</option>
 <option value="Agent">agent taxonomy</option>
 <option value="Style">decision-style taxonomy</option>
 <option value="Both">Both taxonomies</option>

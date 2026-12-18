@@ -38,7 +38,7 @@ website:
             href: https://more-than-human-participation-atlas.gigglycarp1.chatgpt.site/
           - text: "Decision styles of each agent kind"
             href: agent-styles.qmd
-          - text: "Decision styles: rising or falling"
+          - text: "S8 · Decision styles: rising or falling"
             href: style-trends.qmd
       - section: "2. Protocols and tables"
         contents:
@@ -70,9 +70,9 @@ website:
                 href: appendices/seeds.qmd
               - text: "Additional references"
                 href: appendices/additional-references.qmd
-              - text: "Agent kinds"
+              - text: "S6 · Agent kinds"
                 href: appendices/agents.qmd
-              - text: "Decision styles"
+              - text: "S7 · Decision styles"
                 href: appendices/styles.qmd
               - text: "Styles by agent"
                 href: appendices/pairs.qmd
@@ -88,9 +88,11 @@ website:
                 href: appendices/s1.qmd
               - text: "S2 · Decisions in the seeds"
                 href: appendices/s2.qmd
-              - text: "S3a · Design seed"
+              - text: "S3 · Examples by source type"
+                href: appendices/s3.qmd
+              - text: "S4 · Design seed"
                 href: appendices/seeds.html?comparison=Design
-              - text: "S3b · Agency seed"
+              - text: "S5 · Agency seed"
                 href: appendices/seeds.html?comparison=Agency
               - text: "Earlier top five"
                 href: appendices/earlier-ranks.qmd

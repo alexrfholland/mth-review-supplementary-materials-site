@@ -1,5 +1,5 @@
 ---
-title: "Decision styles"
+title: "Table S7. Decision styles"
 ---
 
 [Assessment](styles.html?group=Assessment) · [Variation](styles.html?group=Variation) · [Interaction](styles.html?group=Interaction) · [All 59](styles.qmd) · [Scoring protocol](scoring.qmd) · [Examples in S2](s2.qmd)

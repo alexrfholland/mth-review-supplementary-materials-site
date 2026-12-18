@@ -28,7 +28,11 @@ Explore 31,399 research works across 61 clusters. Follow individual citations, c
 |:---|:---|:---|
 | [S1. Accounts of agents](appendices/s1.qmd) | Taxonomies, decision literature and families for 18 agent kinds | [CSV](data/s1.csv) |
 | [S2. Decisions in the two seeds](appendices/s2.qmd) | 32 examples from design and 61 from agency | [CSV](data/s2.csv) |
-| [S3a. Design seed](appendices/seeds.html?comparison=Design) | 31 design works | [Both seeds](data/seed-bibliography.csv) |
-| [S3b. Agency seed](appendices/seeds.html?comparison=Agency) | 80 agent and decision-style taxonomies | [Both seeds](data/seed-bibliography.csv) |
+| [S3. Examples by source type](appendices/s3.qmd) | Examples of the types of works in each seed | [CSV](data/s3.csv) |
+| [S4. Design seed](appendices/seeds.html?comparison=Design) | 31 design works | [Both seeds](data/seed-bibliography.csv) |
+| [S5. Agency seed](appendices/seeds.html?comparison=Agency) | 80 agent and decision-style taxonomies | [Both seeds](data/seed-bibliography.csv) |
+| [S6. Agent kinds](appendices/agents.qmd) | Working definitions of 18 kinds of agent | [CSV](data/agents.csv) |
+| [S7. Decision styles](appendices/styles.qmd) | Working definitions of 59 decision styles | [CSV](data/styles.csv) |
+| [S8. Decision-style trends](interactive/style-trends.html) | Changes in attention across research, policy and design | |
 
 The agency sample remains provisional. The [seed protocol](appendices/coding.qmd) records one unresolved difference in membership. The [cluster table](appendices/clusters.html?origin=Proposed) identifies 17 proposed descriptions.

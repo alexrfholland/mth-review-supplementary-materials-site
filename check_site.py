@@ -138,12 +138,12 @@ for page in sorted(pages):
         assert all(r['url'] in doc.refs for r in refs if r['url'])
         assert 'additional-references.csv' in html
     if path.stem == 'seeds':
-        # These two URLs are cited directly in the article as S3a and S3b.
+        # The article cites the design and agency views separately as S4 and S5.
         tags = [set(value.split()) for value in re.findall(r'<tr data-comparison="([^"]+)"', html)]
         assert len(tags) == len(bib)
         assert all(('Agency' in row) == bool({'Agent', 'Style'} & row) for row in tags)
-        for sample, expected in [('Design', 31), ('Agency', 80)]:
-            assert f'<option value="{sample}">' in html
+        for number, sample, expected in [('S4', 'Design', 31), ('S5', 'Agency', 80)]:
+            assert f'<option value="{sample}">{number} · {sample} seed</option>' in html
             assert sum(sample in row for row in tags) == expected
         for key, label in seeds.items():
             assert html.count(f'<span class="pill" data-badge="{key}">{label}</span>') == len(groups[key])

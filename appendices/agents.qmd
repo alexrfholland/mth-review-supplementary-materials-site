@@ -1,5 +1,5 @@
 ---
-title: "Agent kinds"
+title: "Table S6. Agent kinds"
 ---
 
 Each of the 18 kinds has three search formulations. Expand **Details** for the other two. [Taxonomies in S1](s1.qmd) · [Coding protocol](coding.qmd) · [Scoring protocol](scoring.qmd)

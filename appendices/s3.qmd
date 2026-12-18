@@ -1,7 +1,7 @@
 ---
-title: "Examples by source type"
+title: "Table S3. Examples by source type"
 ---
 
-These examples show how we assembled the two reading samples. [Table S3a](seeds.html?comparison=Design) lists the design works and [Table S3b](seeds.html?comparison=Agency) lists the agent and decision-style taxonomies.
+These examples show how we assembled the two reading samples. [Table S4](seeds.html?comparison=Design) lists the design works and [Table S5](seeds.html?comparison=Agency) lists the agent and decision-style taxonomies.
 
 {{< include _tables/s3.md >}}

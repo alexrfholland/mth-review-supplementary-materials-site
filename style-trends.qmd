@@ -1,5 +1,5 @@
 ---
-title: "Decision styles: rising or falling"
+title: "Table S8. Decision styles: rising or falling"
 ---
 
 How the share of each decision style changed between 2010–14 and 2020–24 in research, policy and the design pattern. [Open full screen ↗](interactive/style-trends.html) · [Lift protocol](appendices/lift.qmd)

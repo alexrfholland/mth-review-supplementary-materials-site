@@ -57,7 +57,8 @@ def table(name, headers, filters, render, label, rows=None):
         all_works = 'All works'
         bookmarks = {}
         if name == 'seed-bibliography':
-            options = {'Design': badge_names['Design'], 'Agency': 'agency seed', **options}
+            options.pop('Design')
+            options = {'Design': 'S4 · Design seed', 'Agency': 'S5 · Agency seed', **options}
         if name == 'additional-references':
             all_works = 'All Zotero works'
             options.pop('Zotero')
