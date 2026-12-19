@@ -67,7 +67,7 @@ ul.task-list li input[type="checkbox"] {
 <li><p><strong>Calculated lift.</strong> <span id="lift-reference"></span> The expected joint weight under independence is <em>A</em> × <em>S</em> / <em>N</em>, so</p>
 <p><em>Lift</em> = <em>B</em> × <em>N</em> / (<em>A</em> × <em>S</em>).</p>
 <p>For a single tag, lift is the tag’s share of the set divided by its share of the visible Atlas, under the same weighting. Lift is undefined when either tag has zero weight.</p></li>
-<li><p><strong>Calculated the lower limit.</strong> <span id="lift-lower-limit"></span> With equal weights, the joint count <em>n</em> is the number of works carrying both tags. With unequal weights, <em>n</em> is the effective number of works, (Σ<em>w</em>)² / Σ<em>w</em>² (<a href="https://openlibrary.org/isbn/9780471109495">Kish, 1965</a>). The lower limit <em>L</em> of the exact two-sided 95% Poisson interval is half the 2.5th percentile of the chi-squared distribution with 2<em>n</em> degrees of freedom (<a href="https://doi.org/10.1093/biomet/28.3-4.437">Garwood, 1936</a>). The lower limit of lift is lift × <em>L</em> / <em>n</em>. When the joint weight is zero and both tags have positive weight, the lower limit is zero.</p></li>
+<li><p><strong>Calculated the lower limit.</strong> <span id="lift-lower-limit"></span> With equal weights, the joint count <em>n</em> is the number of works carrying both tags. With unequal weights, <em>n</em> is the effective number of works, (Σ<em>w</em>)² / Σ<em>w</em>². The lower limit <em>L</em> of the exact two-sided 95% Poisson interval is half the 2.5th percentile of the chi-squared distribution with 2<em>n</em> degrees of freedom. The lower limit of lift is lift × <em>L</em> / <em>n</em>. When the joint weight is zero and both tags have positive weight, the lower limit is zero.</p></li>
 <li><p><strong>Selected pairs.</strong> <span id="lift-selection"></span> A pair passed when its lower limit of lift was at least 1.5 and at least ten works carried both tags. The minimum count applies to the number of works, not to the effective number. Within each agent kind, passing pairs were ranked by the lower limit of lift.</p></li>
 <li><p><strong>Compared periods.</strong> For comparisons over time, all inputs were restricted to works published in 2010–14 or in 2020–24, and each period was compared with the Atlas for the same period.</p></li>
 </ol>
@@ -122,13 +122,8 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <h2 id="lift-precedents">Justification and precedents</h2>
 <ul>
-<li><strong><a href="https://doi.org/10.1145/253262.253325">Brin, Motwani, Ullman and Tsur (1997)</a>.</strong> Introduce the ratio of observed to expected co-occurrence as a measure of association in market-basket data. They term it interest; it is now usually called lift.</li>
-<li><strong><a href="https://aclanthology.org/J90-1003/">Church and Hanks (1990)</a>.</strong> Measure the association of two words by comparing their observed co-occurrence with that expected by chance.</li>
 <li><strong><a href="https://doi.org/10.1002/asi.21075">van Eck and Waltman (2009)</a>.</strong> Show that co-occurrence data in scientometrics are best normalised by a probabilistic measure, the association strength, which is proportional to lift.</li>
-<li><strong><a href="https://doi.org/10.1016/S0306-4379(03)00072-3">Tan, Kumar and Srivastava (2004)</a>.</strong> Compare 21 measures of association and show that many give consistent rankings once infrequent items are excluded by a minimum support.</li>
 <li><strong><a href="https://doi.org/10.1371/journal.pone.0308041">Haunschild and Bornmann (2024)</a>.</strong> Compare a subject’s share of a selection with its share of the wider literature.</li>
-<li><strong><a href="https://doi.org/10.1093/biomet/28.3-4.437">Garwood (1936)</a>.</strong> Gives the exact confidence interval for a Poisson count.</li>
-<li><strong><a href="https://openlibrary.org/isbn/9780471109495">Kish (1965)</a>, <em>Survey Sampling</em>.</strong> Defines the effective sample size of weighted observations.</li>
 </ul>
 <p>The threshold of 1.5 for the lower limit and the minimum of ten works are choices for this review.</p>
 <h2 id="lift-validation">Validation</h2>

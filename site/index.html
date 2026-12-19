@@ -1493,6 +1493,12 @@ ul.task-list li input[type="checkbox"] {
 <p>A function is an activity that an agent can perform and an observer can test. Different agents can express a function in different ways. Consider how a honeybee swarm chooses a nest site. Scouts explore possible sites and recruit other bees to visit them. They also signal to inhibit recruitment to rival sites. Once enough bees gather at one site, the swarm commits to it. Communication, exploration and inhibition all contribute to this decision (<a href="https://doi.org/10.1515/9781400835959">Seeley, 2010</a>, <a href="https://doi.org/10.1126/science.1210361">Seeley et al., 2012</a>).</p>
 <p>Refusal can also affect a choice. To attribute refusal to an agent, we need evidence that it had the opportunity to act. For example, superb parrots and squirrel gliders used none of 150 nest boxes in restored woodland. The observation alone leaves open whether they refused the boxes or were absent (<a href="https://doi.org/10.1111/rec.12306">Lindenmayer et al., 2016</a>).</p>
 <h4 id="comparing-goals">B.2.3 Comparing goals</h4>
+<div id="goal-gradient" class="quarto-figure quarto-figure-center" style="display: block; max-width: 30rem; margin-inline: auto;">
+<figure>
+<p><img src="B_agents_and_decisions/B2_decision_making/figures/goal-gradient.jpg" class="img-fluid" alt="A three-by-three grid over a continuous colour gradient. Columns show short, middle and long time horizons. Rows show representational, anticipatory and simple goals from top to bottom. A marker labelled Humans sits at the white point above the middle column."></p>
+<figcaption>Figure B2. Time horizon and complexity of goals. Time horizon increases from left to right and complexity from bottom to top. We place humans at the white point because they can envisage future states and typically plan within a lifetime. The Atlas uses the gradient to show weighted cluster averages before adjusting for spatial reach.</figcaption>
+</figure>
+</div>
 <p>Agents can pursue different goals through the same decision style. For each pairing of agent kind and decision style, we ask how far the goal extends in space, how far it reaches into the future and what the agent needs to represent about that future. The scales adapt the cognitive light cone of <a href="https://doi.org/10.3389/fnsys.2022.768201">Levin (2022)</a>, which characterises an agent by the spatial and temporal extent of the goals it can pursue. They describe the reach of the goal, not of the agent’s perception or action. We record the goal, the reach of action and the observed outcome separately. A person or institution can pursue a complex goal even when it has limited control over distant outcomes (<a href="https://doi.org/10.3389/fnsys.2022.768201">Levin, 2022, pp.&nbsp;11–12</a>).</p>
 <p>The three scales correspond to Table 1 in the article.</p>
 <ul>
@@ -1502,6 +1508,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 <p>We treat humans and human institutions as middle in spatial reach and time horizon and representational in complexity. Their actions can have large and lasting effects, but their goals rarely take account of distant effects or extend beyond a few decades.</p>
 <ul>
+<li><a href="B_agents_and_decisions/B2_decision_making/figures/goal-gradient.jpg" download="goal-gradient.jpg">Download Figure B2</a> · <a href="B_agents_and_decisions/B2_decision_making/figures/goal-gradient.js" download="goal-gradient.js">Download the figure script</a></li>
 <li><a href="#method-f3-2-goal-scales-protocol">Protocol F.3.2</a> describes how we coded the goals of agent kinds and decision styles.</li>
 </ul>
 <h5 id="proposed-common-measure">Earlier proposal for comparing decision styles</h5>
@@ -3360,6 +3367,7 @@ seeds</summary>
 <p>The network connected 31,493 research works through citations and text. A further 307,618 outside works, including documents indexed by Overton, linked research works in the network. We assigned clusters to the research works. After clustering, we searched Overton by DOI to measure policy uptake. We used separate keyword and semantic searches to find policy documents about participation.</p>
 <ul>
 <li><a href="tables/seed-membership.html">Table A9</a> shows how the starting works entered the search and where they appear in the Atlas.</li>
+<li><a href="#method-c3-activity-logging">Protocol C3</a> describes how we traced works to their sources and recorded changes to our judgements.</li>
 <li><a href="#method-d1-network-construction">Protocol D1</a> explains how research works entered the network.</li>
 <li><a href="#overton-inputs">Overton inputs and eligibility rules for policy uptake</a></li>
 </ul>
@@ -3479,6 +3487,32 @@ seeds</summary>
 <ul>
 <li><a href="#method-d2-embeddings">Protocol D2</a> describes the document-type adjustment.</li>
 <li><a href="#method-d1-network-construction">Protocol D1</a> explains how we connected retained works.</li>
+</ul>
+</details>
+<details class="reading-section method" id="method-c3-activity-logging"><summary>Protocol C3. Activity logging and decision tracing</summary>
+<p>A work could enter the review through several routes. We kept each route under the same work identifier so that we could trace how we found the work and count it once.</p>
+<h4 id="method-c3-activity-logging-definitions">Definitions</h4>
+<ul>
+<li><strong>Plan.</strong> A procedure, its rules and the outcomes it allows.</li>
+<li><strong>Activity.</strong> One run of a plan. A workflow can contain several steps, each of which can involve several calls to a tool.</li>
+<li><strong>Outcome.</strong> What an activity did to one work or passage, such as including it in a set or assigning it a rank.</li>
+</ul>
+<h4 id="method-c3-activity-logging-procedure">Procedure</h4>
+<ol type="1">
+<li><strong>Specify the plan.</strong> We distinguished the rules for a procedure from each occasion on which we applied them (<a href="https://www.w3.org/TR/prov-dm/">Moreau and Missier, 2013</a>).</li>
+<li><strong>Record the activity.</strong> We distinguished workflows, steps and tool calls following <a href="https://doi.org/10.1371/journal.pone.0309210">Leo et al. (2024)</a>. A workflow record can describe several steps, who carried them out, the inputs they used and the results they produced.</li>
+<li><strong>Record outcomes.</strong> For each citation route, we recorded the starting work, direction and rank. We linked each cluster assignment to a work and each passage to the activity that produced it.</li>
+<li><strong>Define sets.</strong> We recorded which works each selection step admitted. A work could belong to several sets and count once in each.</li>
+<li><strong>Preserve revisions.</strong> We kept the earlier judgement and recorded what changed, who made the change and why. We treated one decision as a revision of another only when the record explicitly linked them.</li>
+<li><strong>Trace and report.</strong> We followed work identifiers across the activity log and the separate screening records. We counted works entering and leaving each stage, adapting the flow diagram in <a href="https://doi.org/10.1136/bmj.n71">Page et al. (2021)</a>.</li>
+</ol>
+<h4 id="examples">Examples</h4>
+<p><strong>Three routes to one work.</strong> We included <a href="https://doi.org/10.17645/up.v7i3.5288">Olsen (2022)</a> in the design seed. We found the same paper again in the reference lists of <a href="https://doi.org/10.18261/njus.6.1.1">Førde et al. (2025)</a> and <a href="https://doi.org/10.1016/j.destud.2026.101422">Gualtieri et al. (2026)</a>. We recorded all three routes and counted the paper once in cluster 3, <em>More than human geographies</em>.</p>
+<p><strong>A revised judgement.</strong> On 16 December 2026, all three model runs rated the time horizon of <em>voting and averaging</em> in families and social groups as <em>short</em>. The ratings concerned the group’s next movement. On 17 December, the author changed the rating to <em>middle</em> because group members can draw on knowledge accumulated over their lifetimes when choosing a route.</p>
+<ul>
+<li><a href="tables/seed-membership.html">Table A9</a> lists the starting works and their membership at each stage.</li>
+<li><a href="#table-c1">Table C1</a> gives the number of works at each stage of corpus construction.</li>
+<li><a href="#method-f3-2-goal-scales-protocol">Protocol F.3.2</a> describes how we rated the time horizon of goals.</li>
 </ul>
 </details>
 <div class="back-to-contents">
@@ -3689,7 +3723,6 @@ seeds</summary>
 <li><strong>Lee et al. (2021), <a href="https://doi.org/10.1103/PhysRevE.103.052306">Consistency landscape of network communities</a>.</strong> Runs a stochastic detector many times per resolution and accepts ranges where partitions agree and the community count stays flat. The authors found narrow consistent regions in a real network.</li>
 <li><strong>Waltman and van Eck (2012), <a href="https://doi.org/10.1002/asi.22748">A new methodology for constructing a publication-level classification system of science</a>.</strong> Builds nested levels with a resolution and a minimum group size per level.</li>
 <li><strong>Rosvall and Bergstrom (2011), <a href="https://doi.org/10.1371/journal.pone.0018209">Multilevel compression of random walks on networks reveals hierarchical organization in large integrated systems</a>.</strong> The hierarchical map equation chooses the number of levels and modules by minimising code length, with no resolution to set.</li>
-<li><strong>Hubert and Arabie (1985), <a href="https://doi.org/10.1007/BF01908075">Comparing partitions</a>.</strong> Defines the adjusted Rand index, which corrects agreement for chance.</li>
 <li><strong>Hennig (2007), <a href="https://doi.org/10.1016/j.csda.2006.11.025">Cluster-wise assessment of cluster stability</a>.</strong> Assesses each cluster by its best Jaccard match across resampled clusterings.</li>
 </ul>
 <p>We used agreement across starts to guide the choice of resolution. We adapted the nested classification of Waltman and van Eck by choosing a separate topic resolution for each cluster. We adapted Hennig’s test of cluster stability by varying the optimiser’s starting point while keeping the works fixed.</p>
@@ -3829,7 +3862,6 @@ seeds</summary>
 <li><strong>Grover and Leskovec (2016), <a href="https://doi.org/10.1145/2939672.2939754">node2vec: Scalable feature learning for networks</a>.</strong> Learns node representations from biased random walks.</li>
 <li><strong>Rafols, Porter and Leydesdorff (2010), <a href="https://doi.org/10.1002/asi.21368">Science overlay maps: A new tool for research policy and library management</a>.</strong> Places subject categories by the similarity of their citations and draws local sets over that base map.</li>
 <li><strong>Klavans and Boyack (2011), <a href="https://doi.org/10.1002/asi.21444">Using global mapping to create more accurate document-level maps of research fields</a>.</strong> Shows that placing a field’s documents within a global map gives more coherent clusters than mapping them alone.</li>
-<li><strong>Traud et al. (2009), <a href="https://doi.org/10.1063/1.3194108">Visualization of communities in networks</a>.</strong> Places community centres first and members around them.</li>
 <li><strong>McInnes, Healy and Melville (2018), <a href="https://arxiv.org/abs/1802.03426">UMAP: Uniform Manifold Approximation and Projection for dimension reduction</a>.</strong> Reduces dimensions while preserving local neighbourhoods.</li>
 <li><strong>Kobak and Linderman (2021), <a href="https://doi.org/10.1038/s41587-020-00809-z">Initialization is critical for preserving global data structure in both t-SNE and UMAP</a>.</strong> Shows that UMAP’s global structure follows its initialisation and argues for informative starts.</li>
 <li><strong>Islam and Fleischer (2026), <a href="https://doi.org/10.48550/arXiv.2606.04451">On out-of-sample embedding in UMAP</a>.</strong> Finds that UMAP’s transform pushes new points to the edges of existing clusters.</li>
@@ -3858,7 +3890,7 @@ seeds</summary>
 <li><strong>Profile.</strong> The proportion of the coded references or citations that each category accounts for.</li>
 <li><strong>Category distance.</strong> One minus the cosine similarity of two categories’ citation profiles (<a href="https://doi.org/10.1002/asi.21368">Rafols, Porter and Leydesdorff, 2010</a>).</li>
 <li><strong>Spread.</strong> The Rao-Stirling diversity of a profile. For each ordered pair of categories we multiply their shares by their distance and sum these products across all pairs.</li>
-<li><strong>Disciplinary distance.</strong> For profiles A and B we calculate the expected distance between two references, one drawn from each. We subtract half the sum of the two within-profile expectations. This <a href="https://doi.org/10.1016/0040-5809(82)90004-1">Rao dissimilarity</a> is zero for identical profiles.</li>
+<li><strong>Disciplinary distance.</strong> For profiles A and B we calculate the expected distance between two references, one drawn from each. We subtract half the sum of the two within-profile expectations. This Rao dissimilarity is zero for identical profiles.</li>
 </ul>
 <h4 id="method-d9-disciplinary-distance-procedure">Procedure</h4>
 <ol type="1">
@@ -3885,7 +3917,6 @@ seeds</summary>
 <li><strong>Liu, Rafols and Rousseau (2012), <a href="https://doi.org/10.1108/00220411211200310">A framework for knowledge integration and diffusion</a>.</strong> Brings the diversity of what a source draws on and of what draws on it into one framework.</li>
 <li><strong>Porter and Rafols (2009), <a href="https://doi.org/10.1007/s11192-008-2197-2">Is science becoming more interdisciplinary? Measuring and mapping six research fields over time</a>.</strong> Measures the disciplinary diversity of references in research fields.</li>
 <li><strong>Stirling (2007), <a href="https://doi.org/10.1098/rsif.2007.0213">A general framework for analysing diversity in science, technology and society</a>.</strong> Defines the index and its three components.</li>
-<li><strong>Rao (1982), <a href="https://doi.org/10.1016/0040-5809(82)90004-1">Diversity and dissimilarity coefficients: A unified approach</a>.</strong> Derives dissimilarity from the same quadratic entropy that gives diversity.</li>
 </ul>
 <p>We used fractional contributions for references with several categories and compared the same selections using two classifications. This makes the dependence on category assignment visible.</p>
 <h4 id="method-d9-disciplinary-distance-validation-and-results">Validation and results</h4>
@@ -3916,7 +3947,6 @@ seeds</summary>
 <ul>
 <li><strong>Stirling (2007), <a href="https://doi.org/10.1098/rsif.2007.0213">A general framework for analysing diversity in science, technology and society</a>.</strong> Combines variety, balance, and disparity in one index.</li>
 <li><strong>Rafols and Meyer (2010), <a href="https://doi.org/10.1007/s11192-009-0041-y">Diversity and network coherence as indicators of interdisciplinarity: Case studies in bionanoscience</a>.</strong> Pairs diversity over categories with structure from the network, for single papers.</li>
-<li><strong>Rao (1982), <a href="https://doi.org/10.1016/0040-5809(82)90004-1">Diversity and dissimilarity coefficients: A unified approach</a>.</strong></li>
 <li><strong>Liu, Rafols and Rousseau (2012), <a href="https://doi.org/10.1108/00220411211200310">A framework for knowledge integration and diffusion</a>.</strong> Treats the diversity of what a source draws on as integration and of what draws on it as diffusion.</li>
 </ul>
 <p>We applied distance-weighted diversity to the topics a work cited. We used disciplinary distance between the topics to distinguish references spanning distant fields from references spread across closely related ones.</p>
@@ -4374,7 +4404,7 @@ seeds</summary>
 <li><p><strong>Calculated lift.</strong> <span id="lift-reference"></span> The expected joint weight under independence is <em>A</em> × <em>S</em> / <em>N</em>, so</p>
 <p><em>Lift</em> = <em>B</em> × <em>N</em> / (<em>A</em> × <em>S</em>).</p>
 <p>For a single tag, lift is the tag’s share of the set divided by its share of the visible Atlas, under the same weighting. Lift is undefined when either tag has zero weight.</p></li>
-<li><p><strong>Calculated the lower limit.</strong> <span id="lift-lower-limit"></span> With equal weights, the joint count <em>n</em> is the number of works carrying both tags. With unequal weights, <em>n</em> is the effective number of works, (Σ<em>w</em>)² / Σ<em>w</em>² (<a href="https://openlibrary.org/isbn/9780471109495">Kish, 1965</a>). The lower limit <em>L</em> of the exact two-sided 95% Poisson interval is half the 2.5th percentile of the chi-squared distribution with 2<em>n</em> degrees of freedom (<a href="https://doi.org/10.1093/biomet/28.3-4.437">Garwood, 1936</a>). The lower limit of lift is lift × <em>L</em> / <em>n</em>. When the joint weight is zero and both tags have positive weight, the lower limit is zero.</p></li>
+<li><p><strong>Calculated the lower limit.</strong> <span id="lift-lower-limit"></span> With equal weights, the joint count <em>n</em> is the number of works carrying both tags. With unequal weights, <em>n</em> is the effective number of works, (Σ<em>w</em>)² / Σ<em>w</em>². The lower limit <em>L</em> of the exact two-sided 95% Poisson interval is half the 2.5th percentile of the chi-squared distribution with 2<em>n</em> degrees of freedom. The lower limit of lift is lift × <em>L</em> / <em>n</em>. When the joint weight is zero and both tags have positive weight, the lower limit is zero.</p></li>
 <li><p><strong>Selected pairs.</strong> <span id="lift-selection"></span> A pair passed when its lower limit of lift was at least 1.5 and at least ten works carried both tags. The minimum count applies to the number of works, not to the effective number. Within each agent kind, passing pairs were ranked by the lower limit of lift.</p></li>
 <li><p><strong>Compared periods.</strong> For comparisons over time, all inputs were restricted to works published in 2010–14 or in 2020–24, and each period was compared with the Atlas for the same period.</p></li>
 </ol>
@@ -4429,13 +4459,8 @@ seeds</summary>
 </table>
 <h4 id="lift-precedents">Justification and precedents</h4>
 <ul>
-<li><strong><a href="https://doi.org/10.1145/253262.253325">Brin, Motwani, Ullman and Tsur (1997)</a>.</strong> Introduce the ratio of observed to expected co-occurrence as a measure of association in market-basket data. They term it interest; it is now usually called lift.</li>
-<li><strong><a href="https://aclanthology.org/J90-1003/">Church and Hanks (1990)</a>.</strong> Measure the association of two words by comparing their observed co-occurrence with that expected by chance.</li>
 <li><strong><a href="https://doi.org/10.1002/asi.21075">van Eck and Waltman (2009)</a>.</strong> Show that co-occurrence data in scientometrics are best normalised by a probabilistic measure, the association strength, which is proportional to lift.</li>
-<li><strong><a href="https://doi.org/10.1016/S0306-4379(03)00072-3">Tan, Kumar and Srivastava (2004)</a>.</strong> Compare 21 measures of association and show that many give consistent rankings once infrequent items are excluded by a minimum support.</li>
 <li><strong><a href="https://doi.org/10.1371/journal.pone.0308041">Haunschild and Bornmann (2024)</a>.</strong> Compare a subject’s share of a selection with its share of the wider literature.</li>
-<li><strong><a href="https://doi.org/10.1093/biomet/28.3-4.437">Garwood (1936)</a>.</strong> Gives the exact confidence interval for a Poisson count.</li>
-<li><strong><a href="https://openlibrary.org/isbn/9780471109495">Kish (1965)</a>, <em>Survey Sampling</em>.</strong> Defines the effective sample size of weighted observations.</li>
 </ul>
 <p>The threshold of 1.5 for the lower limit and the minimum of ten works are choices for this review.</p>
 <h4 id="lift-validation">Validation</h4>
@@ -4500,7 +4525,6 @@ seeds</summary>
 </ul>
 <h4 id="goal-precedents">Justification and precedents</h4>
 <ul>
-<li><strong><a href="https://doi.org/10.1037/h0031619">Fleiss (1971)</a>.</strong> Defines a measure of agreement among more than two raters that corrects for chance.</li>
 <li><strong><a href="https://doi.org/10.1162/coli_a_00502">Ziems et al. (2024)</a>.</strong> Evaluate large language models as coders of categories and as authors of explanations.</li>
 <li><strong><a href="https://doi.org/10.1002/jrsm.1715">Khraisha et al. (2024)</a>.</strong> Show how chance agreement affects estimates of the performance of language models in systematic reviews.</li>
 </ul>
@@ -4561,7 +4585,7 @@ seeds</summary>
 <p>Agreement was measured for the first 350 pairs only and describes consistency among three runs of the same model. It does not establish that the literature supports attributing a goal to an agent. For Figure 2 we provisionally assigned a middle time horizon and representational complexity to <em>representation and guardianship</em>, and representational complexity to all pairs involving <em>proposed superintelligence</em>.</p>
 </details>
 <details class="reading-section method" id="method-f4-attention-trends-protocol"><summary>Protocol F.4. Comparing changes in attention</summary>
-<p>We kept the 61 Atlas clusters fixed so that changes in their boundaries would not affect the comparison over time (<a href="https://doi.org/10.48550/arXiv.1709.03453">Klavans and Boyack, 2017</a>, <a href="https://doi.org/10.1007/s11192-006-0132-y">Small, 2006</a>). To allow for growth in publishing (<a href="https://doi.org/10.1057/s41599-021-00903-w">Bornmann, Haunschild and Mutz, 2021</a>, <a href="https://doi.org/10.1371/journal.pone.0268433">Nelis et al., 2022</a>), we compared shares in 2010–14 and 2020–24. We kept the three measures separate so that readers could see where research, policy and design moved in different directions.</p>
+<p>We kept the 61 Atlas clusters fixed so that changes in their boundaries would not affect the comparison over time (<a href="https://doi.org/10.48550/arXiv.1709.03453">Klavans and Boyack, 2017</a>). To allow for growth in publishing (<a href="https://doi.org/10.1057/s41599-021-00903-w">Bornmann, Haunschild and Mutz, 2021</a>, <a href="https://doi.org/10.1371/journal.pone.0268433">Nelis et al., 2022</a>), we compared shares in 2010–14 and 2020–24. We kept the three measures separate so that readers could see where research, policy and design moved in different directions.</p>
 <h4 id="trend-clusters">1. Compare clusters</h4>
 <p>For each period, divide the number of research works in a cluster by the number of Atlas works published in that period. Subtract the earlier share from the later share and report the difference in percentage points.</p>
 <h4 id="trend-styles">2. Estimate attention to decision styles</h4>
@@ -4584,7 +4608,7 @@ seeds</summary>
 December 2026)</summary>
 <p>We proposed measuring the attention each area of research received each year through citations in research and policy. The proposal gave the two sources equal weight. The subsequent comparison of five-year periods reports research, policy and design separately.</p>
 <h4 id="annual-units">1. Keep the units fixed</h4>
-<p>We proposed clustering the network once across all years using Leiden (<a href="https://doi.org/10.1038/s41598-019-41695-z">Traag, Waltman and van Eck, 2019</a>). Stable topics support comparisons over time (<a href="https://doi.org/10.48550/arXiv.1709.03453">Klavans and Boyack, 2017</a>). Clustering each period separately would require matching topics that can divide or merge (<a href="https://doi.org/10.1007/s11192-006-0132-y">Small, 2006</a>).</p>
+<p>We proposed clustering the network once across all years using Leiden (<a href="https://doi.org/10.1038/s41598-019-41695-z">Traag, Waltman and van Eck, 2019</a>). Stable topics support comparisons over time (<a href="https://doi.org/10.48550/arXiv.1709.03453">Klavans and Boyack, 2017</a>). Clustering each period separately would require matching topics that can divide or merge.</p>
 <p>We considered four ways to group the works. These were the 13 families, 61 visible clusters, 44 original clusters and 177 visible topics. We would calculate shares separately for each grouping because their boundaries overlap.</p>
 <h4 id="annual-shares">2. Combine two citation shares</h4>
 <p>For each year, calculate the unit’s share of all research citations to Atlas works in Dimensions (<a href="https://doi.org/10.3389/frma.2018.00023">Hook, Porter and Herzog, 2018</a>). Repeat for policy citations in Overton (<a href="https://doi.org/10.1162/qss_a_00204">Szomszor and Adie, 2022</a>). Use the year of the citing publication or policy document.</p>
@@ -4654,6 +4678,7 @@ December 2026)</summary>
 <li><a href="./B_agents_and_decisions/B2_decision_making/decision-making.html#table-b18">Table B18. Attributing decisions to non-neural organisms</a></li>
 <li><a href="./B_agents_and_decisions/B2_decision_making/decision-making.html#table-b19">Table B19. Continual decision-making</a></li>
 <li><a href="./B_agents_and_decisions/B2_decision_making/decision-making.html#table-b20">Table B20. Published classifications of decision-making</a></li>
+<li><a href="./B_agents_and_decisions/B2_decision_making/decision-making.html#goal-gradient">Figure B2. Time horizon and complexity of goals</a></li>
 <li><a href="./B_agents_and_decisions/B2_decision_making/decision-making.html#table-b22">Table B22. Proposed comparison of spatial reach, time and goal complexity in the mini-review</a></li>
 </ul>
 <h4 id="b.3-decision-styles">B.3 Decision styles</h4>
@@ -4760,6 +4785,7 @@ December 2026)</summary>
 <ul>
 <li><a href="./C_corpus_construction/subprotocols/C1_citation_snowballing.html">Protocol C1. Citation snowballing</a></li>
 <li><a href="./C_corpus_construction/subprotocols/C2_relevance_screening.html">Protocol C2. Relevance screening</a></li>
+<li><a href="./C_corpus_construction/subprotocols/C3_activity_logging.html">Protocol C3. Activity logging and decision tracing</a></li>
 </ul>
 <h3 id="protocols-d"><a href="./D_network_and_clustering/network-and-clustering.html">D. Network and clustering</a></h3>
 <ul>
