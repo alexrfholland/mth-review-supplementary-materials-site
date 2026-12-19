@@ -1,0 +1,430 @@
+kind,style,family,group,space,time,complexity,n_atlas,atlas_policy_lift,atlas_policy_lift_low,n_design,design_policy_lift,design_policy_lift_low,atlas,design,main_cluster,rank
+Abiotic processes and prebiotic chemistry,Gradient tracking,Regulating and switching,Assessment,Small,Short,Simple,370,148.649,114.8868,0,0.0,0.0,Pass,Below,24,1
+Abiotic processes and prebiotic chemistry,Active inference,Anticipating and planning,Assessment,Small,Short,Simple,230,134.7796,92.3882,0,,,Pass,Below,7,2
+Abiotic processes and prebiotic chemistry,Developmental target-seeking,Regulating and switching,Assessment,Small,Short,Simple,292,119.9833,85.4127,0,0.0,0.0,Pass,Below,12,3
+Abiotic processes and prebiotic chemistry,Own memory,Following what is stored,Assessment,Small,Short,Simple,182,84.6111,63.0073,0,0.0,0.0,Pass,Below,28,4
+Abiotic processes and prebiotic chemistry,Set-point regulation,Regulating and switching,Assessment,Small,Short,Simple,257,50.4107,34.258,0,0.0,0.0,Pass,Below,7,5
+Abiotic processes and prebiotic chemistry,Building by local rules,Making options,Variation,Small,Short,Simple,135,38.2174,25.9865,0,0.0,0.0,Pass,Below,12,6
+Abiotic processes and prebiotic chemistry,Convergent instrumental goals,Anticipating and planning,Assessment,Small,Short,Simple,178,40.0203,25.3366,0,0.0,0.0,Pass,Below,7,7
+Abiotic processes and prebiotic chemistry,Threshold switch,Regulating and switching,Assessment,Small,Short,Simple,133,24.5521,17.2595,0,0.0,0.0,Pass,Below,12,8
+Abiotic processes and prebiotic chemistry,Alignment with neighbours,Pooling among many,Interaction,Small,Short,Simple,63,27.6635,14.7349,0,0.0,0.0,Pass,Below,24,9
+Abiotic processes and prebiotic chemistry,Supported construction across kinds of agent,Making options,Variation,Small,Short,Simple,88,28.0975,13.0047,1,16.915,0.4283,Pass,Below,12,10
+Abiotic processes and prebiotic chemistry,Growth allocation,Regulating and switching,Assessment,Small,Short,Simple,69,18.6415,12.3303,0,0.0,0.0,Pass,Below,28,11
+Abiotic processes and prebiotic chemistry,Planning with an internal model,Anticipating and planning,Assessment,Small,Short,Simple,56,23.219,12.3004,0,,,Pass,Below,7,12
+Abiotic processes and prebiotic chemistry,Trial and error,"Trying, hedging and selecting",Variation,Small,Short,Simple,76,18.9297,10.8378,0,0.0,0.0,Pass,Below,12,13
+Abiotic processes and prebiotic chemistry,Anticipation from a cue,Regulating and switching,Assessment,Small,Short,Simple,81,12.6019,8.2747,0,0.0,0.0,Pass,Below,28,14
+Abiotic processes and prebiotic chemistry,Selection among variants,"Trying, hedging and selecting",Variation,Small,Long,Simple,70,14.5104,7.5628,0,0.0,0.0,Pass,Below,47,15
+Abiotic processes and prebiotic chemistry,Inherited rule,Following what is stored,Assessment,Small,Long,Simple,29,10.5881,5.087,0,0.0,0.0,Pass,Below,12,16
+Abiotic processes and prebiotic chemistry,Randomising,Using chance and outside signs,Variation,Small,Short,Simple,50,9.6508,5.0618,0,,,Pass,Below,12,17
+Abiotic processes and prebiotic chemistry,Stigmergy,Pooling among many,Interaction,Small,Short,Simple,31,9.7943,4.6601,0,0.0,0.0,Pass,Below,7,18
+Abiotic processes and prebiotic chemistry,Quorum,Pooling among many,Interaction,Small,Short,Simple,23,6.2094,3.6113,0,,,Pass,Below,5,19
+Abiotic processes and prebiotic chemistry,Synchronised timing,Pooling among many,Interaction,Small,Short,Simple,25,8.3777,3.0278,0,0.0,0.0,Pass,Below,5,20
+Abiotic processes and prebiotic chemistry,Individual innovation,Making options,Variation,Small,Short,Simple,10,9.3483,2.5727,0,0.0,0.0,Pass,Below,28,21
+Abiotic processes and prebiotic chemistry,Generative search with models and prototypes,Making options,Variation,Small,Short,Simple,67,4.4359,2.5487,1,12.7292,0.3223,Pass,Below,12,22
+"Genes, regulatory networks and viruses",Threshold switch,Regulating and switching,Assessment,Small,Short,Simple,492,60.8089,53.9577,0,,,Pass,Below,10,1
+"Genes, regulatory networks and viruses",Developmental target-seeking,Regulating and switching,Assessment,Small,Middle,Anticipatory,266,63.7776,50.5976,0,,,Pass,Below,12,2
+"Genes, regulatory networks and viruses",Gradient tracking,Regulating and switching,Assessment,Small,Short,Simple,116,41.2579,30.731,0,,,Pass,Below,12,3
+"Genes, regulatory networks and viruses",Selection among variants,"Trying, hedging and selecting",Variation,Small,Long,Simple,244,35.4483,29.7059,0,,,Pass,Below,10,4
+"Genes, regulatory networks and viruses",Set-point regulation,Regulating and switching,Assessment,Small,Short,Simple,237,31.6664,25.539,0,,,Pass,Below,10,5
+"Genes, regulatory networks and viruses",Randomising,Using chance and outside signs,Variation,Small,Short,Simple,93,25.5915,20.0549,0,,,Pass,Below,10,6
+"Genes, regulatory networks and viruses",Own memory,Following what is stored,Assessment,Small,Middle,Simple,78,21.5611,14.8396,0,,,Pass,Below,12,7
+"Genes, regulatory networks and viruses",Inherited rule,Following what is stored,Assessment,Small,Long,Simple,47,19.9529,13.0803,0,,,Pass,Below,10,8
+"Genes, regulatory networks and viruses",Active inference,Anticipating and planning,Assessment,Small,Short,Anticipatory,53,14.7334,9.0825,0,,,Pass,Below,12,9
+"Genes, regulatory networks and viruses",Growth allocation,Regulating and switching,Assessment,Small,Middle,Simple,70,9.6778,6.9387,0,,,Pass,Below,12,10
+"Genes, regulatory networks and viruses",Building by local rules,Making options,Variation,Small,Middle,Simple,58,13.2938,6.5425,0,,,Pass,Below,12,11
+"Genes, regulatory networks and viruses",Anticipation from a cue,Regulating and switching,Assessment,Small,Short,Anticipatory,67,9.5596,6.2149,0,,,Pass,Below,10,12
+"Genes, regulatory networks and viruses",Recruitment and cross-inhibition,Pooling among many,Interaction,Small,Short,Simple,13,10.5422,4.5139,0,,,Pass,Below,10,13
+"Genes, regulatory networks and viruses",Quorum,Pooling among many,Interaction,Small,Short,Simple,49,8.654,4.3962,0,,,Pass,Below,27,14
+"Genes, regulatory networks and viruses",Partner choice and sanctions,Adjusting between parties,Interaction,Small,Middle,Simple,70,5.7902,4.2,0,,,Pass,Below,11,15
+"Genes, regulatory networks and viruses",Evidence accumulation,Regulating and switching,Assessment,Small,Short,Simple,15,7.6577,4.1976,0,,,Pass,Below,10,16
+"Genes, regulatory networks and viruses",Bet-hedging and diversification,"Trying, hedging and selecting",Variation,Small,Long,Anticipatory,99,3.7115,2.8303,0,,,Pass,Below,10,17
+"Genes, regulatory networks and viruses",Synchronised timing,Pooling among many,Interaction,Small,Short,Anticipatory,23,5.4008,2.4112,0,,,Pass,Below,27,18
+"Genes, regulatory networks and viruses",Generative search with models and prototypes,Making options,Variation,Small,Long,Simple,46,1.8571,1.0815,0,,,Below,Below,12,
+Cells and microbes,Gradient tracking,Regulating and switching,Assessment,Small,Short,Simple,474,212.7739,179.0332,0,,,Pass,Below,28,1
+Cells and microbes,Own memory,Following what is stored,Assessment,Small,Middle,Anticipatory,285,126.3719,100.8955,0,,,Pass,Below,28,2
+Cells and microbes,Active inference,Anticipating and planning,Assessment,Small,Short,Anticipatory,139,79.786,56.2022,0,,,Pass,Below,12,3
+Cells and microbes,Threshold switch,Regulating and switching,Assessment,Small,Short,Simple,278,50.4106,41.4126,0,,,Pass,Below,12,4
+Cells and microbes,Quorum,Pooling among many,Interaction,Small,Short,Simple,197,47.1317,35.3401,0,,,Pass,Below,27,5
+Cells and microbes,Developmental target-seeking,Regulating and switching,Assessment,Small,Short,Anticipatory,186,51.5801,34.2176,0,,,Pass,Below,12,6
+Cells and microbes,Randomising,Using chance and outside signs,Variation,Small,Short,Simple,121,43.0331,30.3097,0,,,Pass,Below,10,7
+Cells and microbes,Recruitment and cross-inhibition,Pooling among many,Interaction,Small,Short,Simple,99,51.4382,30.0662,0,,,Pass,Below,5,8
+Cells and microbes,Alignment with neighbours,Pooling among many,Interaction,Small,Short,Simple,115,40.1417,28.0831,0,,,Pass,Below,5,9
+Cells and microbes,Evidence accumulation,Regulating and switching,Assessment,Small,Short,Simple,102,39.9985,24.9258,0,,,Pass,Below,5,10
+Cells and microbes,Anticipation from a cue,Regulating and switching,Assessment,Small,Short,Anticipatory,168,28.4512,22.3532,0,,,Pass,Below,28,11
+Cells and microbes,Set-point regulation,Regulating and switching,Assessment,Small,Short,Simple,196,28.8571,22.3432,0,,,Pass,Below,12,12
+Cells and microbes,Growth allocation,Regulating and switching,Assessment,Small,Short,Simple,122,25.6487,19.6679,0,,,Pass,Below,28,13
+Cells and microbes,Synchronised timing,Pooling among many,Interaction,Small,Short,Anticipatory,98,22.6879,15.3214,0,,,Pass,Below,5,14
+Cells and microbes,Building by local rules,Making options,Variation,Small,Short,Simple,136,19.6307,14.5429,0,,,Pass,Below,5,15
+Cells and microbes,Stigmergy,Pooling among many,Interaction,Small,Short,Simple,66,15.9655,10.428,0,,,Pass,Below,5,16
+Cells and microbes,Planning with an internal model,Anticipating and planning,Assessment,Small,Short,Anticipatory,37,22.559,9.0942,0,,,Pass,Below,16,17
+Cells and microbes,Inherited rule,Following what is stored,Assessment,Small,Long,Simple,50,18.332,8.3262,0,,,Pass,Below,12,18
+Cells and microbes,Value comparison,Valuing and choosing,Assessment,Small,Short,Simple,53,16.9929,8.0228,0,,,Pass,Below,5,19
+Cells and microbes,Selection among variants,"Trying, hedging and selecting",Variation,Small,Long,Simple,54,12.3726,7.7161,0,,,Pass,Below,10,20
+Cells and microbes,State-dependent choice,Valuing and choosing,Assessment,Small,Short,Simple,32,16.5455,7.6968,0,,,Pass,Below,28,21
+Cells and microbes,Steering another's choice,Adjusting between parties,Interaction,Small,Short,Simple,41,18.9938,7.1545,0,,,Pass,Below,5,22
+Cells and microbes,Exploration and sampling,"Trying, hedging and selecting",Variation,Small,Short,Anticipatory,52,16.0124,6.6558,0,,,Pass,Below,5,23
+Cells and microbes,Trial and error,"Trying, hedging and selecting",Variation,Small,Short,Simple,49,16.2367,6.6454,0,,,Pass,Below,12,24
+Cells and microbes,Satisficing and simple rules,Valuing and choosing,Assessment,Small,Short,Simple,62,12.6091,6.1412,0,,,Pass,Below,5,25
+Cells and microbes,Voting and averaging,Pooling among many,Interaction,Small,Short,Simple,79,8.0607,5.6675,0,,,Pass,Below,5,26
+Cells and microbes,Dominance,Leading and delegating,Interaction,Small,Short,Simple,45,4.9318,3.5251,0,,,Pass,Below,5,27
+Cells and microbes,Convergent instrumental goals,Anticipating and planning,Assessment,Small,Short,Simple,47,9.2482,3.0455,0,,,Pass,Below,7,28
+Cells and microbes,Individual innovation,Making options,Variation,Small,Short,Simple,16,7.0658,2.9416,0,,,Pass,Below,12,29
+Cells and microbes,Partner choice and sanctions,Adjusting between parties,Interaction,Small,Short,Simple,63,4.8634,2.8742,0,,,Pass,Below,27,30
+Cells and microbes,Bet-hedging and diversification,"Trying, hedging and selecting",Variation,Small,Long,Anticipatory,44,3.3581,2.286,0,,,Pass,Below,10,31
+Cells and microbes,Signals across species,Adjusting between parties,Interaction,Small,Short,Simple,19,6.2629,2.1504,0,,,Pass,Below,27,32
+Cells and microbes,Supported construction across kinds of agent,Making options,Variation,Small,Short,Simple,33,3.9764,2.0523,0,,,Pass,Below,12,33
+Cells and microbes,Uncertainty monitoring,Valuing and choosing,Assessment,Small,Short,Simple,37,5.0017,1.7103,0,,,Pass,Below,5,34
+Cells and microbes,Chance meetings,Using chance and outside signs,Variation,Small,Short,Simple,55,3.0808,1.3797,0,,,Below,Below,5,
+Cells and microbes,Habit and routine,Following what is stored,Assessment,Small,Short,Simple,32,3.0576,0.9221,0,,,Below,Below,12,
+"Tissues, organs and immune systems",Developmental target-seeking,Regulating and switching,Assessment,Small,Middle,Anticipatory,609,238.7039,145.2742,0,0.0,0.0,Pass,Below,12,1
+"Tissues, organs and immune systems",Gradient tracking,Regulating and switching,Assessment,Small,Short,Simple,166,45.6398,33.5591,0,0.0,0.0,Pass,Below,12,2
+"Tissues, organs and immune systems",Active inference,Anticipating and planning,Assessment,Middle,Middle,Representational,141,87.8895,20.2989,0,,,Pass,Below,12,3
+"Tissues, organs and immune systems",Threshold switch,Regulating and switching,Assessment,Small,Short,Simple,219,23.4573,18.503,0,0.0,0.0,Pass,Below,12,4
+"Tissues, organs and immune systems",Set-point regulation,Regulating and switching,Assessment,Small,Short,Simple,266,41.8107,18.4,0,0.0,0.0,Pass,Below,12,5
+"Tissues, organs and immune systems",Building by local rules,Making options,Variation,Small,Middle,Simple,148,69.2806,16.8352,0,0.0,0.0,Pass,Below,12,6
+"Tissues, organs and immune systems",Own memory,Following what is stored,Assessment,Small,Middle,Anticipatory,88,23.753,15.6707,0,0.0,0.0,Pass,Below,12,7
+"Tissues, organs and immune systems",Growth allocation,Regulating and switching,Assessment,Small,Middle,Simple,106,17.2297,12.7882,0,0.0,0.0,Pass,Below,12,8
+"Tissues, organs and immune systems",Selection among variants,"Trying, hedging and selecting",Variation,Small,Middle,Simple,94,13.4056,9.988,0,0.0,0.0,Pass,Below,11,9
+"Tissues, organs and immune systems",Partner choice and sanctions,Adjusting between parties,Interaction,Small,Middle,Simple,56,9.1122,6.686,0,,,Pass,Below,11,10
+"Tissues, organs and immune systems",Randomising,Using chance and outside signs,Variation,Small,Short,Simple,41,11.6779,6.4417,0,,,Pass,Below,10,11
+"Tissues, organs and immune systems",Alignment with neighbours,Pooling among many,Interaction,Small,Short,Simple,39,11.6328,5.9063,0,0.0,0.0,Pass,Below,5,12
+"Tissues, organs and immune systems",Evidence accumulation,Regulating and switching,Assessment,Small,Short,Anticipatory,17,12.1477,5.3715,0,,,Pass,Below,10,13
+"Tissues, organs and immune systems",Inherited rule,Following what is stored,Assessment,Small,Long,Simple,33,10.0381,5.2489,0,0.0,0.0,Pass,Below,7,14
+"Tissues, organs and immune systems",Recruitment and cross-inhibition,Pooling among many,Interaction,Small,Short,Simple,20,18.5964,5.0905,0,,,Pass,Below,5,15
+"Tissues, organs and immune systems",Quorum,Pooling among many,Interaction,Small,Short,Simple,40,10.0553,5.0139,0,,,Pass,Below,27,16
+"Tissues, organs and immune systems",Synchronised timing,Pooling among many,Interaction,Small,Short,Anticipatory,26,8.877,4.2613,0,0.0,0.0,Pass,Below,5,17
+"Tissues, organs and immune systems",Supported construction across kinds of agent,Making options,Variation,Small,Middle,Anticipatory,79,7.6305,3.1737,0,0.0,0.0,Pass,Below,12,18
+"Tissues, organs and immune systems",Anticipation from a cue,Regulating and switching,Assessment,Small,Short,Anticipatory,46,5.087,3.1004,0,0.0,0.0,Pass,Below,28,19
+"Tissues, organs and immune systems",Convergent instrumental goals,Anticipating and planning,Assessment,Small,Middle,Anticipatory,74,6.7682,2.862,0,0.0,0.0,Pass,Below,7,20
+"Tissues, organs and immune systems",Stigmergy,Pooling among many,Interaction,Small,Short,Simple,18,3.8694,1.8321,0,0.0,0.0,Pass,Below,5,21
+"Tissues, organs and immune systems",Generative search with models and prototypes,Making options,Variation,Small,Middle,Anticipatory,60,2.6675,1.5677,0,0.0,0.0,Pass,Below,12,22
+"Tissues, organs and immune systems",Trial and error,"Trying, hedging and selecting",Variation,Small,Short,Simple,27,3.3393,1.343,0,0.0,0.0,Below,Below,12,
+Plants and fungi,Growth allocation,Regulating and switching,Assessment,Middle,Middle,Simple,413,80.371,67.4437,4,263.1164,50.0687,Pass,Below,13,1
+Plants and fungi,Gradient tracking,Regulating and switching,Assessment,Small,Short,Simple,241,75.1286,62.355,1,1394.3951,35.303,Pass,Below,28,2
+Plants and fungi,Own memory,Following what is stored,Assessment,Middle,Middle,Anticipatory,237,74.686,62.0446,2,929.5967,112.5785,Pass,Below,13,3
+Plants and fungi,Active inference,Anticipating and planning,Assessment,Middle,Middle,Anticipatory,82,31.4515,22.4329,0,,,Pass,Below,13,4
+Plants and fungi,Anticipation from a cue,Regulating and switching,Assessment,Middle,Middle,Anticipatory,234,26.2768,22.2811,2,730.8363,88.5077,Pass,Below,13,5
+Plants and fungi,Developmental target-seeking,Regulating and switching,Assessment,Middle,Middle,Anticipatory,84,16.5663,11.2439,0,0.0,0.0,Pass,Below,28,6
+Plants and fungi,Steering another's choice,Adjusting between parties,Interaction,Middle,Middle,Anticipatory,34,18.2454,9.0704,0,0.0,0.0,Pass,Below,13,7
+Plants and fungi,State-dependent choice,Valuing and choosing,Assessment,Middle,Middle,Anticipatory,48,11.3155,6.8196,2,697.0916,84.421,Pass,Below,13,8
+Plants and fungi,Partner choice and sanctions,Adjusting between parties,Interaction,Middle,Middle,Simple,64,13.3804,6.674,0,,,Pass,Below,23,9
+Plants and fungi,Threshold switch,Regulating and switching,Assessment,Small,Middle,Simple,95,8.8077,6.4946,0,0.0,0.0,Pass,Below,12,10
+Plants and fungi,Supported construction across kinds of agent,Making options,Variation,Middle,Middle,Anticipatory,46,10.259,6.0208,11,14.2468,1.4122,Pass,Below,13,11
+Plants and fungi,Inherited rule,Following what is stored,Assessment,Middle,Long,Anticipatory,35,9.8984,4.7641,2,1203.556,145.7562,Pass,Below,12,12
+Plants and fungi,Randomising,Using chance and outside signs,Variation,Middle,Middle,Simple,43,8.1242,4.4554,0,,,Pass,Below,10,13
+Plants and fungi,Value comparison,Valuing and choosing,Assessment,Middle,Middle,Anticipatory,36,6.8191,3.1209,0,,,Pass,Below,28,14
+Plants and fungi,Building by local rules,Making options,Variation,Middle,Middle,Simple,44,5.2004,2.9834,0,0.0,0.0,Pass,Below,28,15
+Plants and fungi,Synchronised timing,Pooling among many,Interaction,Middle,Middle,Anticipatory,21,5.846,2.8998,0,0.0,0.0,Pass,Below,13,16
+Plants and fungi,Set-point regulation,Regulating and switching,Assessment,Small,Short,Simple,61,4.5522,2.88,0,0.0,0.0,Pass,Below,12,17
+Plants and fungi,Evidence accumulation,Regulating and switching,Assessment,Middle,Short,Simple,42,6.3541,2.7802,0,,,Pass,Below,28,18
+Plants and fungi,Signals across species,Adjusting between parties,Interaction,Middle,Middle,Anticipatory,12,6.1442,2.7401,0,0.0,0.0,Pass,Below,13,19
+Plants and fungi,Stigmergy,Pooling among many,Interaction,Middle,Middle,Simple,21,7.3036,2.541,0,0.0,0.0,Pass,Below,28,20
+Plants and fungi,Planning with an internal model,Anticipating and planning,Assessment,Middle,Middle,Anticipatory,23,7.103,2.4287,0,,,Pass,Below,13,21
+Plants and fungi,Exploration and sampling,"Trying, hedging and selecting",Variation,Middle,Middle,Anticipatory,25,5.8455,1.9989,0,0.0,0.0,Pass,Below,28,22
+Plants and fungi,Exchange and prices,Pooling among many,Interaction,Middle,Middle,Simple,55,2.845,1.9986,0,0.0,0.0,Pass,Below,23,23
+Plants and fungi,Satisficing and simple rules,Valuing and choosing,Assessment,Middle,Middle,Simple,32,4.606,1.8774,0,,,Pass,Below,28,24
+Plants and fungi,Individual innovation,Making options,Variation,Middle,Middle,Anticipatory,14,4.0993,1.7201,0,0.0,0.0,Pass,Below,13,25
+Plants and fungi,Trial and error,"Trying, hedging and selecting",Variation,Middle,Middle,Anticipatory,19,5.0399,1.55,1,900.3022,22.7937,Pass,Below,12,26
+Animals as single organisms,Steering another's choice,Adjusting between parties,Interaction,Middle,Middle,Anticipatory,107,128.9105,84.4069,0,0.0,0.0,Pass,Below,5,1
+Animals as single organisms,Value comparison,Valuing and choosing,Assessment,Middle,Middle,Anticipatory,236,90.7887,68.6821,0,,,Pass,Below,5,2
+Animals as single organisms,State-dependent choice,Valuing and choosing,Assessment,Middle,Middle,Anticipatory,164,85.7508,62.7493,3,1690.1965,246.9252,Pass,Below,65,3
+Animals as single organisms,Own memory,Following what is stored,Assessment,Middle,Middle,Anticipatory,190,82.0606,60.5354,2,2105.2704,254.958,Pass,Below,25,4
+Animals as single organisms,Exploration and sampling,"Trying, hedging and selecting",Variation,Middle,Middle,Anticipatory,208,83.3906,60.3525,0,0.0,0.0,Pass,Below,5,5
+Animals as single organisms,Individual innovation,Making options,Variation,Middle,Middle,Anticipatory,272,76.7251,58.4007,1,1309.85,33.1625,Pass,Below,65,6
+Animals as single organisms,Evidence accumulation,Regulating and switching,Assessment,Small,Short,Anticipatory,178,71.3566,48.0311,0,,,Pass,Below,5,7
+Animals as single organisms,Recruitment and cross-inhibition,Pooling among many,Interaction,Middle,Short,Anticipatory,137,74.7106,45.8028,0,,,Pass,Below,5,8
+Animals as single organisms,Planning with an internal model,Anticipating and planning,Assessment,Middle,Middle,Representational,225,64.9326,44.7917,0,,,Pass,Below,25,9
+Animals as single organisms,Satisficing and simple rules,Valuing and choosing,Assessment,Middle,Short,Anticipatory,196,60.3848,44.5504,0,,,Pass,Below,5,10
+Animals as single organisms,Inherited rule,Following what is stored,Assessment,Large,Long,Anticipatory,187,61.533,44.058,2,2725.7097,330.0961,Pass,Below,8,11
+Animals as single organisms,Randomising,Using chance and outside signs,Variation,Middle,Short,Simple,102,54.291,36.321,0,,,Pass,Below,5,12
+Animals as single organisms,Copying others,Following what is stored,Assessment,Middle,Middle,Anticipatory,137,43.1077,33.4515,0,0.0,0.0,Pass,Below,8,13
+Animals as single organisms,Uncertainty monitoring,Valuing and choosing,Assessment,Middle,Short,Anticipatory,215,40.3127,29.4324,0,0.0,0.0,Pass,Below,25,14
+Animals as single organisms,Avoidance and non-use,Refusing and leaving,Interaction,Middle,Middle,Anticipatory,69,45.2427,28.0281,1,22.9891,0.582,Pass,Below,25,15
+Animals as single organisms,Stigmergy,Pooling among many,Interaction,Middle,Short,Simple,100,46.1985,27.722,0,0.0,0.0,Pass,Below,5,16
+Animals as single organisms,Trial and error,"Trying, hedging and selecting",Variation,Middle,Middle,Anticipatory,136,42.1757,27.47,1,2038.9267,51.6212,Pass,Below,9,17
+Animals as single organisms,Alignment with neighbours,Pooling among many,Interaction,Middle,Short,Simple,95,39.4254,26.5654,0,0.0,0.0,Pass,Below,5,18
+Animals as single organisms,Active inference,Anticipating and planning,Assessment,Middle,Middle,Representational,97,43.0758,26.3568,0,,,Pass,Below,9,19
+Animals as single organisms,Quorum,Pooling among many,Interaction,Middle,Short,Anticipatory,122,30.8943,22.4749,0,,,Pass,Below,5,20
+Animals as single organisms,Signals across species,Adjusting between parties,Interaction,Middle,Short,Anticipatory,51,24.7201,15.3064,1,259.3356,6.5658,Pass,Below,5,21
+Animals as single organisms,Veto and consent,Refusing and leaving,Interaction,Middle,Middle,Anticipatory,94,23.7647,14.5928,3,73.5461,11.0909,Pass,Below,17,22
+Animals as single organisms,Dominance,Leading and delegating,Interaction,Middle,Middle,Anticipatory,131,18.268,13.1696,0,,,Pass,Below,5,23
+Animals as single organisms,Voting and averaging,Pooling among many,Interaction,Middle,Short,Anticipatory,152,18.778,12.6792,0,0.0,0.0,Pass,Below,5,24
+Animals as single organisms,Leadership granted by followers,Leading and delegating,Interaction,Middle,Middle,Anticipatory,94,17.65,12.0789,0,0.0,0.0,Pass,Below,5,25
+Animals as single organisms,Habit and routine,Following what is stored,Assessment,Middle,Middle,Simple,123,17.3028,11.5696,1,1952.6247,49.4362,Pass,Below,9,26
+Animals as single organisms,Gradient tracking,Regulating and switching,Assessment,Middle,Short,Simple,44,19.0081,11.545,1,3157.9056,79.9512,Pass,Below,12,27
+Animals as single organisms,Synchronised timing,Pooling among many,Interaction,Middle,Middle,Anticipatory,68,12.9665,9.3916,0,0.0,0.0,Pass,Below,5,28
+Animals as single organisms,Anticipation from a cue,Regulating and switching,Assessment,Middle,Middle,Anticipatory,95,13.7999,9.2921,2,1655.135,200.4445,Pass,Below,13,29
+Animals as single organisms,Building by local rules,Making options,Variation,Middle,Middle,Anticipatory,70,9.5158,7.3584,0,0.0,0.0,Pass,Below,5,30
+Animals as single organisms,Growth allocation,Regulating and switching,Assessment,Middle,Middle,Simple,31,10.7945,6.3251,2,487.1796,58.9997,Pass,Below,13,31
+Animals as single organisms,Divination and omens,Using chance and outside signs,Variation,Middle,Short,Anticipatory,71,8.3251,4.5812,0,0.0,0.0,Pass,Below,5,32
+Animals as single organisms,Convergent instrumental goals,Anticipating and planning,Assessment,Middle,Middle,Anticipatory,48,10.5194,4.5658,0,0.0,0.0,Pass,Below,7,33
+Animals as single organisms,Exit and dispersal,Refusing and leaving,Interaction,Middle,Middle,Anticipatory,71,6.7207,3.9788,0,0.0,0.0,Pass,Below,5,34
+Animals as single organisms,Chance meetings,Using chance and outside signs,Variation,Middle,Short,Simple,95,5.8808,3.3121,0,0.0,0.0,Pass,Below,5,35
+Animals as single organisms,Resistance,Refusing and leaving,Interaction,Middle,Middle,Anticipatory,36,5.4747,2.7828,2,63.8798,3.5357,Pass,Below,17,36
+Animals as single organisms,Tradition and culture,Following what is stored,Assessment,Middle,Long,Anticipatory,83,3.4713,2.512,0,0.0,0.0,Pass,Below,8,37
+Animals as single organisms,Exchange and prices,Pooling among many,Interaction,Middle,Middle,Anticipatory,33,2.9713,1.2765,0,0.0,0.0,Below,Below,5,
+Families and social groups,Alignment with neighbours,Pooling among many,Interaction,Middle,Short,Simple,467,195.0157,162.6832,0,,,Pass,Below,5,1
+Families and social groups,Quorum,Pooling among many,Interaction,Middle,Short,Anticipatory,428,187.6904,150.7248,0,,,Pass,Below,5,2
+Families and social groups,Recruitment and cross-inhibition,Pooling among many,Interaction,Middle,Short,Anticipatory,384,174.0629,140.2438,0,,,Pass,Below,5,3
+Families and social groups,Dominance,Leading and delegating,Interaction,Middle,Middle,Anticipatory,482,116.031,97.8115,0,,,Pass,Below,5,4
+Families and social groups,Voting and averaging,Pooling among many,Interaction,Middle,Middle,Anticipatory,474,108.6429,89.4508,0,,,Pass,Below,5,5
+Families and social groups,Copying others,Following what is stored,Assessment,Middle,Middle,Anticipatory,293,108.1752,89.0373,0,,,Pass,Below,5,6
+Families and social groups,Leadership granted by followers,Leading and delegating,Interaction,Middle,Middle,Anticipatory,380,85.8276,72.1145,0,,,Pass,Below,5,7
+Families and social groups,Synchronised timing,Pooling among many,Interaction,Middle,Middle,Anticipatory,339,69.2964,57.9016,0,,,Pass,Below,5,8
+Families and social groups,Stigmergy,Pooling among many,Interaction,Middle,Middle,Simple,233,50.7524,40.8979,0,,,Pass,Below,5,9
+Families and social groups,Signals across species,Adjusting between parties,Interaction,Middle,Short,Anticipatory,122,38.2546,27.3794,0,,,Pass,Below,5,10
+Families and social groups,Building by local rules,Making options,Variation,Middle,Middle,Simple,192,28.3695,21.4387,0,,,Pass,Below,5,11
+Families and social groups,Evidence accumulation,Regulating and switching,Assessment,Middle,Short,Anticipatory,152,27.9476,18.3415,0,,,Pass,Below,5,12
+Families and social groups,Steering another's choice,Adjusting between parties,Interaction,Middle,Middle,Anticipatory,112,24.554,17.5903,0,,,Pass,Below,5,13
+Families and social groups,Individual innovation,Making options,Variation,Middle,Middle,Anticipatory,60,25.2003,16.2454,0,,,Pass,Below,8,14
+Families and social groups,Inherited rule,Following what is stored,Assessment,Middle,Long,Anticipatory,63,19.7266,13.324,0,,,Pass,Below,8,15
+Families and social groups,Exploration and sampling,"Trying, hedging and selecting",Variation,Middle,Middle,Anticipatory,130,16.087,11.6511,0,,,Pass,Below,5,16
+Families and social groups,Chance meetings,Using chance and outside signs,Variation,Middle,Short,Simple,190,13.9756,10.5952,0,,,Pass,Below,5,17
+Families and social groups,Partner choice and sanctions,Adjusting between parties,Interaction,Middle,Middle,Anticipatory,57,13.9476,9.8767,0,,,Pass,Below,4,18
+Families and social groups,Contest,Adjusting between parties,Interaction,Middle,Middle,Anticipatory,68,10.7797,7.7084,0,,,Pass,Below,4,19
+Families and social groups,Exit and dispersal,Refusing and leaving,Interaction,Middle,Middle,Anticipatory,191,9.3315,7.2768,0,,,Pass,Below,5,20
+Families and social groups,Reciprocity,Adjusting between parties,Interaction,Middle,Middle,Anticipatory,70,9.2114,6.6824,0,,,Pass,Below,4,21
+Families and social groups,Satisficing and simple rules,Valuing and choosing,Assessment,Middle,Short,Anticipatory,98,8.5952,5.1143,0,,,Pass,Below,5,22
+Families and social groups,Deliberation,Pooling among many,Interaction,Middle,Middle,Representational,57,7.2804,4.8762,0,,,Pass,Below,5,23
+Families and social groups,Tradition and culture,Following what is stored,Assessment,Middle,Long,Anticipatory,126,6.0685,4.6564,0,,,Pass,Below,8,24
+Families and social groups,Value comparison,Valuing and choosing,Assessment,Middle,Middle,Anticipatory,86,6.145,4.5541,0,,,Pass,Below,5,25
+Families and social groups,Randomising,Using chance and outside signs,Variation,Middle,Short,Simple,85,6.7878,4.1938,0,,,Pass,Below,5,26
+Families and social groups,Veto and consent,Refusing and leaving,Interaction,Middle,Short,Anticipatory,42,6.2241,3.3367,0,,,Pass,Below,5,27
+Families and social groups,Divination and omens,Using chance and outside signs,Variation,Middle,Middle,Anticipatory,77,5.0589,3.2688,0,,,Pass,Below,5,28
+Families and social groups,State-dependent choice,Valuing and choosing,Assessment,Middle,Short,Anticipatory,47,5.4932,3.2306,0,,,Pass,Below,5,29
+Families and social groups,Own memory,Following what is stored,Assessment,Middle,Middle,Representational,18,5.1757,2.0329,0,,,Pass,Below,5,30
+Families and social groups,Uncertainty monitoring,Valuing and choosing,Assessment,Middle,Short,Anticipatory,64,2.3063,1.7553,0,,,Pass,Below,5,31
+Families and social groups,Exchange and prices,Pooling among many,Interaction,Middle,Middle,Anticipatory,53,2.0692,1.2836,0,,,Below,Below,5,
+"Colonies, holobionts and symbiotic partners",Recruitment and cross-inhibition,Pooling among many,Interaction,Middle,Middle,Representational,331,104.5347,83.615,0,,,Pass,Below,5,1
+"Colonies, holobionts and symbiotic partners",Partner choice and sanctions,Adjusting between parties,Interaction,Middle,Middle,Simple,306,66.1501,52.0008,0,,,Pass,Below,11,2
+"Colonies, holobionts and symbiotic partners",Quorum,Pooling among many,Interaction,Middle,Middle,Representational,310,59.5735,48.9642,0,,,Pass,Below,5,3
+"Colonies, holobionts and symbiotic partners",Alignment with neighbours,Pooling among many,Interaction,Middle,Short,Simple,195,58.3925,44.4657,0,0.0,0.0,Pass,Below,5,4
+"Colonies, holobionts and symbiotic partners",Stigmergy,Pooling among many,Interaction,Middle,Middle,Simple,254,47.4351,37.0797,0,0.0,0.0,Pass,Below,5,5
+"Colonies, holobionts and symbiotic partners",Signals across species,Adjusting between parties,Interaction,Middle,Middle,Anticipatory,88,45.0114,32.3393,2,776.1653,30.6061,Pass,Below,5,6
+"Colonies, holobionts and symbiotic partners",Building by local rules,Making options,Variation,Middle,Middle,Simple,254,38.0171,28.5155,0,0.0,0.0,Pass,Below,5,7
+"Colonies, holobionts and symbiotic partners",Synchronised timing,Pooling among many,Interaction,Middle,Middle,Anticipatory,161,32.5132,25.001,0,0.0,0.0,Pass,Below,5,8
+"Colonies, holobionts and symbiotic partners",Growth allocation,Regulating and switching,Assessment,Middle,Middle,Simple,113,37.1683,22.7837,0,0.0,0.0,Pass,Below,23,9
+"Colonies, holobionts and symbiotic partners",Steering another's choice,Adjusting between parties,Interaction,Middle,Middle,Anticipatory,89,33.3421,21.1466,0,0.0,0.0,Pass,Below,5,10
+"Colonies, holobionts and symbiotic partners",Dominance,Leading and delegating,Interaction,Middle,Middle,Anticipatory,178,24.4647,18.6247,0,,,Pass,Below,5,11
+"Colonies, holobionts and symbiotic partners",Voting and averaging,Pooling among many,Interaction,Middle,Middle,Representational,217,20.2232,15.7119,0,0.0,0.0,Pass,Below,5,12
+"Colonies, holobionts and symbiotic partners",Gradient tracking,Regulating and switching,Assessment,Middle,Short,Simple,65,22.4115,14.9732,0,0.0,0.0,Pass,Below,27,13
+"Colonies, holobionts and symbiotic partners",Own memory,Following what is stored,Assessment,Middle,Middle,Anticipatory,48,20.5663,13.369,0,0.0,0.0,Pass,Below,5,14
+"Colonies, holobionts and symbiotic partners",Leadership granted by followers,Leading and delegating,Interaction,Middle,Short,Anticipatory,104,16.9534,11.6884,0,0.0,0.0,Pass,Below,5,15
+"Colonies, holobionts and symbiotic partners",Copying others,Following what is stored,Assessment,Middle,Middle,Anticipatory,71,15.7417,10.3916,0,0.0,0.0,Pass,Below,5,16
+"Colonies, holobionts and symbiotic partners",Developmental target-seeking,Regulating and switching,Assessment,Middle,Middle,Anticipatory,44,20.9541,10.2719,0,0.0,0.0,Pass,Below,11,17
+"Colonies, holobionts and symbiotic partners",Evidence accumulation,Regulating and switching,Assessment,Middle,Middle,Representational,131,14.5893,9.2552,0,,,Pass,Below,5,18
+"Colonies, holobionts and symbiotic partners",Reciprocity,Adjusting between parties,Interaction,Middle,Middle,Simple,92,15.9039,9.1619,0,0.0,0.0,Pass,Below,11,19
+"Colonies, holobionts and symbiotic partners",Value comparison,Valuing and choosing,Assessment,Middle,Middle,Representational,96,16.7613,8.8693,0,,,Pass,Below,5,20
+"Colonies, holobionts and symbiotic partners",Exchange and prices,Pooling among many,Interaction,Middle,Middle,Simple,149,10.3441,7.7016,0,0.0,0.0,Pass,Below,23,21
+"Colonies, holobionts and symbiotic partners",Exploration and sampling,"Trying, hedging and selecting",Variation,Middle,Middle,Anticipatory,97,10.2164,6.0658,0,0.0,0.0,Pass,Below,5,22
+"Colonies, holobionts and symbiotic partners",Contest,Adjusting between parties,Interaction,Middle,Middle,Anticipatory,59,8.7876,5.4298,0,0.0,0.0,Pass,Below,11,23
+"Colonies, holobionts and symbiotic partners",Satisficing and simple rules,Valuing and choosing,Assessment,Middle,Middle,Anticipatory,93,7.1096,4.1984,0,,,Pass,Below,5,24
+"Colonies, holobionts and symbiotic partners",Selection among variants,"Trying, hedging and selecting",Variation,Middle,Long,Simple,47,6.7061,3.9466,0,0.0,0.0,Pass,Below,11,25
+"Colonies, holobionts and symbiotic partners",Anticipation from a cue,Regulating and switching,Assessment,Middle,Middle,Anticipatory,41,6.3417,3.8459,0,0.0,0.0,Pass,Below,13,26
+"Colonies, holobionts and symbiotic partners",Randomising,Using chance and outside signs,Variation,Middle,Short,Simple,77,7.0945,3.6589,0,,,Pass,Below,5,27
+"Colonies, holobionts and symbiotic partners",Veto and consent,Refusing and leaving,Interaction,Middle,Middle,Anticipatory,27,5.703,2.9752,1,93.6628,2.3713,Pass,Below,5,28
+"Colonies, holobionts and symbiotic partners",State-dependent choice,Valuing and choosing,Assessment,Middle,Middle,Anticipatory,24,9.8342,2.74,0,0.0,0.0,Pass,Below,5,29
+"Colonies, holobionts and symbiotic partners",Inherited rule,Following what is stored,Assessment,Middle,Long,Anticipatory,22,5.1326,2.5203,0,0.0,0.0,Pass,Below,5,30
+"Colonies, holobionts and symbiotic partners",Chance meetings,Using chance and outside signs,Variation,Middle,Short,Simple,129,3.597,2.3327,0,0.0,0.0,Pass,Below,5,31
+"Colonies, holobionts and symbiotic partners",Individual innovation,Making options,Variation,Middle,Middle,Anticipatory,15,5.2568,2.1142,0,0.0,0.0,Pass,Below,5,32
+"Colonies, holobionts and symbiotic partners",Active inference,Anticipating and planning,Assessment,Middle,Middle,Representational,11,5.2155,1.9864,0,,,Pass,Below,13,33
+"Colonies, holobionts and symbiotic partners",Threshold switch,Regulating and switching,Assessment,Middle,Short,Simple,43,3.2126,1.8433,0,0.0,0.0,Pass,Below,5,34
+"Colonies, holobionts and symbiotic partners",Supported construction across kinds of agent,Making options,Variation,Middle,Middle,Anticipatory,26,3.5467,1.7511,2,21.7758,0.8587,Pass,Below,5,35
+"Colonies, holobionts and symbiotic partners",Set-point regulation,Regulating and switching,Assessment,Middle,Short,Simple,29,5.0676,1.6361,0,0.0,0.0,Pass,Below,5,36
+"Colonies, holobionts and symbiotic partners",Exit and dispersal,Refusing and leaving,Interaction,Middle,Middle,Anticipatory,79,2.3822,1.6149,0,0.0,0.0,Pass,Below,5,37
+"Colonies, holobionts and symbiotic partners",Uncertainty monitoring,Valuing and choosing,Assessment,Middle,Short,Anticipatory,58,2.2018,1.5243,0,0.0,0.0,Pass,Below,5,38
+"Colonies, holobionts and symbiotic partners",Divination and omens,Using chance and outside signs,Variation,Middle,Middle,Anticipatory,52,2.2973,1.2793,1,13.6309,0.3451,Below,Below,5,
+"Colonies, holobionts and symbiotic partners",Construction that changes options for others,Making options,Variation,Middle,Long,Simple,47,3.9782,1.1088,1,19.7082,0.499,Below,Below,5,
+"Colonies, holobionts and symbiotic partners",Avoidance and non-use,Refusing and leaving,Interaction,Middle,Middle,Anticipatory,22,1.5506,0.9604,0,0.0,0.0,Below,Below,5,
+"Populations, species and lineages",Selection among variants,"Trying, hedging and selecting",Variation,Large,Long,Simple,489,39.6697,31.5588,2,250.1417,7.1805,Pass,Below,10,1
+"Populations, species and lineages",Inherited rule,Following what is stored,Assessment,Large,Long,Anticipatory,217,32.5142,23.5603,0,0.0,0.0,Pass,Below,10,2
+"Populations, species and lineages",Bet-hedging and diversification,"Trying, hedging and selecting",Variation,Middle,Long,Anticipatory,216,8.6453,6.0326,1,2.1827,0.0553,Pass,Below,10,3
+"Populations, species and lineages",Developmental target-seeking,Regulating and switching,Assessment,Large,Long,Simple,63,9.1239,5.4996,0,0.0,0.0,Pass,Below,11,4
+"Populations, species and lineages",Individual innovation,Making options,Variation,Middle,Long,Anticipatory,76,7.8881,4.9369,0,0.0,0.0,Pass,Below,65,5
+"Populations, species and lineages",Exit and dispersal,Refusing and leaving,Interaction,Large,Long,Anticipatory,76,9.1997,4.3073,1,6.3487,0.1607,Pass,Below,21,6
+"Populations, species and lineages",Anticipation from a cue,Regulating and switching,Assessment,Large,Middle,Anticipatory,67,9.5663,4.0778,0,0.0,0.0,Pass,Below,10,7
+"Populations, species and lineages",Randomising,Using chance and outside signs,Variation,Large,Long,Simple,46,4.3346,2.8464,0,,,Pass,Below,10,8
+"Populations, species and lineages",Set-point regulation,Regulating and switching,Assessment,Large,Long,Simple,41,4.9037,2.8434,0,0.0,0.0,Pass,Below,35,9
+"Populations, species and lineages",Own memory,Following what is stored,Assessment,Large,Long,Anticipatory,29,4.6181,2.7751,0,0.0,0.0,Pass,Below,10,10
+"Populations, species and lineages",Copying others,Following what is stored,Assessment,Large,Long,Anticipatory,45,4.2539,2.7003,0,0.0,0.0,Pass,Below,8,11
+"Populations, species and lineages",Construction that changes options for others,Making options,Variation,Middle,Long,Simple,64,4.9366,2.4457,1,7.9332,0.2009,Pass,Below,7,12
+"Populations, species and lineages",Trial and error,"Trying, hedging and selecting",Variation,Large,Long,Simple,41,3.3994,1.8754,0,0.0,0.0,Pass,Below,10,13
+"Populations, species and lineages",Steering another's choice,Adjusting between parties,Interaction,Large,Long,Simple,20,4.6268,1.8693,0,0.0,0.0,Pass,Below,5,14
+"Populations, species and lineages",Partner choice and sanctions,Adjusting between parties,Interaction,Large,Long,Simple,52,1.8902,1.3497,0,,,Below,Below,11,
+"Populations, species and lineages",Threshold switch,Regulating and switching,Assessment,Large,Middle,Simple,40,4.8677,1.2289,0,0.0,0.0,Below,Below,10,
+"Populations, species and lineages",Mutual adjustment,Adjusting between parties,Interaction,Large,Long,Simple,35,4.2543,0.8129,0,0.0,0.0,Below,Below,65,
+"Populations, species and lineages",Tradition and culture,Following what is stored,Assessment,Large,Long,Anticipatory,75,2.1431,0.3443,0,0.0,0.0,Below,Below,8,
+Communities and cultures,Copying others,Following what is stored,Assessment,Middle,Long,Anticipatory,328,36.1475,30.8654,0,0.0,0.0,Pass,Below,8,1
+Communities and cultures,Individual innovation,Making options,Variation,Middle,Long,Anticipatory,188,19.1572,16.1342,0,0.0,0.0,Pass,Below,8,2
+Communities and cultures,Signals across species,Adjusting between parties,Interaction,Middle,Long,Anticipatory,122,25.7115,14.2764,3,22.7537,3.4313,Pass,Below,5,3
+Communities and cultures,Tradition and culture,Following what is stored,Assessment,Middle,Long,Anticipatory,400,16.4018,9.9682,2,3.1347,0.1935,Pass,Below,8,4
+Communities and cultures,Inherited rule,Following what is stored,Assessment,Middle,Long,Anticipatory,141,14.3195,9.3093,0,0.0,0.0,Pass,Below,8,5
+Communities and cultures,Divination and omens,Using chance and outside signs,Variation,Middle,Long,Anticipatory,97,13.5332,8.0744,7,38.233,6.7083,Pass,Below,5,6
+Communities and cultures,Alignment with neighbours,Pooling among many,Interaction,Middle,Middle,Simple,85,9.6205,7.4353,0,0.0,0.0,Pass,Below,5,7
+Communities and cultures,Leadership granted by followers,Leading and delegating,Interaction,Middle,Long,Anticipatory,137,13.0354,7.4097,0,0.0,0.0,Pass,Below,5,8
+Communities and cultures,Recruitment and cross-inhibition,Pooling among many,Interaction,Middle,Long,Anticipatory,76,11.1865,6.7253,0,,,Pass,Below,5,9
+Communities and cultures,Construction that changes options for others,Making options,Variation,Middle,Long,Anticipatory,79,10.2206,5.9142,4,0.7137,0.1381,Pass,Below,8,10
+Communities and cultures,Synchronised timing,Pooling among many,Interaction,Middle,Middle,Anticipatory,101,8.3177,5.9017,0,0.0,0.0,Pass,Below,5,11
+Communities and cultures,Reciprocity,Adjusting between parties,Interaction,Middle,Long,Anticipatory,66,9.2202,5.1024,2,18.3243,1.579,Pass,Below,8,12
+Communities and cultures,Stigmergy,Pooling among many,Interaction,Middle,Long,Simple,80,7.2953,5.0304,0,0.0,0.0,Pass,Below,5,13
+Communities and cultures,Veto and consent,Refusing and leaving,Interaction,Middle,Long,Representational,62,9.6652,4.8259,5,8.8558,1.8328,Pass,Below,3,14
+Communities and cultures,Building by local rules,Making options,Variation,Middle,Long,Anticipatory,74,11.343,4.8133,2,76.7279,9.2921,Pass,Below,5,15
+Communities and cultures,Dominance,Leading and delegating,Interaction,Middle,Middle,Anticipatory,107,6.1976,4.4918,0,,,Pass,Below,5,16
+Communities and cultures,Quorum,Pooling among many,Interaction,Middle,Middle,Anticipatory,79,5.0317,3.9449,0,,,Pass,Below,5,17
+Communities and cultures,Mutual adjustment,Adjusting between parties,Interaction,Middle,Long,Anticipatory,63,10.6386,3.5674,2,8.765,0.2289,Pass,Below,8,18
+Communities and cultures,Steering another's choice,Adjusting between parties,Interaction,Middle,Long,Anticipatory,55,5.1525,3.4143,0,0.0,0.0,Pass,Below,5,19
+Communities and cultures,Exchange and prices,Pooling among many,Interaction,Middle,Long,Representational,58,7.5013,3.2908,1,5.7202,0.1448,Pass,Below,5,20
+Communities and cultures,Resistance,Refusing and leaving,Interaction,Middle,Long,Representational,41,6.9308,3.0992,3,2.7555,0.2005,Pass,Below,3,21
+Communities and cultures,Partner choice and sanctions,Adjusting between parties,Interaction,Middle,Long,Anticipatory,49,6.8275,3.0387,0,,,Pass,Below,11,22
+Communities and cultures,Selection among variants,"Trying, hedging and selecting",Variation,Middle,Long,Simple,47,5.7691,2.8102,0,0.0,0.0,Pass,Below,8,23
+Communities and cultures,Supported construction across kinds of agent,Making options,Variation,Middle,Long,Representational,34,7.9557,2.5894,8,1.2142,0.3985,Pass,Below,3,24
+Communities and cultures,Voting and averaging,Pooling among many,Interaction,Middle,Middle,Representational,92,3.8599,2.5643,0,0.0,0.0,Pass,Below,5,25
+Communities and cultures,Ceding to other species and processes,Leading and delegating,Interaction,Middle,Long,Anticipatory,33,3.9714,2.3299,3,1.0049,0.0539,Pass,Below,1,26
+Communities and cultures,Trial and error,"Trying, hedging and selecting",Variation,Middle,Long,Anticipatory,36,6.4154,1.9686,0,0.0,0.0,Pass,Below,8,27
+Communities and cultures,Exploration and sampling,"Trying, hedging and selecting",Variation,Middle,Long,Anticipatory,43,2.6273,1.4967,0,0.0,0.0,Below,Below,8,
+Communities and cultures,Representation and guardianship,Leading and delegating,Interaction,Middle,Long,Representational,24,2.8917,1.2542,8,2.083,0.3447,Below,Below,3,
+Communities and cultures,Bet-hedging and diversification,"Trying, hedging and selecting",Variation,Middle,Long,Anticipatory,32,2.8839,1.1148,0,0.0,0.0,Below,Below,8,
+Communities and cultures,Exit and dispersal,Refusing and leaving,Interaction,Large,Long,Anticipatory,72,2.3184,1.0877,0,0.0,0.0,Below,Below,5,
+Communities and cultures,Chance meetings,Using chance and outside signs,Variation,Middle,Long,Simple,33,0.5677,0.2553,0,0.0,0.0,Below,Below,5,
+Ecosystems and landscapes,Ceding to other species and processes,Leading and delegating,Interaction,Large,Long,Simple,280,4.8344,3.9935,57,3.5346,2.2236,Pass,Pass,46,1
+Ecosystems and landscapes,Bet-hedging and diversification,"Trying, hedging and selecting",Variation,Large,Long,Anticipatory,131,4.3381,3.446,6,4.9398,1.5039,Pass,Below,46,2
+Ecosystems and landscapes,Construction that changes options for others,Making options,Variation,Large,Long,Simple,160,4.0248,3.0404,22,2.3505,1.0782,Pass,Below,29,3
+Ecosystems and landscapes,Exchange and prices,Pooling among many,Interaction,Large,Long,Simple,80,4.0817,2.9339,9,3.5791,1.0954,Pass,Below,1,4
+Ecosystems and landscapes,Set-point regulation,Regulating and switching,Assessment,Large,Long,Simple,65,4.7791,2.9019,0,0.0,0.0,Pass,Below,35,5
+Ecosystems and landscapes,Representation and guardianship,Leading and delegating,Interaction,Large,Long,Representational,160,3.5705,2.6688,50,2.3094,1.3521,Pass,Below,1,6
+Ecosystems and landscapes,Building by local rules,Making options,Variation,Large,Long,Simple,21,4.3638,1.8093,0,0.0,0.0,Pass,Below,35,7
+Ecosystems and landscapes,Supported construction across kinds of agent,Making options,Variation,Middle,Long,Simple,81,2.948,1.6617,30,1.8416,0.691,Pass,Below,3,8
+Ecosystems and landscapes,Threshold switch,Regulating and switching,Assessment,Large,Long,Simple,13,3.4405,1.6343,0,0.0,0.0,Pass,Below,46,9
+Ecosystems and landscapes,Robust and precautionary choice,Anticipating and planning,Assessment,Large,Long,Anticipatory,78,1.9628,1.4896,12,3.6807,1.592,Below,Pass,46,
+Ecosystems and landscapes,Resistance,Refusing and leaving,Interaction,Large,Long,Simple,62,2.7203,1.4756,7,1.0043,0.261,Below,Below,3,
+Ecosystems and landscapes,Reciprocity,Adjusting between parties,Interaction,Large,Long,Simple,46,1.9156,1.2887,5,3.1339,0.8941,Below,Below,1,
+Ecosystems and landscapes,Mutual adjustment,Adjusting between parties,Interaction,Large,Long,Simple,33,1.7855,0.827,3,0.5641,0.0562,Below,Below,3,
+"The biosphere, or Gaia",Set-point regulation,Regulating and switching,Assessment,Large,Long,Simple,255,11.2941,7.5976,0,0.0,0.0,Pass,Below,7,1
+"The biosphere, or Gaia",Active inference,Anticipating and planning,Assessment,Large,Long,Anticipatory,184,7.9926,3.1598,0,,,Pass,Below,7,2
+"The biosphere, or Gaia",Exchange and prices,Pooling among many,Interaction,Large,Long,Simple,54,4.1425,2.531,5,4.6584,0.7695,Pass,Below,1,3
+"The biosphere, or Gaia",Building by local rules,Making options,Variation,Large,Long,Simple,61,7.4947,2.4466,0,0.0,0.0,Pass,Below,12,4
+"The biosphere, or Gaia",Own memory,Following what is stored,Assessment,Large,Long,Simple,79,3.2036,2.4064,0,0.0,0.0,Pass,Below,13,5
+"The biosphere, or Gaia",Representation and guardianship,Leading and delegating,Interaction,Large,Long,Representational,82,3.6915,2.2845,31,3.3113,1.5162,Pass,Pass,54,6
+"The biosphere, or Gaia",Developmental target-seeking,Regulating and switching,Assessment,Large,Long,Simple,171,6.549,1.8416,0,0.0,0.0,Pass,Below,7,7
+"The biosphere, or Gaia",Bet-hedging and diversification,"Trying, hedging and selecting",Variation,Large,Long,Anticipatory,51,2.7118,1.7148,2,4.3597,0.528,Pass,Below,46,8
+"The biosphere, or Gaia",Selection among variants,"Trying, hedging and selecting",Variation,Large,Long,Simple,59,2.5907,1.6943,1,4.3431,0.11,Pass,Below,35,9
+"The biosphere, or Gaia",Construction that changes options for others,Making options,Variation,Large,Long,Simple,62,2.5318,1.4233,3,0.5093,0.0985,Below,Below,7,
+"The biosphere, or Gaia",Convergent instrumental goals,Anticipating and planning,Assessment,Large,Long,Simple,147,2.3864,1.4058,1,2.1324,0.054,Below,Below,7,
+"The biosphere, or Gaia",Supported construction across kinds of agent,Making options,Variation,Large,Long,Simple,83,3.5776,1.3757,12,2.0275,0.3091,Below,Below,7,
+"The biosphere, or Gaia",Ceding to other species and processes,Leading and delegating,Interaction,Large,Long,Simple,52,2.0714,1.3098,10,1.2901,0.3831,Below,Below,46,
+"The biosphere, or Gaia",Robust and precautionary choice,Anticipating and planning,Assessment,Large,Long,Anticipatory,50,1.932,1.2769,7,4.3004,1.3315,Below,Below,46,
+"The biosphere, or Gaia",Anticipation from a cue,Regulating and switching,Assessment,Large,Long,Anticipatory,62,3.1283,1.2112,0,0.0,0.0,Below,Below,13,
+"The biosphere, or Gaia",Growth allocation,Regulating and switching,Assessment,Large,Long,Simple,71,1.3808,0.9944,1,0.3181,0.0081,Below,Below,13,
+"The biosphere, or Gaia",Gradient tracking,Regulating and switching,Assessment,Large,Long,Simple,50,1.5042,0.9661,0,0.0,0.0,Below,Below,13,
+"The biosphere, or Gaia",Planning with an internal model,Anticipating and planning,Assessment,Large,Long,Simple,38,0.4409,0.1843,0,,,Below,Below,7,
+"The biosphere, or Gaia",Threshold switch,Regulating and switching,Assessment,Large,Long,Simple,44,0.3831,0.1839,0,0.0,0.0,Below,Below,7,
+Hybrid entities and earth beings,Representation and guardianship,Leading and delegating,Interaction,Middle,Middle,Representational,509,15.8676,13.3147,111,8.6047,5.973,Pass,Pass,54,1
+Hybrid entities and earth beings,Reciprocity,Adjusting between parties,Interaction,Middle,Middle,Representational,138,13.0402,10.1641,10,10.4122,3.7463,Pass,Pass,1,2
+Hybrid entities and earth beings,Veto and consent,Refusing and leaving,Interaction,Middle,Middle,Representational,104,12.0463,8.4179,19,7.9656,3.5939,Pass,Pass,3,3
+Hybrid entities and earth beings,Divination and omens,Using chance and outside signs,Variation,Middle,Middle,Anticipatory,146,7.8234,5.8367,15,14.0364,5.6958,Pass,Pass,55,4
+Hybrid entities and earth beings,Tradition and culture,Following what is stored,Assessment,Middle,Middle,Representational,66,5.0367,3.6102,3,3.0901,0.1594,Pass,Below,1,5
+Hybrid entities and earth beings,Resistance,Refusing and leaving,Interaction,Middle,Middle,Representational,108,6.1339,3.3966,9,5.1921,1.264,Pass,Below,3,6
+Hybrid entities and earth beings,Supported construction across kinds of agent,Making options,Variation,Middle,Middle,Anticipatory,93,4.6692,2.9659,43,2.7103,1.2779,Pass,Below,3,7
+Hybrid entities and earth beings,Deliberation,Pooling among many,Interaction,Middle,Middle,Representational,93,3.2671,2.26,40,2.955,1.5006,Pass,Pass,3,8
+Hybrid entities and earth beings,Ceding to other species and processes,Leading and delegating,Interaction,Middle,Middle,Anticipatory,147,2.8498,2.1597,23,1.9262,0.7998,Pass,Below,3,9
+Hybrid entities and earth beings,Written rule and precedent,Following what is stored,Assessment,Middle,Middle,Representational,145,3.0787,2.1111,16,2.5961,0.8402,Pass,Below,54,10
+Hybrid entities and earth beings,Leadership granted by followers,Leading and delegating,Interaction,Middle,Middle,Representational,15,3.7909,1.5176,0,0.0,0.0,Pass,Below,50,11
+Hybrid entities and earth beings,Contest,Adjusting between parties,Interaction,Middle,Middle,Representational,39,2.6377,1.3914,4,2.0411,0.1866,Below,Below,3,
+Hybrid entities and earth beings,Exchange and prices,Pooling among many,Interaction,Middle,Middle,Representational,29,2.2801,1.3707,7,5.2953,1.6899,Below,Below,1,
+Human individuals and institutions,Chance meetings,Using chance and outside signs,Variation,Middle,Middle,Anticipatory,335,23.6249,17.7018,6,25.3295,5.8441,Pass,Below,5,1
+Human individuals and institutions,Satisficing and simple rules,Valuing and choosing,Assessment,Middle,Middle,Anticipatory,171,15.699,12.7335,0,,,Pass,Below,20,2
+Human individuals and institutions,Evidence accumulation,Regulating and switching,Assessment,Small,Short,Anticipatory,113,13.5075,9.8177,0,,,Pass,Below,9,3
+Human individuals and institutions,Uncertainty monitoring,Valuing and choosing,Assessment,Middle,Middle,Representational,149,14.6133,8.8113,2,50.4585,6.1108,Pass,Below,20,4
+Human individuals and institutions,Voting and averaging,Pooling among many,Interaction,Middle,Middle,Representational,130,9.8161,7.4458,0,0.0,0.0,Pass,Below,5,5
+Human individuals and institutions,Quorum,Pooling among many,Interaction,Middle,Middle,Representational,86,9.9446,6.7169,0,,,Pass,Below,5,6
+Human individuals and institutions,Deliberation,Pooling among many,Interaction,Middle,Middle,Representational,155,9.0125,6.0296,15,11.4983,3.7161,Pass,Pass,34,7
+Human individuals and institutions,Value comparison,Valuing and choosing,Assessment,Middle,Middle,Representational,83,7.3387,5.1799,0,,,Pass,Below,20,8
+Human individuals and institutions,Expert judgement,Leading and delegating,Interaction,Middle,Middle,Representational,133,6.9662,4.7655,10,6.5813,2.3435,Pass,Pass,15,9
+Human individuals and institutions,Recruitment and cross-inhibition,Pooling among many,Interaction,Middle,Middle,Representational,73,7.9125,4.6865,0,,,Pass,Below,5,10
+Human individuals and institutions,Written rule and precedent,Following what is stored,Assessment,Middle,Long,Representational,124,6.579,4.5291,13,7.2964,1.9226,Pass,Pass,1,11
+Human individuals and institutions,Robust and precautionary choice,Anticipating and planning,Assessment,Middle,Long,Representational,157,5.4591,3.8721,7,8.5031,1.1119,Pass,Below,15,12
+Human individuals and institutions,Formal analysis,Anticipating and planning,Assessment,Middle,Middle,Representational,141,5.6322,3.7656,11,3.7071,1.4919,Pass,Below,15,13
+Human individuals and institutions,Avoidance and non-use,Refusing and leaving,Interaction,Middle,Middle,Representational,41,5.1787,3.314,0,0.0,0.0,Pass,Below,20,14
+Human individuals and institutions,Dominance,Leading and delegating,Interaction,Middle,Middle,Anticipatory,79,8.3393,2.9304,0,,,Pass,Below,5,15
+Human individuals and institutions,Delegation to automated systems,Leading and delegating,Interaction,Middle,Middle,Representational,57,5.9548,2.0672,2,3.2282,0.3909,Pass,Below,2,16
+Human individuals and institutions,Representation and guardianship,Leading and delegating,Interaction,Middle,Middle,Representational,30,3.9939,1.9835,9,6.4924,1.8545,Pass,Below,1,17
+Human individuals and institutions,Exchange and prices,Pooling among many,Interaction,Large,Middle,Representational,56,3.2855,1.853,0,0.0,0.0,Pass,Below,5,18
+Human individuals and institutions,Randomising,Using chance and outside signs,Variation,Middle,Middle,Representational,53,6.8265,1.8103,0,,,Pass,Below,5,19
+Human individuals and institutions,Leadership granted by followers,Leading and delegating,Interaction,Middle,Middle,Representational,54,4.1483,1.685,2,28.9837,0.7581,Pass,Below,5,20
+Human individuals and institutions,Exploration and sampling,"Trying, hedging and selecting",Variation,Middle,Middle,Representational,38,2.8118,1.4651,1,50.4585,1.2775,Below,Below,9,
+Human individuals and institutions,Habit and routine,Following what is stored,Assessment,Middle,Middle,Simple,46,3.7405,1.2325,0,0.0,0.0,Below,Below,9,
+Human individuals and institutions,Trial and error,"Trying, hedging and selecting",Variation,Middle,Middle,Representational,19,6.1703,1.0779,0,0.0,0.0,Below,Below,20,
+Human individuals and institutions,Planning with an internal model,Anticipating and planning,Assessment,Middle,Middle,Representational,35,8.1387,0.9494,0,,,Below,Below,9,
+Human individuals and institutions,Building by local rules,Making options,Variation,Middle,Middle,Anticipatory,21,2.871,0.7734,0,0.0,0.0,Below,Below,5,
+Human individuals and institutions,Contest,Adjusting between parties,Interaction,Middle,Middle,Representational,22,2.6787,0.6839,1,4.8158,0.1219,Below,Below,5,
+Human individuals and institutions,Divination and omens,Using chance and outside signs,Variation,Middle,Middle,Representational,32,1.2385,0.5514,1,4.0921,0.1036,Below,Below,5,
+Human individuals and institutions,Veto and consent,Refusing and leaving,Interaction,Middle,Middle,Representational,23,1.2838,0.5189,2,2.3656,0.0673,Below,Below,5,
+Humans with other species and places,Veto and consent,Refusing and leaving,Interaction,Middle,Middle,Representational,161,14.3485,10.5096,37,11.5253,5.7435,Pass,Pass,3,1
+Humans with other species and places,Reciprocity,Adjusting between parties,Interaction,Middle,Long,Representational,154,12.406,9.4746,10,11.8239,4.2545,Pass,Pass,1,2
+Humans with other species and places,Mutual adjustment,Adjusting between parties,Interaction,Middle,Middle,Representational,207,12.2674,9.1599,38,8.9899,5.2213,Pass,Pass,22,3
+Humans with other species and places,Representation and guardianship,Leading and delegating,Interaction,Large,Long,Representational,249,10.7958,8.758,93,6.4291,4.3967,Pass,Pass,3,4
+Humans with other species and places,Resistance,Refusing and leaving,Interaction,Middle,Middle,Representational,192,9.0159,6.7081,25,11.4345,5.1291,Pass,Pass,3,5
+Humans with other species and places,Divination and omens,Using chance and outside signs,Variation,Middle,Middle,Representational,155,8.6351,6.2614,16,12.6266,4.8068,Pass,Pass,3,6
+Humans with other species and places,Supported construction across kinds of agent,Making options,Variation,Middle,Middle,Representational,133,8.7716,5.8371,83,5.5912,3.3818,Pass,Pass,14,7
+Humans with other species and places,Tradition and culture,Following what is stored,Assessment,Middle,Long,Representational,98,7.5832,5.5446,3,3.5089,0.181,Pass,Below,1,8
+Humans with other species and places,Signals across species,Adjusting between parties,Interaction,Middle,Middle,Representational,99,7.5948,4.2301,16,8.4114,3.5061,Pass,Pass,52,9
+Humans with other species and places,Ceding to other species and processes,Leading and delegating,Interaction,Large,Long,Anticipatory,220,5.1758,4.0612,44,3.9622,2.0958,Pass,Pass,3,10
+Humans with other species and places,Contest,Adjusting between parties,Interaction,Middle,Middle,Representational,92,5.8247,3.8076,11,3.464,1.2707,Pass,Below,22,11
+Humans with other species and places,Leadership granted by followers,Leading and delegating,Interaction,Middle,Middle,Representational,32,7.4876,3.7282,1,0.0543,0.0014,Pass,Below,1,12
+Humans with other species and places,Exchange and prices,Pooling among many,Interaction,Middle,Middle,Representational,56,5.4069,3.5553,6,6.7121,2.3532,Pass,Below,1,13
+Humans with other species and places,Deliberation,Pooling among many,Interaction,Middle,Middle,Representational,121,4.3927,3.1205,65,4.7628,2.7261,Pass,Pass,3,14
+Humans with other species and places,Construction that changes options for others,Making options,Variation,Middle,Long,Representational,63,3.9762,2.3604,17,3.9972,0.9304,Pass,Below,3,15
+Humans with other species and places,Written rule and precedent,Following what is stored,Assessment,Middle,Long,Representational,51,2.4437,1.7219,7,1.326,0.4506,Pass,Below,1,16
+Humans with other species and places,Expert judgement,Leading and delegating,Interaction,Middle,Middle,Representational,39,1.702,1.1015,7,1.7267,0.491,Below,Below,1,
+Humans with other species and places,Design reasoning,Making options,Variation,Middle,Middle,Representational,77,1.727,0.8687,60,2.4932,1.1243,Below,Below,14,
+"Technologies, infrastructures and artificial intelligence systems",Convergent instrumental goals,Anticipating and planning,Assessment,Middle,Middle,Representational,459,89.5951,77.2244,7,235.1949,70.1287,Pass,Below,48,1
+"Technologies, infrastructures and artificial intelligence systems",Delegation to automated systems,Leading and delegating,Interaction,Middle,Middle,Anticipatory,349,64.8987,56.5189,17,252.6926,99.4437,Pass,Pass,2,2
+"Technologies, infrastructures and artificial intelligence systems",Planning with an internal model,Anticipating and planning,Assessment,Middle,Short,Representational,124,26.7622,19.4946,0,,,Pass,Below,48,3
+"Technologies, infrastructures and artificial intelligence systems",Avoidance and non-use,Refusing and leaving,Interaction,Middle,Short,Anticipatory,62,20.1146,14.6853,1,2.6185,0.0663,Pass,Below,2,4
+"Technologies, infrastructures and artificial intelligence systems",Active inference,Anticipating and planning,Assessment,Middle,Short,Representational,146,16.5628,11.9971,0,,,Pass,Below,7,5
+"Technologies, infrastructures and artificial intelligence systems",Supported construction across kinds of agent,Making options,Variation,Middle,Middle,Anticipatory,110,18.3059,11.8002,18,11.7452,3.3049,Pass,Pass,53,6
+"Technologies, infrastructures and artificial intelligence systems",Trial and error,"Trying, hedging and selecting",Variation,Middle,Short,Anticipatory,106,12.9601,7.6734,0,0.0,0.0,Pass,Below,48,7
+"Technologies, infrastructures and artificial intelligence systems",Alignment with neighbours,Pooling among many,Interaction,Middle,Short,Simple,93,10.7235,4.9917,0,0.0,0.0,Pass,Below,53,8
+"Technologies, infrastructures and artificial intelligence systems",Quorum,Pooling among many,Interaction,Middle,Short,Simple,61,11.3338,4.7989,0,,,Pass,Below,53,9
+"Technologies, infrastructures and artificial intelligence systems",Voting and averaging,Pooling among many,Interaction,Middle,Short,Simple,43,5.9888,2.7688,0,0.0,0.0,Pass,Below,53,10
+"Technologies, infrastructures and artificial intelligence systems",Building by local rules,Making options,Variation,Middle,Short,Simple,77,4.0951,2.029,0,0.0,0.0,Pass,Below,53,11
+"Technologies, infrastructures and artificial intelligence systems",Developmental target-seeking,Regulating and switching,Assessment,Middle,Short,Anticipatory,52,3.1221,1.9661,0,0.0,0.0,Pass,Below,12,12
+"Technologies, infrastructures and artificial intelligence systems",Recruitment and cross-inhibition,Pooling among many,Interaction,Middle,Short,Simple,39,6.9581,1.87,0,,,Pass,Below,53,13
+"Technologies, infrastructures and artificial intelligence systems",Representation and guardianship,Leading and delegating,Interaction,Middle,Middle,Representational,38,1.7136,1.0462,10,2.1178,0.3098,Below,Below,48,
+"Technologies, infrastructures and artificial intelligence systems",Set-point regulation,Regulating and switching,Assessment,Middle,Short,Simple,55,1.4286,0.674,0,0.0,0.0,Below,Below,7,
+"Technologies, infrastructures and artificial intelligence systems",Randomising,Using chance and outside signs,Variation,Middle,Short,Simple,30,1.0216,0.4339,0,,,Below,Below,53,
+Composites of living bodies and machines,Developmental target-seeking,Regulating and switching,Assessment,Small,Middle,Anticipatory,336,97.5341,79.5197,0,0.0,0.0,Pass,Below,12,1
+Composites of living bodies and machines,Convergent instrumental goals,Anticipating and planning,Assessment,Middle,Middle,Representational,165,65.4348,47.3678,5,596.6039,142.8471,Pass,Below,7,2
+Composites of living bodies and machines,Supported construction across kinds of agent,Making options,Variation,Small,Short,Anticipatory,200,51.9522,35.7585,23,19.9685,8.2852,Pass,Pass,12,3
+Composites of living bodies and machines,Active inference,Anticipating and planning,Assessment,Small,Short,Anticipatory,133,54.0083,29.9036,0,,,Pass,Below,7,4
+Composites of living bodies and machines,Delegation to automated systems,Leading and delegating,Interaction,Small,Short,Anticipatory,51,33.1272,21.216,4,165.3667,31.6168,Pass,Below,2,5
+Composites of living bodies and machines,Gradient tracking,Regulating and switching,Assessment,Small,Short,Simple,122,25.5245,17.2229,0,0.0,0.0,Pass,Below,24,6
+Composites of living bodies and machines,Building by local rules,Making options,Variation,Small,Short,Simple,97,19.9675,13.1187,0,0.0,0.0,Pass,Below,12,7
+Composites of living bodies and machines,Alignment with neighbours,Pooling among many,Interaction,Middle,Short,Simple,73,14.3024,10.5439,1,1317.0729,33.3454,Pass,Below,53,8
+Composites of living bodies and machines,Set-point regulation,Regulating and switching,Assessment,Small,Short,Simple,139,17.6497,10.1884,1,1317.0729,33.3454,Pass,Below,12,9
+Composites of living bodies and machines,Own memory,Following what is stored,Assessment,Small,Middle,Anticipatory,58,15.9043,9.6596,0,0.0,0.0,Pass,Below,12,10
+Composites of living bodies and machines,Growth allocation,Regulating and switching,Assessment,Small,Middle,Simple,51,10.8398,6.5625,1,7.7803,0.197,Pass,Below,12,11
+Composites of living bodies and machines,Generative search with models and prototypes,Making options,Variation,Small,Short,Simple,119,9.4017,6.2205,8,1.5079,0.651,Pass,Below,12,12
+Composites of living bodies and machines,Threshold switch,Regulating and switching,Assessment,Small,Short,Simple,103,8.246,5.6953,0,0.0,0.0,Pass,Below,12,13
+Composites of living bodies and machines,Trial and error,"Trying, hedging and selecting",Variation,Small,Short,Anticipatory,56,10.5886,5.1712,0,0.0,0.0,Pass,Below,12,14
+Composites of living bodies and machines,Planning with an internal model,Anticipating and planning,Assessment,Middle,Short,Representational,30,11.4865,4.0492,0,,,Pass,Below,7,15
+Composites of living bodies and machines,Selection among variants,"Trying, hedging and selecting",Variation,Small,Long,Simple,30,8.9548,3.3893,0,0.0,0.0,Pass,Below,12,16
+Composites of living bodies and machines,Design reasoning,Making options,Variation,Small,Short,Anticipatory,40,6.444,3.0126,14,4.064,1.8566,Pass,Pass,14,17
+Composites of living bodies and machines,Quorum,Pooling among many,Interaction,Middle,Short,Simple,26,4.8551,2.8913,0,,,Pass,Below,53,18
+Composites of living bodies and machines,Steering another's choice,Adjusting between parties,Interaction,Middle,Short,Anticipatory,28,2.9291,1.8324,1,15.7373,0.3984,Pass,Below,53,19
+Proposed superintelligence,Convergent instrumental goals,Anticipating and planning,Assessment,Large,Long,Representational,443,71.5893,61.5839,5,214.5504,58.4552,Pass,Below,48,1
+Proposed superintelligence,Delegation to automated systems,Leading and delegating,Interaction,Large,Long,Representational,318,45.2584,39.4715,13,166.2276,66.4531,Pass,Pass,2,2
+Proposed superintelligence,Planning with an internal model,Anticipating and planning,Assessment,Large,Long,Representational,110,21.619,15.4701,0,,,Pass,Below,48,3
+Proposed superintelligence,Avoidance and non-use,Refusing and leaving,Interaction,Large,Long,Representational,44,11.4271,7.7578,0,0.0,0.0,Pass,Below,2,4
+Proposed superintelligence,Active inference,Anticipating and planning,Assessment,Large,Long,Representational,115,11.0499,7.4953,0,,,Pass,Below,16,5
+Proposed superintelligence,Voting and averaging,Pooling among many,Interaction,Large,Long,Representational,35,11.0987,6.7995,0,0.0,0.0,Pass,Below,49,6
+Proposed superintelligence,Individual innovation,Making options,Variation,Large,Long,Representational,32,12.3527,6.4362,0,0.0,0.0,Pass,Below,65,7
+Proposed superintelligence,Supported construction across kinds of agent,Making options,Variation,Large,Long,Representational,71,10.2268,5.9408,14,6.1442,1.4776,Pass,Below,14,8
+Proposed superintelligence,Trial and error,"Trying, hedging and selecting",Variation,Large,Long,Representational,58,8.6131,4.6426,0,0.0,0.0,Pass,Below,48,9
+Proposed superintelligence,Satisficing and simple rules,Valuing and choosing,Assessment,Large,Long,Representational,19,5.4721,2.826,0,,,Pass,Below,20,10
+Proposed superintelligence,Quorum,Pooling among many,Interaction,Large,Long,Representational,17,7.4393,2.733,0,,,Pass,Below,5,11
+Proposed superintelligence,Alignment with neighbours,Pooling among many,Interaction,Large,Long,Representational,12,6.9515,1.7451,0,0.0,0.0,Pass,Below,53,12
+Proposed superintelligence,Design reasoning,Making options,Variation,Large,Long,Representational,45,2.9451,1.659,14,1.0356,0.4674,Pass,Below,14,13
+Proposed superintelligence,Set-point regulation,Regulating and switching,Assessment,Large,Long,Simple,35,8.8038,1.6283,0,0.0,0.0,Pass,Below,7,14
+Proposed superintelligence,Deliberation,Pooling among many,Interaction,Large,Long,Representational,40,2.8813,1.602,5,0.4456,0.0849,Pass,Below,49,15
+Proposed superintelligence,Robust and precautionary choice,Anticipating and planning,Assessment,Large,Long,Representational,81,2.4298,1.1115,3,8.9312,0.2724,Below,Below,48,

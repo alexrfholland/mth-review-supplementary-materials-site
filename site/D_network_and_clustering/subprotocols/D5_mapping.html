@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Protocol D5. Mapping – More-than-human participation</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+<script src="../../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-6e8393b4274a6c51d8786c90e7567a85.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+
+
+<link rel="stylesheet" href="../../scripts/reader.css">
+</head>
+
+<body>
+
+
+<header id="title-block-header">
+<h1 class="title">Protocol D5. Mapping</h1>
+
+</header>
+
+
+<p>We positioned research works on a plane to show their connections to more-than-human design. The clustering step determines membership independently of the layout. The Atlas uses the same coordinates for the different classifications and selections.</p>
+<h2 id="definitions">Definitions</h2>
+<ul>
+<li><strong>Design map.</strong> The earlier map of the more-than-human design works alone. It gives the design works their starting positions and fixes the frame of the field map.</li>
+<li><strong>Disciplinary anchor.</strong> The starting point of a main group, set by its disciplinary distance (D9) from the design group and from the other main groups.</li>
+<li><strong>Unplaced work.</strong> A work in the corpus with no links, which therefore receives no coordinates.</li>
+</ul>
+<h2 id="procedure">Procedure</h2>
+<ol type="1">
+<li><strong>Take the weighted network</strong> from D1, including its outside works.</li>
+<li><strong>Learn a vector for each work</strong> with node2vec, because random walks use link weights directly, so mixed citation and semantic relationships enter the layout without conversion to distances (<a href="https://doi.org/10.1145/2939672.2939754">Grover and Leskovec, 2016</a>).
+<ul>
+<li>We started ten walks of 40 steps from each corpus work.</li>
+<li>Each walk favours strong links and works near the previous step.</li>
+<li>Walks pass through outside works, so these shape the positions of the works they connect without appearing on the map, as the network design in D1 requires (a local choice).</li>
+</ul></li>
+<li><strong>Anchor the main groups by disciplinary distance, with design at the centre</strong> (a local choice). The step takes the main groups and their satellites from D3 and the distances between main groups from D9.
+<ul>
+<li>The design group sits at the centre of its works on the design map.</li>
+<li>For each other principal group we set the radius in proportion to its disciplinary distance from the design group. Multidimensional scaling of distances among these groups gave their directions.</li>
+<li>Satellites start at their parent’s anchor.</li>
+<li>We turn the configuration so that each anchor lies nearest the design works its group holds, and widen it beyond the design map’s spread.</li>
+</ul></li>
+<li><strong>Start every work from its anchor.</strong> Design works start at their positions on the design map. Every other work starts at its group’s anchor and moves towards the works it links to within its group, so that each group starts as a compact region with its internal structure in place.</li>
+<li><strong>Reduce the vectors to two dimensions</strong> with <a href="https://arxiv.org/abs/1802.03426">Uniform Manifold Approximation and Projection (UMAP, McInnes, Healy and Melville, 2018)</a> from these starting positions, using cosine distance between vectors. The initial positions influence the global arrangement that UMAP produces (<a href="https://doi.org/10.1038/s41587-020-00809-z">Kobak and Linderman, 2021</a>), so the anchors set where groups sit relative to each other and citation links set the positions within and between them.</li>
+<li><strong>Fix the frame and spread the groups and their satellites.</strong>
+<ul>
+<li>Register the coordinates to the design map by rotation, scaling and translation on the design works, so that readers find the design regions where the design map placed them. The axes carry no subject meaning.</li>
+<li>We moved each principal group and its satellites outwards together by 20 per cent of the group’s distance from the design centre. This separated groups while preserving the size and shape of the clusters within them.</li>
+<li>We fixed the random start, so the same network and settings reproduce the same coordinates.</li>
+<li>Works without links remain listed as unplaced.</li>
+</ul></li>
+<li><strong>Display the works.</strong> We used group labels, colours and outlines on this common layout. Readers can change the level of detail, search, highlight selections and inspect individual works in the <a href="https://more-than-human-participation-atlas.gigglycarp1.chatgpt.site/">Atlas</a>.</li>
+</ol>
+<ul>
+<li><a href="../../F_atlas_analysis/protocols/F1-design-pattern.protocol.html">Protocol F.1</a> gives the rules for the design pattern.</li>
+<li><a href="../../D_network_and_clustering/subprotocols/D9_disciplinary_distance.html">Protocol D9</a> describes disciplinary profiles and distances.</li>
+</ul>
+<h2 id="justification-and-precedents">Justification and precedents</h2>
+<ul>
+<li><strong>van Eck and Waltman (2010), <a href="https://doi.org/10.1007/s11192-009-0146-3">Software survey: VOSviewer, a computer program for bibliometric mapping</a>.</strong> Separates the construction of a bibliometric map from its graphical representation.</li>
+<li><strong>Grover and Leskovec (2016), <a href="https://doi.org/10.1145/2939672.2939754">node2vec: Scalable feature learning for networks</a>.</strong> Learns node representations from biased random walks.</li>
+<li><strong>Rafols, Porter and Leydesdorff (2010), <a href="https://doi.org/10.1002/asi.21368">Science overlay maps: A new tool for research policy and library management</a>.</strong> Places subject categories by the similarity of their citations and draws local sets over that base map.</li>
+<li><strong>Klavans and Boyack (2011), <a href="https://doi.org/10.1002/asi.21444">Using global mapping to create more accurate document-level maps of research fields</a>.</strong> Shows that placing a field’s documents within a global map gives more coherent clusters than mapping them alone.</li>
+<li><strong>Traud et al.&nbsp;(2009), <a href="https://doi.org/10.1063/1.3194108">Visualization of communities in networks</a>.</strong> Places community centres first and members around them.</li>
+<li><strong>McInnes, Healy and Melville (2018), <a href="https://arxiv.org/abs/1802.03426">UMAP: Uniform Manifold Approximation and Projection for dimension reduction</a>.</strong> Reduces dimensions while preserving local neighbourhoods.</li>
+<li><strong>Kobak and Linderman (2021), <a href="https://doi.org/10.1038/s41587-020-00809-z">Initialization is critical for preserving global data structure in both t-SNE and UMAP</a>.</strong> Shows that UMAP’s global structure follows its initialisation and argues for informative starts.</li>
+<li><strong>Islam and Fleischer (2026), <a href="https://doi.org/10.48550/arXiv.2606.04451">On out-of-sample embedding in UMAP</a>.</strong> Finds that UMAP’s transform pushes new points to the edges of existing clusters.</li>
+</ul>
+<p>We combined a reference layout for the design works with starting positions based on disciplinary distance for the other groups. These choices give design a stable location as the field expands.</p>
+<h2 id="validation">Validation</h2>
+<ul>
+<li><strong>Relational fidelity.</strong> For each work, the share of its ten most strongly linked works in the network found among its ten nearest works on the map, overall and between design and other works.</li>
+<li><strong>Separation of groups.</strong> At each level, the share of each work’s fifteen nearest map neighbours in its own group, and the silhouette of the groups. Each satellite should lie near its parent.</li>
+<li><strong>Meaning of distances.</strong> Rank correlation of the distances between main-group centres with their disciplinary distances (D9) and their citation distances.</li>
+<li><strong>Alternatives.</strong> The same measures for the earlier start from the design map and for other anchor schemes, on the same vectors and settings.</li>
+</ul>
+<h2 id="results">Results</h2>
+<p>On 25 November 2026 we placed all 31,493 corpus works. The mean proportion of the ten strongest network neighbours recovered among the ten nearest map neighbours rose from 14.6 to 15.4 per cent compared with the earlier layout. The share of the fifteen nearest neighbours in the same principal group rose from 0.89 to 0.93. The rank correlation between map and disciplinary distances rose from 0.53 to 0.72. For each satellite, its parent was among the three nearest principal groups.</p>
+<h2 id="limitations">Limitations</h2>
+<p>A two-dimensional layout approximates network neighbourhoods. Starting positions and the final spacing influence distances between regions. A gap or apparent proximity on the map therefore calls for a check of the underlying links and texts.</p>
+<ul>
+<li><a href="../../D_network_and_clustering/subprotocols/D11_knowledge_paths.html">Protocol D11</a> explains how to inspect directed paths of references.</li>
+</ul>
+<div class="return-links">
+<p><a href="../../D_network_and_clustering/network-and-clustering.html">Back to D. Network and clustering</a></p>
+</div>
+
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+    tabsets.forEach(function(tabset) {
+      const tabby = new Tabby('#' + tabset.id);
+    });
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+
+
+
+
+</body></html>

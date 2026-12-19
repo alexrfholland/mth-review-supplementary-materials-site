@@ -1,0 +1,21 @@
+---
+title: "Page not found"
+lang: en-GB
+format:
+  html:
+    theme: none
+    embed-resources: true
+    minimal: true
+    include-in-header:
+      text: |
+        <style>
+        body { margin: 8vh auto; padding: 0 1.25rem; max-width: 42rem; color: #1f2328; font: 1rem/1.6 system-ui, sans-serif }
+        a { color: inherit; text-underline-offset: .18em }
+        </style>
+---
+
+[Supplementary materials](https://alexrfholland.github.io/mth-review-supplementary-materials-site/)
+
+[Tables and figures](https://alexrfholland.github.io/mth-review-supplementary-materials-site/#tables)
+
+[Protocols and coding](https://alexrfholland.github.io/mth-review-supplementary-materials-site/#protocols)

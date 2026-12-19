@@ -1,1 +1,2 @@
-appendices/_tables/* linguist-generated=true
+site/** -text linguist-generated=true
+superseded/appendices/_tables/* linguist-generated=true
