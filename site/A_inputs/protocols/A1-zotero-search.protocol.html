@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Appendix C. Expansion through snowballing – More-than-human participation</title>
+<title>Protocol A.1. Additional design inputs from Zotero – More-than-human participation</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -30,85 +30,48 @@ ul.task-list li input[type="checkbox"] {
 </style>
 
 
-<script src="../site_libs/quarto-html/tabby.min.js"></script>
-<script src="../site_libs/quarto-html/popper.min.js"></script>
-<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
-<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-6e8393b4274a6c51d8786c90e7567a85.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-6e8393b4274a6c51d8786c90e7567a85.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 
 
-<link rel="stylesheet" href="../scripts/reader.css">
+<link rel="stylesheet" href="../../scripts/reader.css">
 </head>
 
 <body>
 
 
 <header id="title-block-header">
-<h1 class="title">Appendix C. Expansion through snowballing</h1>
+<h1 class="title">Protocol A.1. Additional design inputs from Zotero</h1>
 
 </header>
 
 
-<p>We built a corpus that would let us compare how researchers describe nonhuman decision-making with the decisions that design methods accommodate. Starting from both literatures allowed each to contribute works in its own vocabulary (<a href="https://doi.org/10.1007/s11192-025-05323-0">Ràfols, 2025</a>). We kept the routes by which each work entered the corpus separate from the evidence we later used to group works.</p>
+<p>This protocol gives the rules we used to search our research group’s library and the steps by which we selected works from the results. <a href="../../A_inputs/appendix-A-inputs.html#zotero-inputs">Appendix A</a> describes the library and lists the searches.</p>
+<h2 id="procedure">Procedure</h2>
+<h3 id="searching">Searching the library</h3>
+<ol type="1">
+<li><strong>Prepared the library.</strong> We counted each reference once. We excluded attachments, notes, annotations and deleted records.</li>
+<li><strong>Searched by keyword.</strong> We searched titles, abstracts, tags and extracted full text. We allowed different hyphens and line breaks in <em>more-than-human</em>, including the form <em>morethanhuman</em>. For <em>interspecies design</em> and <em>multispecies design</em>, we allowed a space or hyphen and the variants <em>co-design</em> and <em>codesign</em>.</li>
+<li><strong>Searched by meaning.</strong> We used the <a href="https://huggingface.co/Alibaba-NLP/gte-modernbert-base"><code>gte-modernbert-base</code> model</a> in litmap to compare each query with the full text where available, otherwise with the title and abstract. We kept the 50 closest matches per query and assigned attachment matches to their parent references. We ran two sets of queries.</li>
+<li><strong>Matched references in the core works.</strong> We searched after the final <em>References</em> heading in each available text, and the whole text for book-length works. We had full texts for 26 of the 27 core works. A match required a title of at least four words with the first author’s surname within 400 characters before the title or 150 after it.</li>
+<li><strong>Matched works citing the core works.</strong> We searched the library’s full texts for the title and first author of each of the 27 core works.</li>
+</ol>
+<h3 id="selection">Selecting works for the Atlas</h3>
+<ol start="6" type="1">
+<li><strong>Combined the initial results.</strong> We combined the three keyword searches with the first set of semantic queries and removed duplicates.</li>
+<li><strong>Removed works already held.</strong> We removed works already in the original list.</li>
+<li><strong>Kept three types of work.</strong> We kept journal articles, chapters and conference papers.</li>
+<li><strong>Excluded passing mentions.</strong> We excluded works in which every match occurred in the last tenth of the text.</li>
+<li><strong>Added the later searches.</strong> We added the second set of semantic queries, the references in the core works and the works citing them. For each, we applied the same exclusions and counted only newly identified works.</li>
+<li><strong>Removed works the map could not hold.</strong> We excluded 97 book sections, then a textbook and an encyclopaedia chapter after checking their classification. We then removed 42 works that lacked both a usable text vector and a citation link that the map retained.</li>
+</ol>
+<h2 id="results">Results</h2>
 <table class="caption-top">
-<caption><span id="table-c3">Table C3. Sources of metadata for the corpus and the Atlas</span></caption>
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Source</th>
-<th style="text-align: left;">Metadata</th>
-<th style="text-align: left;">Use in the review</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Dimensions</td>
-<td style="text-align: left;">Publication records, references, citing works and Fields of Research codes</td>
-<td style="text-align: left;">We matched seed works, followed citations in both directions and compared the disciplines of citing and cited works.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Our research group’s Zotero library</td>
-<td style="text-align: left;">Bibliographic records and identifiers for design works</td>
-<td style="text-align: left;">We found additional design references and matched them against the results of the citation search.</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">OpenAlex</td>
-<td style="text-align: left;">Primary topic, field, subfield and abstract</td>
-<td style="text-align: left;">We described clusters by subject and retrieved some missing abstracts for classification.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Web of Science</td>
-<td style="text-align: left;">Journal subject categories from Journal Citation Reports</td>
-<td style="text-align: left;">We matched journals by ISSN and compared the disciplines cited by each cluster.</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Overton</td>
-<td style="text-align: left;">Policy document records, references to research and citations received by policy documents</td>
-<td style="text-align: left;">We counted policy documents citing each cluster and weighted their links to research by one plus the citing document’s citation count.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="citation-snowballing">1. Extend the seeds through citations</h2>
-<p>We followed citations from the design and agency seeds and added works from the Deep Design Lab’s Zotero library.</p>
-<ul>
-<li><a href="../A_inputs/inputs.html#seeds">Selection criteria for the two seeds</a></li>
-<li><a href="../A_inputs/zotero-search.protocol.html">Protocol A.1. Additional design inputs from Zotero</a></li>
-<li><a href="../C_corpus_construction/subprotocols/C1_citation_snowballing.html">Protocol C1</a> describes how we selected references and citing works and combined the results.</li>
-</ul>
-<h2 id="relevance-screening">2. Screen the retrieved works</h2>
-<p>A citation alone tells us little about why two works connect. For works found only through citations, we looked for further links to the wider corpus or shared subject matter with other starting works.</p>
-<ul>
-<li><a href="../C_corpus_construction/subprotocols/C2_relevance_screening.html">Protocol C2</a> explains which works we screened and when we excluded a work.</li>
-<li><a href="#table-c1">Table C1</a> traces the number of works from the search to the network.</li>
-<li><a href="../C_corpus_construction/subprotocols/C2_relevance_screening.html#table-c2">Table C2</a> compares the exclusions under nine screening rules.</li>
-</ul>
-<table class="caption-top">
-<caption><span id="table-c1">Table C1. From the citation search to the research corpus</span></caption>
+<caption><span id="table-a6">Table A6. Selecting works for screening</span></caption>
 <colgroup>
 <col style="width: 33%">
 <col style="width: 33%">
@@ -118,54 +81,53 @@ ul.task-list li input[type="checkbox"] {
 <tr class="header">
 <th style="text-align: left;">Step</th>
 <th style="text-align: right;">Change</th>
-<th style="text-align: right;">Running total</th>
+<th style="text-align: right;">Works remaining</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Combine the starting works and results of the Dimensions searches</td>
+<td style="text-align: left;">Combine initial results and remove duplicates</td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;">33,173</td>
+<td style="text-align: right;">1,250</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Set aside records classified as books or chapters</td>
-<td style="text-align: right;">−13</td>
-<td style="text-align: right;">33,160</td>
+<td style="text-align: left;">Remove works already in the original list</td>
+<td style="text-align: right;">−138</td>
+<td style="text-align: right;">1,112</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Merge two identifiers for the same work</td>
-<td style="text-align: right;">−1</td>
-<td style="text-align: right;">33,159</td>
+<td style="text-align: left;">Keep journal articles, chapters and conference papers</td>
+<td style="text-align: right;">−245</td>
+<td style="text-align: right;">867</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Add design works found only through Zotero</td>
-<td style="text-align: right;">+528</td>
-<td style="text-align: right;">33,687</td>
+<td style="text-align: left;">Exclude works in which every match occurred in the last tenth of the text</td>
+<td style="text-align: right;">−46</td>
+<td style="text-align: right;">821</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Exclude works that met both screening conditions</td>
-<td style="text-align: right;">−2,194</td>
-<td style="text-align: right;"><strong>31,493</strong></td>
+<td style="text-align: left;">Add the second set of semantic searches</td>
+<td style="text-align: right;">+44</td>
+<td style="text-align: right;">865</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Add references in the core works</td>
+<td style="text-align: right;">+154</td>
+<td style="text-align: right;">1,019</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Add works citing the core works</td>
+<td style="text-align: right;">+9</td>
+<td style="text-align: right;">1,028</td>
 </tr>
 </tbody>
 </table>
-<h2 id="corpus-records">3. Link the research records to the network</h2>
-<p>We used a work identifier to link each publication’s bibliographic record to its citations, cluster and classification. One work can have several routes into the corpus. For example, a work found both in Zotero and through a citation search retains both routes and counts once in the corpus.</p>
-<p>The network connected 31,493 research works through citations and text. A further 307,618 outside works, including documents indexed by Overton, linked research works in the network. We assigned clusters to the research works. After clustering, we searched Overton by DOI to measure policy uptake. We used separate keyword and semantic searches to find policy documents about participation.</p>
+<p><span id="library-to-map"></span>Steps 6 to 10 left 1,028 candidates, of which we found 81 through semantic search alone. Step 11 left 929 works and then 887.</p>
 <ul>
-<li><a href="../tables/seed-membership.html">Table A9</a> shows how the starting works entered the search and where they appear in the Atlas.</li>
-<li><a href="../C_corpus_construction/subprotocols/C3_activity_logging.html">Protocol C3</a> describes how we traced works to their sources and recorded changes to our judgements.</li>
-<li><a href="../D_network_and_clustering/subprotocols/D1_network_construction.html">Protocol D1</a> explains how research works entered the network.</li>
-<li><a href="../A_inputs/inputs.html#overton-inputs">Overton inputs and eligibility rules for policy uptake</a></li>
-</ul>
-<h2 id="policy-selection">4. Select the policy documents</h2>
-<p><span id="policy-exclusions"></span>On 3 December, we set further exclusions for the 19,472 policy documents in <a href="../A_inputs/inputs.html#table-a7">Table A7</a>. They remove 726 documents from central banks and financial institutions, 92 reports on European Union research projects (CORDIS) and 31 single academic items such as journal articles. This leaves 18,623, including 3,892 think-tank documents that we retained provisionally. The uptake rates in <a href="../tables/policy.html">Table F3</a> predate these exclusions and use all 19,472 documents.</p>
-<p><span id="confirmed-policy"></span>We selected a separate set of policy documents by hand. Targeted searches in Overton and Dimensions, documents already on the map and our own choices gave 504 documents on 13 November. On 30 November, we retained documents that an institution had issued or commissioned and that carried a policy consequence. A language model proposed a grade for each document and the author accepted the grades. We removed 69 documents graded as outside this definition and 12 others by individual decision, which left 423.</p>
-<ul>
-<li><a href="../tables/confirmed-policy-documents.html">Table C4. Hand-selected policy documents</a> lists the 423 documents with their publishers, grades and reasons for inclusion.</li>
+<li><a href="../../tables/zotero-additional-design-inputs.html">Table A3. Additional design inputs from Zotero</a> lists the 887 works from the library that entered the Atlas corpus.</li>
 </ul>
 <div class="return-links">
-<p><a href="../index.html#appendices">Supplementary materials</a></p>
+<p><a href="../../A_inputs/appendix-A-inputs.html#zotero-inputs">Back to Appendix A. Inputs</a></p>
 </div>
 
 

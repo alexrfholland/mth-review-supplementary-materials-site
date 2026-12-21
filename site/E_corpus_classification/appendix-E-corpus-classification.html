@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>This appendix describes how we assigned agent kinds and decision styles to the research works in the Atlas. <a href="../F_atlas_analysis/atlas-analysis.html">Appendix F</a> describes the analyses of the resulting tags.</p>
+<p>This appendix describes how we assigned agent kinds and decision styles to the research works in the Atlas. <a href="../F_atlas_analysis/appendix-F-atlas-analysis.html">Appendix F</a> describes the analyses of the resulting tags.</p>
 <h2 id="semantic-search-formulations">E.1 Semantic search formulations</h2>
-<p>For each of the 18 agent kinds and 59 decision styles in the <a href="../B_agents_and_decisions/agents-and-decision-styles.html">working schema</a>, we wrote a search label and three formulations. The formulations describe each concept in the terminology of the fields in which it occurs.</p>
+<p>For each of the 18 agent kinds and 59 decision styles in the <a href="../B_agents_and_decisions/appendix-B-agents-and-decision-styles.html">working schema</a>, we wrote a search label and three formulations. The formulations describe each concept in the terminology of the fields in which it occurs.</p>
 <ul>
 <li><a href="../E_corpus_classification/E1_search_formulations/protocols/search-formulations.protocol.html">Protocol E.1</a> describes the formulations.</li>
 <li><a href="../E_corpus_classification/E1_search_formulations/agents.definitions.html">Agent definitions</a> · <a href="../tables/agents.html">Table E1</a> lists 54 formulations for 18 agent kinds.</li>
@@ -60,14 +60,14 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 <h2 id="how-we-used-the-searches">E.2 Semantic scoring</h2>
 <p>Three embedding models scored the title and abstract of each work against each concept. A reranking model then assessed the highest-scoring matches. A work received a tag when it met the thresholds of all four models. A work could receive several tags or none. We retained 57,341 tags on 18,929 of the 31,399 works in the visible Atlas.</p>
-<p>Appendix F uses the tags to <a href="../F_atlas_analysis/atlas-analysis.html#research-and-policy-attention">describe clusters</a>, to compare the design pattern with the Atlas and to calculate <a href="../F_atlas_analysis/atlas-analysis.html#atlas-pairs">lift</a> for each pair of agent kind and decision style.</p>
+<p>Appendix F uses the tags to <a href="../F_atlas_analysis/appendix-F-atlas-analysis.html#research-and-policy-attention">describe clusters</a>, to compare the design pattern with the Atlas and to calculate <a href="../F_atlas_analysis/appendix-F-atlas-analysis.html#atlas-pairs">lift</a> for each pair of agent kind and decision style.</p>
 <ul>
 <li><a href="../E_corpus_classification/E2_semantic_scoring/protocols/semantic-scoring.protocol.html">Protocol E.2</a> describes the models, thresholds and counts.</li>
 <li><a href="../E_corpus_classification/E2_semantic_scoring/protocols/semantic-scoring.protocol.html#table-e3">Table E3</a> gives the thresholds for assigning a tag.</li>
 <li><a href="../E_corpus_classification/E2_semantic_scoring/protocols/semantic-scoring.protocol.html#table-e4">Table E4</a> gives the number of works at each stage.</li>
 </ul>
 <h3 id="checking-the-searches">Validation against cited cases</h3>
-<p>We tested the scoring against works cited as examples in the <a href="../B_agents_and_decisions/B4_associations/associations.html#agent-family-matrix">mini review</a> before applying it to the Atlas. Of the 132 cited works scored by all three embedding models, the cited agent kind ranked among the five highest-scoring agent kinds in all 44 cases, and the cited decision style ranked among the five highest-scoring decision styles in 130 of 144 cases.</p>
+<p>We tested the scoring against works cited as examples in the <a href="../B_agents_and_decisions/B4_associations/associations.mini-review.html#agent-family-matrix">mini review</a> before applying it to the Atlas. Of the 132 cited works scored by all three embedding models, the cited agent kind ranked among the five highest-scoring agent kinds in all 44 cases, and the cited decision style ranked among the five highest-scoring decision styles in 130 of 144 cases.</p>
 <p>We also tested whether a single query describing an agent kind and a decision style together would identify pairs more accurately than two separate tags. Across 1,062 combined queries applied to 131 cited works, the combined queries ranked the cited decision style first in 65.7% of 143 cases and the cited agent kind first in 75.0% of 44 cases. The mean of the three embedding models achieved 69.9% and 79.5%. We therefore identified pairs as works carrying both separate tags.</p>
 <p>These tests measure the recovery of known cases. They do not estimate the precision of the remaining tags.</p>
 <ul>
