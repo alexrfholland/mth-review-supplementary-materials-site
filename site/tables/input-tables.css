@@ -123,10 +123,13 @@ table thead th:nth-child(n) { width:auto }
 .tag.family { background:#e2eacb }
 .tag.style { background:#f8dfdb }
 .screen-note + .screen-note { margin-top:5px }
+.design-seed th:nth-child(n) button { text-align:left }
+.design-seed td:nth-child(n) { text-align:left; font-size:inherit; color:inherit }
 .guide:empty { display:none }
 #none { padding:10px }
 @media(min-width:761px) {
-  .design-seed table,.zotero-additional-design-inputs table { min-width:920px }
+  .zotero-additional-design-inputs table { min-width:920px }
+  .design-seed table { min-width:1800px }
   .agent-decision-seed table { min-width:1170px }
   .confirmed-policy-documents table { min-width:1400px }
   form select { max-width:155px }
