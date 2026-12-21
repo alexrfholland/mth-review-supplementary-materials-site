@@ -30,9 +30,13 @@ routes = {
     "appendices/earlier-ranks": "tables/pairs.html?leaders=Top+five",
     "appendices/additional-references": "tables/zotero-additional-design-inputs.html",
     "appendices/seeds": "index.html#seeds",
-    "appendices/s3": "tables/seed-membership.html",
+    "appendices/s3": "tables/seed-works.html",
+    "appendices/s1": "tables/earlier-accounts.html",
+    "appendices/s2": "tables/decisions-in-the-two-seeds.html",
+    "appendices/s4": "tables/design-seed.html",
+    "appendices/s5": "tables/seed-taxonomies.html",
     **{"appendices/" + key: "tables/" + key + ".html"
-       for key in ("s1", "s2", "s4", "s5", "agents", "styles", "pairs", "clusters", "policy")},
+       for key in ("agents", "styles", "pairs", "clusters", "policy")},
 }
 for old, target in routes.items():
     prefix = "../" * old.count("/")
@@ -48,13 +52,13 @@ const params = new URLSearchParams(location.search);
 let url = new URL(document.querySelector("a").href);
 if (page === "appendices/seeds") {{
   const type = params.get("comparison");
-  if (type === "Design") url = new URL("../tables/s4.html", location.href);
-  if (["Agency", "Agent", "Style", "Both"].includes(type)) url = new URL("../tables/s5.html", location.href);
+  if (type === "Design") url = new URL("../tables/design-seed.html", location.href);
+  if (["Agency", "Agent", "Style", "Both"].includes(type)) url = new URL("../tables/seed-taxonomies.html", location.href);
   if (["Design", "Agency"].includes(type)) params.delete("comparison");
 }}
 if (page === "appendices/patterns" && location.hash === "#policy") url.hash = "research-and-policy-attention";
-if (page === "appendices/coding" && location.hash === "#coding") url.hash = "method-agents-coding-protocol";
-if (page === "appendices/coding" && location.hash === "#methods") url.hash = "method-seed-comparison-protocol";
+if (page === "appendices/coding" && location.hash === "#coding") url.hash = "method-b1-agent-taxonomy-coding-protocol";
+if (page === "appendices/coding" && location.hash === "#methods") url.hash = "method-b-add1-seed-comparison-protocol";
 if (url.origin === location.origin) {{
   for (const [key, value] of params) url.searchParams.set(key, value);
 }}
@@ -64,8 +68,9 @@ location.replace(url.href);
 # Old CSV bookmarks with equivalent current datasets use the same release files.
 (site / "data").mkdir(exist_ok=True)
 for old, current in {
-    "additional-references": "zotero-additional-design-inputs", "seeds": "seed-membership",
-    "s1": "agents.schema.accounts", "s2": "decisions-in-the-two-seeds",
-    **{name: name for name in ("seed-bibliography", "agents", "styles", "pairs", "clusters")},
+    "additional-references": "zotero-additional-design-inputs.table", "seeds": "seed-works.table",
+    "seed-bibliography": "seed-works.table",
+    "s1": "earlier-accounts.table", "s2": "decisions-in-the-two-seeds.table",
+    **{name: name for name in ("agents", "styles", "pairs", "clusters")},
 }.items():
     shutil.copyfile(site / "tables/data" / (current + ".csv"), site / "data" / (old + ".csv"))
