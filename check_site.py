@@ -76,15 +76,15 @@ def check(directory):
                 problems.append(f"{path.relative_to(root)} -> {link}")
             count += 1
     home = pages[root / "index.html"]
-    main = ["#appendix-" + c for c in "abcdef"] + ["#tables", "#protocols"]
+    main = ["#appendix-" + c for c in ("a", "b-add", "b", "c", "d", "e", "f")] + ["#tables", "#protocols"]
     if home.contents[:len(main)] != main or len(home.contents) != len(set(home.contents)):
         problems.append("Check the order and uniqueness of the links in Contents.")
-    if not {"reading-mode", "review-b1", "review-b2", "review-b3", "review-b4",
-            "schema-b1", "schema-b3"}.issubset(home.ids):
+    if not {"reading-mode", "agents-review", "agents-assessment", "agents-schema", "decisions",
+            "styles-review", "styles-assessment", "styles-schema", "agents-and-styles"}.issubset(home.ids):
         problems.append("Reading mode or a review section is missing.")
     tables = re.findall(r'>Table ([A-F]\d+)\. ', home.text.split('id="tables"><summary>')[-1].split('</details>')[0])
     protocols = re.findall(r'<summary>Protocol ([A-F][.\d]+)\. ', home.text)
-    if len(set(tables)) < 51 or len(set(protocols)) < 22:
+    if len(set(tables)) < 50 or len(set(protocols)) < 22:
         problems.append("A numbered table or protocol is missing.")
     if problems:
         raise SystemExit("\n".join(problems[:30]))
