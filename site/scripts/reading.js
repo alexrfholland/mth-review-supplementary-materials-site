@@ -3,9 +3,15 @@
   const parts = [...document.querySelectorAll("details.reading-section")];
   const mode = document.querySelector("#reading-mode");
   // Keep the direct links usable for full-screen viewing and CSV downloads.
+  // Input tables use the full browser window for their filters and columns.
+  const fullPageTables = new Set([
+    "design-seed.html", "seed-taxonomies.html", "zotero-additional-design-inputs.html",
+    "overton-inputs.html", "confirmed-policy-documents.html"
+  ]);
   function addTableViews() {
     for (const link of document.querySelectorAll('li a[href*="tables/"][href$=".html"]')) {
       if (!link.textContent.startsWith("Table ") || link.closest(".method")) continue;
+      if (fullPageTables.has(link.pathname.split("/").pop())) continue;
       const item = link.closest("li");
       const button = document.createElement("button");
       button.type = "button";
