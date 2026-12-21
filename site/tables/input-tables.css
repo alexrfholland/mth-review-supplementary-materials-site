@@ -128,6 +128,7 @@ table thead th:nth-child(n) { width:auto }
 @media(min-width:761px) {
   .design-seed table,.zotero-additional-design-inputs table { min-width:920px }
   .agent-decision-seed table { min-width:1170px }
+  .confirmed-policy-documents table { min-width:1400px }
   form select { max-width:155px }
   .confirmed-policy-documents td:last-child { text-align:left }
 }
