@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>C.3 Decision styles – More-than-human participation</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+<script src="../../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-6e8393b4274a6c51d8786c90e7567a85.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+
+
+<link rel="stylesheet" href="../../scripts/reader.css">
+</head>
+
+<body>
+
+
+<header id="title-block-header">
+<h1 class="title">C.3 Decision styles</h1>
+
+</header>
+
+
+<h2 id="style-taxonomies">C.3.1 Published taxonomies of decision-making</h2>
+<p>We compared the distinctions that researchers in different fields draw between types of decision-making. We kept established names for decision styles wherever possible.</p>
+<table class="caption-top">
+<caption><span id="table-b8">Table C8. How fields classify decision-making</span></caption>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Types of decision-making in use</th>
+<th>What they distinguish</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Psychology and management</td>
+<td>Decision-making style (rational, intuitive, dependent, avoidant, spontaneous); fast and slow thinking; a leader’s decision methods, from autocratic to group-based</td>
+<td>A person’s habitual way of deciding; quick intuitive judgement and slow deliberate reasoning within one person; how far a leader shares a decision</td>
+<td><a href="https://doi.org/10.1177/0013164495055005017">Scott and Bruce, 1995</a>; Kahneman, 2011; <a href="https://doi.org/10.1007/s00267-017-0984-3">Lührs et al., 2018</a></td>
+</tr>
+<tr class="even">
+<td>Animal behaviour</td>
+<td>Coping style (proactive, reactive); cognitive style and speed–accuracy trade-off; rule of thumb</td>
+<td>Consistent differences among individuals of one species; cheap rules that work in a given setting</td>
+<td><a href="https://doi.org/10.1016/S0149-7634%2899%2900026-3">Koolhaas et al., 1999</a>; <a href="https://doi.org/10.1098/rstb.2012.0216">Sih and Giudice, 2012</a>; <a href="https://doi.org/10.1016/j.beproc.2005.02.019">Hutchinson and Gigerenzer, 2005</a></td>
+</tr>
+<tr class="odd">
+<td>Collective behaviour</td>
+<td>Consensus decision and combined decision; shared decision and unshared or despotic decision; quorum; leadership</td>
+<td>Whether members have to reach one outcome; how many members contribute to it</td>
+<td><a href="https://doi.org/10.1016/j.tree.2005.05.008">Conradt and Roper, 2005</a>; <a href="https://doi.org/10.1038/nature01294">Conradt and Roper, 2003</a>; <a href="https://doi.org/10.1007/s00265-002-0487-x">Pratt et al., 2002</a>; <a href="https://doi.org/10.1016/j.tree.2015.09.013">Smith et al., 2016</a></td>
+</tr>
+<tr class="even">
+<td>Collective intelligence</td>
+<td>Aggregation within one mind or by an arbiter, and aggregation through interaction; swarm, stigmergic and collaborative problem solving</td>
+<td>Where the aggregation happens; whether people decide by thresholds, by work on stored solutions or by joint work</td>
+<td><a href="https://doi.org/10.1038/s44159-022-00054-y">Kameda, Toyokawa and Tindale, 2022</a>; <a href="https://doi.org/10.1017/9781108981361">Baltzersen, 2022</a></td>
+</tr>
+<tr class="odd">
+<td>Microbiology and cell biology</td>
+<td>Cellular decision-making, cell-fate decision, bet-hedging; quorum sensing; control skew and scale of information pooling</td>
+<td>How cells choose under noise; how far control is concentrated; how widely information is pooled</td>
+<td><a href="https://doi.org/10.1038/msb.2009.83">Perkins and Swain, 2009</a>; <a href="https://doi.org/10.1016/j.cell.2011.01.030">Balázsi, van Oudenaarden and Collins, 2011</a>; <a href="https://doi.org/10.1146/annurev.cellbio.21.012704.131001">Waters and Bassler, 2005</a>; <a href="https://doi.org/10.3389/fmicb.2014.00054">Ross-Gillespie and Kümmerli, 2014</a></td>
+</tr>
+<tr class="even">
+<td>Plant science</td>
+<td>Plant behaviour, judgment and decision-making</td>
+<td>How plants respond to cues with errors, biases and trade-offs</td>
+<td><a href="https://doi.org/10.1002/ecy.2418">Karban and Orrock, 2018</a></td>
+</tr>
+<tr class="odd">
+<td>Basal and non-neural cognition</td>
+<td>Toolkit of cognitive capacities; continual decision-making and time-prints</td>
+<td>Capacities shared by organisms with and without neurons; decisions as an ongoing process that leaves durable traces</td>
+<td><a href="https://doi.org/10.1098/rstb.2019.0750">Lyon et al., 2021</a>; <a href="https://doi.org/10.1002/brv.70115">Severs and Wang, 2026</a></td>
+</tr>
+<tr class="even">
+<td>Bioengineering</td>
+<td>Agential materials; scale of persuadability; hybrots, animats, cyborgs and biobots</td>
+<td>Materials that pursue goals of their own; the kind of control to which a system responds; kinds of composite of tissue and machine</td>
+<td><a href="https://doi.org/10.1038/s44222-022-00001-9">Davies and Levin, 2023</a>; <a href="https://doi.org/10.3389/fnsys.2022.768201">Levin, 2022</a>; <a href="https://doi.org/10.1093/biolinnean/blac073">Clawson and Levin, 2023</a></td>
+</tr>
+<tr class="odd">
+<td>Economics and decision science</td>
+<td>Rational choice; limited rationality and the first satisfactory alternative, which later work calls bounded rationality and satisficing; ecological rationality; decision analysis</td>
+<td>Choice that maximises; choice that stops at good enough; the fit between a rule and its setting</td>
+<td><a href="https://doi.org/10.2307/1884852">Simon, 1955</a>; <a href="https://doi.org/10.1111/j.1467-8721.2007.00497.x">Todd and Gigerenzer, 2007</a>; <a href="https://doi.org/10.1287/opre.30.5.803">Keeney, 1982</a></td>
+</tr>
+<tr class="even">
+<td>Politics and governance</td>
+<td>Deliberative democracy; agonistic pluralism; polycentric systems; co-management; legibility</td>
+<td>Whether decisions follow from argument or from contest; how many centres decide; what a state can register</td>
+<td>Fishkin, 2009; Mouffe, 1999; <a href="https://doi.org/10.1016/j.gloenvcha.2010.07.004">Ostrom, 2010</a>; <a href="https://doi.org/10.1016/j.jenvman.2008.12.001">Berkes, 2009</a>; Scott, 1998</td>
+</tr>
+<tr class="odd">
+<td>Design</td>
+<td>Designerly ways of knowing; forms of decision-making by creatures and gadgets; nonhuman leadership</td>
+<td>Design reasoning as distinct from science and from the humanities; decisions by nonhuman beings and by technologies</td>
+<td><a href="https://doi.org/10.1016/0142-694x%2882%2990040-0">Cross, 1982</a>; <a href="https://doi.org/10.23984/fjhas.145720">Roudavski and Brock, 2025</a>; <a href="https://doi.org/10.1145/3789492.3796416">Roudavski and Holland, 2026</a>; <a href="https://doi.org/10.1145/3849465">Roudavski, 2026</a></td>
+</tr>
+<tr class="even">
+<td>Computing and robotics</td>
+<td>Levels of automation; algorithmic decision-making; voting protocols that keep the records of distributed computers consistent; the best-of-n problem, consensus achievement and task allocation in robot swarms</td>
+<td>How a task is divided between people and machines; how machines agree; whether robots settle on one option or divide themselves among tasks</td>
+<td><a href="https://doi.org/10.1109/3468.844354">Parasuraman, Sheridan and Wickens, 2000</a>; <a href="https://doi.org/10.1016/j.techfore.2021.121390">Mahmud et al., 2022</a>; <a href="https://doi.org/10.1145/279227.279229">Lamport, 1998</a>; <a href="https://doi.org/10.3389/frobt.2017.00009">Valentini, Ferrante and Dorigo, 2017</a></td>
+</tr>
+<tr class="odd">
+<td>Studies of people with machines</td>
+<td>Machine behaviour; algorithm aversion; hybrid collective intelligence</td>
+<td>The behaviour of machines as a subject of study; people’s avoidance of algorithms; intelligence as a property of groups of people and machines</td>
+<td><a href="https://doi.org/10.1038/s41586-019-1138-y">Rahwan et al., 2019</a>; <a href="https://doi.org/10.1037/xge0000033">Dietvorst, Simmons and Massey, 2015</a>; <a href="https://doi.org/10.1007/s00146-020-01005-y">Peeters et al., 2021</a></td>
+</tr>
+<tr class="even">
+<td>Humanities</td>
+<td>Cognizers and noncognizers</td>
+<td>Beings and technical systems that choose, and material processes that do not</td>
+<td><a href="https://doi.org/10.7208/chicago/9780226447919.001.0001">Hayles, 2017</a></td>
+</tr>
+<tr class="odd">
+<td>Futures of artificial intelligence</td>
+<td>Speed, collective and quality superintelligence; oracle, genie and sovereign</td>
+<td>How a system would exceed human intellect; how far it would act without a command</td>
+<td>Bostrom, 2014</td>
+</tr>
+<tr class="even">
+<td>Earth-system science</td>
+<td>Self-regulation, Gaia, sequential selection and selection by survival</td>
+<td>Regulation at the scale of a planet without a central regulator</td>
+<td><a href="https://doi.org/10.1016/j.tree.2018.05.006">Lenton et al., 2018</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="style-disputes">C.3.2 Where the taxonomies overlap or disagree</h2>
+<p>Fields describe decision-making in terms that overlap and sometimes conflict. One case can belong to several families of styles. We therefore record the patterns of overlap that recur and the disagreements that concern the families as a whole.</p>
+<h3 id="patterns-that-recur-across-the-families">Patterns that recur across the families</h3>
+<ul>
+<li><strong>Fuzzy edges.</strong> Most cases combine several styles, as the honeybee swarm shows. A threshold switch that fires at random in each cell becomes bet-hedging in the population. A slime trail is a memory for the slime mould that left it and a trace for others.</li>
+<li><strong>Nesting.</strong> A style at one level consists of other styles at the level below. A colony of rock ants (<em>Temnothorax albipennis</em>) accumulates evidence for a nest site through the recruitment and the quorums of its workers (<a href="https://doi.org/10.1098/rspb.2003.2527">Franks et al., 2003</a>; <a href="https://doi.org/10.1007/s00265-002-0487-x">Pratt et al., 2002</a>). The tissues of a body reach a target form through the activity of many cells, which one account describes as a collective intelligence (<a href="https://doi.org/10.1038/s42003-024-06037-4">McMillen and Levin, 2024</a>). Research on individual decisions and research on collective decisions use different terms for the same trade-off between speed and accuracy, and one review proposes three parameters for a decision at either level: delay, risk and accuracy (<a href="https://doi.org/10.1007/s10071-013-0631-1">Pelé and Sueur, 2013</a>). The style that an observer records therefore depends on the boundary that the observer declares, and a second plausible boundary is a useful check.</li>
+<li><strong>One process, two descriptions.</strong> Some styles redescribe others, and researchers dispute whether the redescription adds anything. The schema records evolving lineages as selection among variants, and some authors describe the same process as learning (<a href="https://doi.org/10.1016/j.tree.2015.11.009">Watson and Szathmáry, 2016</a>; <a href="https://doi.org/10.1073/pnas.2120037119">Vanchurin et al., 2022</a>). The schema records regulation as a set point, and one theory describes it as action that reduces the gap between predicted states and sensed states (<a href="https://doi.org/10.1038/nrn2787">Friston, 2010</a>).</li>
+<li><strong>Substitution.</strong> Styles can replace each other. After long training, a habit replaces fresh evaluation (<a href="https://doi.org/10.1098/rstb.1985.0010">Dickinson, 1985</a>). A lower bound on evidence buys speed at the cost of accuracy (<a href="https://doi.org/10.1098/rspb.2003.2527">Franks et al., 2003</a>). Bodies with fixed connections and collectives of moving members process distributed information in different ways: one review contrasts “solid” plants with “liquid” ant colonies (<a href="https://doi.org/10.1017/qpb.2022.22">Schijndel, Snoek and ten Tusscher, 2022</a>).</li>
+<li><strong>Incompatibility.</strong> Some styles undermine others in the same place. In a model, shared decisions usually cost group members less than the decisions of a despot (<a href="https://doi.org/10.1038/nature01294">Conradt and Roper, 2003</a>). A written rule can displace the judgement that it encoded: a hunting closure of fixed length replaced the judgement of Gwich’in hunters about when the lead caribou had passed (<a href="https://doi.org/10.5751/ES-05999-190207">Padilla and Kofinas, 2014</a>). Control that narrows the natural variation of a managed system removes the variants on which trying and hedging depend, and the system loses resilience (<a href="https://doi.org/10.1046/j.1523-1739.1996.10020328.x">Holling and Meffe, 1996</a>). A steering party uses a cue that triggers a rule, so it can bypass the evaluation on which consent depends; an ecological trap is the extreme case (<a href="https://doi.org/10.1016/s0169-5347%2802%2902580-6">Schlaepfer, Runge and Sherman, 2002</a>). Representation and refusal can diverge, because a guardian can speak for a river and still lack any means to stop a dam (<a href="https://doi.org/10.1017/s2047102520000163">RiverOfLife et al., 2020</a>). Styles also differ in tempo: trees, beetles and microorganisms answered one project at different tempos (<a href="https://doi.org/10.1080/14434318.2025.2515197">Yalukit Weelam Tarrang et al., 2025</a>).</li>
+<li><strong>Two meanings of style.</strong> Psychology and animal behaviour use “style” for consistent differences among individuals. This schema uses “style” for a pattern that any agent or collective can use. The two usages connect, because an individual’s style in the psychological sense is the mix of patterns that this individual favours.</li>
+</ul>
+<h3 id="disagreements-about-the-families-as-a-whole">Disagreements about the families as a whole</h3>
+<ul>
+<li><strong>Where decisions begin.</strong> One account orders seven rungs from persistence and attraction, through regulation and adaptivity, to goal-directed, collective and representational agency, and it notes that an attractor requires no agent. The accounts include four positions on abiotic matter and a typology that excludes bacteria. The schema keeps such cases and marks them as comparisons, proposals or contested findings.</li>
+<li><strong>Rank or profile.</strong> Several taxonomies rank agents. One orders four types of psychological agency along the human lineage, from goal-directed vertebrates to socially normative humans (<a href="https://doi.org/10.7551/mitpress/14238.001.0001">Tomasello, 2022</a>). Another orders all systems by the kind of control to which they respond (<a href="https://doi.org/10.3389/fnsys.2022.768201">Levin, 2022</a>). This schema records how a choice is settled, in line with the <a href="../../C_agents_and_decisions/C2_decision_making/decision-making.mini-review.html#agent-functions">profiles of agent functions</a> in §C.2, so one agent can combine styles from several rungs.</li>
+<li><strong>One account or many.</strong> The reviews of continual decision-making and of collective intelligence doubt that one account will cover all cases (<a href="https://doi.org/10.1002/brv.70115">Severs and Wang, 2026</a>; <a href="https://doi.org/10.1098/rstb.2024.0439">Seabright et al., 2026</a>). The schema does not unify the styles. It gives them one format, so that fields can compare cases while their accounts stay distinct. Design theory uses the word pluriverse for a world in which many worlds fit (<a href="https://doi.org/10.1215/9780822371816">Escobar, 2017</a>).</li>
+</ul>
+<h2 id="components">How the components of a style fit together</h2>
+<p>A decision style is a composition of four parts. Each part can be disputed. The parts follow an order. Identity comes first, because an identity, a boundary and a self define the agent. Functions then belong to that agent, and interactions occur between agents that are so defined. The possibility landscape is the context of all three. The first step stays open to revision, because functions and interactions can give reasons to redraw a boundary. Cockroaches, for example, treated robots that wore their odour as members of the group,<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> and an immune system admits some microbes into the community of a body’s cells.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<ul>
+<li><strong>Identity: who decides.</strong> A statement about a style has to declare its agent, with the boundary and the self that define it, because nature supplies no default level. Outside observers posit an agent, and the agent posits itself, so the parties to one decision can describe its decider differently.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> Accounts of biological individuality distinguish kinds of individual that can separate: in one account a honeybee hive is the agential individual, and each worker is an organism.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></li>
+<li><strong>Functions: what the declared agent does.</strong> A style combines several functions, such as memory, communication and refusal. Researchers sometimes call these activities mechanisms of decision-making. This note avoids that word, because ethology separates the survival value of a behaviour, often called its function, from its causation, often called its mechanism.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> The note uses “means” for the way in which a particular agent performs a function. Bacteria detect a quorum through the concentration of a signalling molecule.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> Honeybee scouts detect a quorum when about 20 to 30 of them are present at one site, and how they sense that number remains unknown.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></li>
+<li><strong>Interactions: how agents stand toward each other.</strong> Relations are directed, a third party often mediates or profits, and roles shift. A style states who proposes, who filters the proposals and who can refuse with effect.</li>
+<li><strong>Possibility landscape: what the situation permits.</strong> The Design Potential account describes the futures that are admissible at a place, the adjacent possible that earlier events opened or closed, and the part that each agent registers and aims at. A style states whether agents select among given options, sample them or make new ones, and how the outcome changes what is reachable later. Outcomes persist as traces in bodies and surroundings.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></li>
+</ul>
+<p>The three groups of families follow from this composition. In the assessment group, the functions of one declared agent settle the choice. In the variation group, the relation of the agents to the possibility landscape settles it: the agents sample the landscape, draw from it or extend it. In the interaction group, the relations among agents settle it. Identity decides the level of description. When an observer redraws the boundary, a quorum among bees becomes the threshold switch of one colony.</p>
+<ul>
+<li><strong>A decision.</strong> In the general definition, a system changes its state or behaviour in response to information from its surroundings. Accounts of basal cognition add that a decision combines information from several sources and leads to action, usually toward a goal.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> A narrower account of continual decision-making sets three criteria: constraints from past outcomes accumulate and cannot be reversed, the selection of actions is flexible, and changes of regulation that depend on history persist. Its authors apply the criteria to a subset of decision strategies. They exclude stimulus-response behaviour and homeostatic adaptation, they state that centralised neural decisions may exceed the account, and they leave out evaluation by internal goals.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a> This note uses the wider definitions and treats the three criteria as one test among several.</li>
+<li><strong>A style.</strong> A style is a pattern that recurs across decisions. The pattern covers which functions take part, where the record of earlier decisions is kept, how alternatives arise, how one alternative prevails, and who takes part. One agent can use several styles. A honeybee swarm (<em>Apis mellifera</em>), for example, sends scouts to sample nest sites, compares the sites through recruitment, and commits through a quorum.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a></li>
+<li><strong>Tests and evidence.</strong> Each style has a test that could fail. Researchers can erase the trace of earlier decisions, alter the surroundings or set the agent’s history in conflict with an immediate reward and observe whether the choice changes.<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> Entries marked “proposed” are hypotheses with a stated test. Entries marked “contested” have evidence that other researchers dispute. Entries marked “model” report results from a mathematical or computational model. Unmarked entries report experiments, field observations or reviews of them.</li>
+</ul>
+<h2 id="grounding">Sources of the decision-style families</h2>
+<table class="caption-top">
+<caption><span id="table-b21">Table C21. Sources of the 11 families</span></caption>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Family</th>
+<th>Derives from</th>
+<th>New or contingent in this list</th>
+<th>Where work should focus</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Regulating and switching</td>
+<td>Cybernetics, which describes purposeful behaviour as control through feedback;<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a> reviews of cellular decision-making;<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a><sup>, </sup><a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a> the accumulation of evidence to a bound in neuroscience;<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a> the toolkit of basal cognition<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a></td>
+<td>The list counts regulation as a decision style. One account of continual decision-making excludes homeostatic adaptation,<a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a> and the axis of persuadability counts a circuit with a set point as a minimal agent.<a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a> The family also includes growth allocation and developmental target-seeking, which their sources treat apart</td>
+<td>Tests of history, trace and surroundings on droplets, tissues and ecosystems. Design experiments that shift a gradient or a set point, such as temperature or moisture, and record the responses of occupants</td>
+</tr>
+<tr class="even">
+<td>Valuing and choosing</td>
+<td>Models of foraging in behavioural ecology;<a href="#fn20" class="footnote-ref" id="fnref20" role="doc-noteref"><sup>20</sup></a> limited rationality and ecological rationality;<a href="#fn21" class="footnote-ref" id="fnref21" role="doc-noteref"><sup>21</sup></a><sup>, </sup><a href="#fn22" class="footnote-ref" id="fnref22" role="doc-noteref"><sup>22</sup></a> decision analysis;<a href="#fn23" class="footnote-ref" id="fnref23" role="doc-noteref"><sup>23</sup></a> tests of consumer demand in animal welfare science;<a href="#fn24" class="footnote-ref" id="fnref24" role="doc-noteref"><sup>24</sup></a> tests of uncertainty monitoring<a href="#fn25" class="footnote-ref" id="fnref25" role="doc-noteref"><sup>25</sup></a></td>
+<td>The family joins cells, plants, animals, people and organisations. It does not assume that agents maximise. Whether an animal that opts out knows its own uncertainty is contested</td>
+<td>Choice tests and demand tests with the occupants of designed places. Cases for tissues and for social groups, where the list has none</td>
+</tr>
+<tr class="odd">
+<td>Following what is stored</td>
+<td>Learning theory on habits;<a href="#fn26" class="footnote-ref" id="fnref26" role="doc-noteref"><sup>26</sup></a> strategies of social learning;<a href="#fn27" class="footnote-ref" id="fnref27" role="doc-noteref"><sup>27</sup></a> research on animal traditions;<a href="#fn28" class="footnote-ref" id="fnref28" role="doc-noteref"><sup>28</sup></a><sup>, </sup><a href="#fn29" class="footnote-ref" id="fnref29" role="doc-noteref"><sup>29</sup></a> the analysis of institutions and their rules;<a href="#fn30" class="footnote-ref" id="fnref30" role="doc-noteref"><sup>30</sup></a> legibility in states<a href="#fn31" class="footnote-ref" id="fnref31" role="doc-noteref"><sup>31</sup></a></td>
+<td>The list orders the styles by the place of the record: lineage, body, surroundings, culture and documents. It therefore puts inherited rules and written rules in one family. The cited sources treat them apart</td>
+<td>The carriers of stored decisions before and after an intervention: old individuals, old structures and traces. Learning in plants, which is contested</td>
+</tr>
+<tr class="even">
+<td>Anticipating and planning</td>
+<td>Experiments on planning in corvids;<a href="#fn32" class="footnote-ref" id="fnref32" role="doc-noteref"><sup>32</sup></a><sup>, </sup><a href="#fn33" class="footnote-ref" id="fnref33" role="doc-noteref"><sup>33</sup></a> decision analysis;<a href="#fn34" class="footnote-ref" id="fnref34" role="doc-noteref"><sup>34</sup></a> decision-making under deep uncertainty;<a href="#fn35" class="footnote-ref" id="fnref35" role="doc-noteref"><sup>35</sup></a> the free-energy principle;<a href="#fn36" class="footnote-ref" id="fnref36" role="doc-noteref"><sup>36</sup></a> forecasts about artificial agents;<a href="#fn37" class="footnote-ref" id="fnref37" role="doc-noteref"><sup>37</sup></a> the classification of behaviour by orders of prediction<a href="#fn38" class="footnote-ref" id="fnref38" role="doc-noteref"><sup>38</sup></a></td>
+<td>The family places formal analysis by institutions beside planning by animals and by programs. Whether choice needs an internal model is open: the account of continual decision-making states that adaptive choice needs no internal representation<a href="#fn39" class="footnote-ref" id="fnref39" role="doc-noteref"><sup>39</sup></a></td>
+<td>Tests that separate planning from anticipation by cue in plants, fungi and tissues. Checks of whether present programs pursue the intermediate goals that forecasts predict</td>
+</tr>
+<tr class="odd">
+<td>Trying, hedging and selecting</td>
+<td>Experiments on trial and error in a single-celled organism and in animals;<a href="#fn40" class="footnote-ref" id="fnref40" role="doc-noteref"><sup>40</sup></a><sup>, </sup><a href="#fn41" class="footnote-ref" id="fnref41" role="doc-noteref"><sup>41</sup></a> experimental evolution;<a href="#fn42" class="footnote-ref" id="fnref42" role="doc-noteref"><sup>42</sup></a> bet-hedging and portfolio effects in ecology;<a href="#fn43" class="footnote-ref" id="fnref43" role="doc-noteref"><sup>43</sup></a><sup>, </sup><a href="#fn44" class="footnote-ref" id="fnref44" role="doc-noteref"><sup>44</sup></a> incremental policy-making;<a href="#fn45" class="footnote-ref" id="fnref45" role="doc-noteref"><sup>45</sup></a> adaptive management, whose proponents distinguish it from trial and error<a href="#fn46" class="footnote-ref" id="fnref46" role="doc-noteref"><sup>46</sup></a></td>
+<td>The family treats trial by one agent and selection in a lineage as one pattern. Some authors describe evolving lineages as systems that learn,<a href="#fn47" class="footnote-ref" id="fnref47" role="doc-noteref"><sup>47</sup></a> and that proposal decides whether a lineage counts as an agent here</td>
+<td>Prototypes that take the responses of occupants as their outcome. The variety that management removes, and response diversity in designed habitats</td>
+</tr>
+<tr class="even">
+<td>Using chance and outside signs</td>
+<td>Noise in the decisions of cells;<a href="#fn48" class="footnote-ref" id="fnref48" role="doc-noteref"><sup>48</sup></a> unpredictable escape in animals;<a href="#fn49" class="footnote-ref" id="fnref49" role="doc-noteref"><sup>49</sup></a> random selection of participants in deliberative polls;<a href="#fn50" class="footnote-ref" id="fnref50" role="doc-noteref"><sup>50</sup></a> augury among swidden farmers;<a href="#fn51" class="footnote-ref" id="fnref51" role="doc-noteref"><sup>51</sup></a> the garbage can model of organisations<a href="#fn52" class="footnote-ref" id="fnref52" role="doc-noteref"><sup>52</sup></a></td>
+<td>The grouping is a choice of this list, and the cited sources come from separate fields</td>
+<td>The evidence is thin: one study of omens and one model of chance meetings. Experiments on whether a choice that follows an outside sign differs in outcome or in variety. Random allocation in design trials</td>
+</tr>
+<tr class="odd">
+<td>Making options</td>
+<td>Ecosystem engineering and niche construction;<a href="#fn53" class="footnote-ref" id="fnref53" role="doc-noteref"><sup>53</sup></a><sup>, </sup><a href="#fn54" class="footnote-ref" id="fnref54" role="doc-noteref"><sup>54</sup></a> research on animal innovation;<a href="#fn55" class="footnote-ref" id="fnref55" role="doc-noteref"><sup>55</sup></a> self-organised building;<a href="#fn56" class="footnote-ref" id="fnref56" role="doc-noteref"><sup>56</sup></a> theories of design reasoning;<a href="#fn57" class="footnote-ref" id="fnref57" role="doc-noteref"><sup>57</sup></a><sup>, </sup><a href="#fn58" class="footnote-ref" id="fnref58" role="doc-noteref"><sup>58</sup></a> studies of design by trees and for birds<a href="#fn59" class="footnote-ref" id="fnref59" role="doc-noteref"><sup>59</sup></a><sup>, </sup><a href="#fn60" class="footnote-ref" id="fnref60" role="doc-noteref"><sup>60</sup></a></td>
+<td>The list counts construction and innovation as decision styles because they change the options of others, in line with design potential.<a href="#fn61" class="footnote-ref" id="fnref61" role="doc-noteref"><sup>61</sup></a> Who counts as a designer is disputed</td>
+<td>Measures of the options that builders open and that their removal closes. Design experiments in which the construction of other species sets the brief</td>
+</tr>
+<tr class="even">
+<td>Pooling among many</td>
+<td>Consensus decisions and combined decisions in animal groups;<a href="#fn62" class="footnote-ref" id="fnref62" role="doc-noteref"><sup>62</sup></a> the survey of group decisions in humans and animals;<a href="#fn63" class="footnote-ref" id="fnref63" role="doc-noteref"><sup>63</sup></a> quorum sensing and quorum responses;<a href="#fn64" class="footnote-ref" id="fnref64" role="doc-noteref"><sup>64</sup></a><sup>, </sup><a href="#fn65" class="footnote-ref" id="fnref65" role="doc-noteref"><sup>65</sup></a> stigmergy;<a href="#fn66" class="footnote-ref" id="fnref66" role="doc-noteref"><sup>66</sup></a> prices as carriers of dispersed knowledge;<a href="#fn67" class="footnote-ref" id="fnref67" role="doc-noteref"><sup>67</sup></a> agreement among computers and in robot swarms<a href="#fn68" class="footnote-ref" id="fnref68" role="doc-noteref"><sup>68</sup></a><sup>, </sup><a href="#fn69" class="footnote-ref" id="fnref69" role="doc-noteref"><sup>69</sup></a></td>
+<td>The family puts quorums, markets, stigmergy and deliberation under one heading, because in each many agents contribute and no member decides alone. Reviewers of collective intelligence report that no single account covers its forms yet<a href="#fn70" class="footnote-ref" id="fnref70" role="doc-noteref"><sup>70</sup></a></td>
+<td>The group sizes and signal conditions that pooled decisions need in designed places. Mixed groups of animals, people and machines</td>
+</tr>
+<tr class="odd">
+<td>Leading and delegating</td>
+<td>Shared and unshared decisions in animal groups;<a href="#fn71" class="footnote-ref" id="fnref71" role="doc-noteref"><sup>71</sup></a> the comparison of leadership across mammal societies;<a href="#fn72" class="footnote-ref" id="fnref72" role="doc-noteref"><sup>72</sup></a> legal standing and guardianship for natural entities;<a href="#fn73" class="footnote-ref" id="fnref73" role="doc-noteref"><sup>73</sup></a><sup>, </sup><a href="#fn74" class="footnote-ref" id="fnref74" role="doc-noteref"><sup>74</sup></a> levels of automation;<a href="#fn75" class="footnote-ref" id="fnref75" role="doc-noteref"><sup>75</sup></a> accounts of nonhuman leadership<a href="#fn76" class="footnote-ref" id="fnref76" role="doc-noteref"><sup>76</sup></a><sup>, </sup><a href="#fn77" class="footnote-ref" id="fnref77" role="doc-noteref"><sup>77</sup></a></td>
+<td>The family joins dominance, representation, delegation to machines and ceding to other species, because in each one agent or a few agents decide for many</td>
+<td>Whether those who are led can correct the leader. Whether guardianship changes outcomes for the represented party. Cases in which other species lead design</td>
+</tr>
+<tr class="even">
+<td>Adjusting between parties</td>
+<td>Partner choice and sanctions in mutualisms;<a href="#fn78" class="footnote-ref" id="fnref78" role="doc-noteref"><sup>78</sup></a><sup>, </sup><a href="#fn79" class="footnote-ref" id="fnref79" role="doc-noteref"><sup>79</sup></a> reciprocity;<a href="#fn80" class="footnote-ref" id="fnref80" role="doc-noteref"><sup>80</sup></a> evolutionary game theory;<a href="#fn81" class="footnote-ref" id="fnref81" role="doc-noteref"><sup>81</sup></a> agonistic pluralism;<a href="#fn82" class="footnote-ref" id="fnref82" role="doc-noteref"><sup>82</sup></a> cooperation between people and wild animals;<a href="#fn83" class="footnote-ref" id="fnref83" role="doc-noteref"><sup>83</sup></a> ecological traps<a href="#fn84" class="footnote-ref" id="fnref84" role="doc-noteref"><sup>84</sup></a></td>
+<td>The family includes steering, in which one party triggers the rule of another. The line between communication and manipulation is open</td>
+<td>Tests of whether the cue that a party follows matches the outcome for that party. Long records of cooperation between people and other species</td>
+</tr>
+<tr class="odd">
+<td>Refusing and leaving</td>
+<td>Animal geography on resistance;<a href="#fn85" class="footnote-ref" id="fnref85" role="doc-noteref"><sup>85</sup></a><sup>, </sup><a href="#fn86" class="footnote-ref" id="fnref86" role="doc-noteref"><sup>86</sup></a> monitoring of structures that target species do not use;<a href="#fn87" class="footnote-ref" id="fnref87" role="doc-noteref"><sup>87</sup></a> range shifts under climate change;<a href="#fn88" class="footnote-ref" id="fnref88" role="doc-noteref"><sup>88</sup></a> consent in animal-computer interaction;<a href="#fn89" class="footnote-ref" id="fnref89" role="doc-noteref"><sup>89</sup></a> aversion to algorithms<a href="#fn90" class="footnote-ref" id="fnref90" role="doc-noteref"><sup>90</sup></a></td>
+<td>The list treats refusal as a family of its own, in line with the account of agent functions, which records refusal for every function. Whether non-use shows refusal is open</td>
+<td>Tests that separate absence from refusal. Arrangements that give a refusal effect, such as interventions that can be withdrawn<a href="#fn91" class="footnote-ref" id="fnref91" role="doc-noteref"><sup>91</sup></a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-arrangement-as-a-whole">The arrangement as a whole</h3>
+<ul>
+<li><strong>The three groups are a choice of this list.</strong> Assessment, variation and interaction follow from the composition of a style. Published arrangements order the same styles in other ways. The tower of generate and test orders creatures by the place where candidate moves are generated and tested. Its four floors correspond to four styles of this list: selection among variants; trial and error; planning with an internal model; tradition and culture.<a href="#fn92" class="footnote-ref" id="fnref92" role="doc-noteref"><sup>92</sup></a> The classification of behaviour separates feedback from prediction,<a href="#fn93" class="footnote-ref" id="fnref93" role="doc-noteref"><sup>93</sup></a> as the families of regulating and of anticipating do. The survey of group decisions separates aggregate decisions from interactive decisions,<a href="#fn94" class="footnote-ref" id="fnref94" role="doc-noteref"><sup>94</sup></a> as the families of pooling and of adjusting do.</li>
+<li><strong>The list records profiles.</strong> Ladders rank agents. This list records how a choice is settled, so one agent can use styles from several families.</li>
+<li><strong>The arrangement is contingent.</strong> Another arrangement could order the styles by the place of the record, by scale or by the number of parties. The number of families and their names in plain words are choices of this list.</li>
+<li><strong>Two tests can check the arrangement.</strong> Independent coders can assign the same cases, and their agreement shows whether the families separate. The clusters that emerge from the corpus of the review can be compared with the families, which shows whether the literature groups the styles in the same way.</li>
+</ul>
+<h2 id="working-schema">Working schema</h2>
+<ul>
+<li><a href="../../C_agents_and_decisions/C3_decision_styles/decision-styles.schema.html">Working schema of decision styles</a></li>
+<li><a href="../../C_agents_and_decisions/C3_decision_styles/protocols/C3-decision-style-grouping.protocol.html">Grouping decision styles into families (working reconstruction)</a></li>
+</ul>
+<div class="return-links">
+<p><a href="../../C_agents_and_decisions/appendix-C-agents-and-decision-styles.html#schema-sections">Appendix C</a></p>
+</div>
+
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Halloy, José, Grégory Sempo, Gilles Caprari, Colette Rivault, Masoud Asadpour, Fabien Tâche, Imen Saïd, et al.&nbsp;“Social Integration of Robots into Groups of Cockroaches to Control Self-Organized Choices.” <em>Science</em> 318, no. 5853 (2007): 1155–58. https://doi.org/10.1126/science.1144259.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Gilbert, Scott F., Jan Sapp, and Alfred I. Tauber. “A Symbiotic View of Life: We Have Never Been Individuals.” <em>The Quarterly Review of Biology</em> 87, no. 4 (2012): 325–41. https://doi.org/10.1086/668166.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Levin, Michael. “Technological Approach to Mind Everywhere: An Experimentally-Grounded Framework for Understanding Diverse Bodies and Minds.” <em>Frontiers in Systems Neuroscience</em> 16 (2022): 768201. https://doi.org/10.3389/fnsys.2022.768201.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Mann, Rebecca Catherine. “Complex Individuality: The Spatial, Temporal, and Agential Dimensions of the Problem of Biological Individuality.” PhD Thesis, University of Sydney, 2026.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Tinbergen, Nikolaas. “On Aims and Methods of Ethology.” <em>Zeitschrift Für Tierpsychologie</em> 20, no. 4 (1963): 410–33. https://doi.org/10.1111/j.1439-0310.1963.tb01161.x.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Waters, Christopher M., and Bonnie L. Bassler. “Quorum Sensing: Cell-to-Cell Communication in Bacteria.” <em>Annual Review of Cell and Developmental Biology</em> 21, no. 1 (2005): 319–46. https://doi.org/10.1146/annurev.cellbio.21.012704.131001.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Seeley, Thomas D. <em>Honeybee Democracy</em>. Princeton: Princeton University Press, 2010. https://doi.org/10.1515/9781400835959.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>Severs, Liberty, and Qiuran Wang. “Continual Decision-Making Dynamics across Biological Organisms.” <em>Biological Reviews</em> 101, no. 3 (2026): 1059–72. https://doi.org/10.1002/brv.70115.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>Lyon, Pamela, Fred Keijzer, Detlev Arendt, and Michael Levin. “Reframing Cognition: Getting down to Biological Basics.” <em>Philosophical Transactions of the Royal Society B: Biological Sciences</em> 376, no. 1820 (2021): 20190750. https://doi.org/10.1098/rstb.2019.0750.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>Severs, Liberty, and Qiuran Wang. “Continual Decision-Making Dynamics across Biological Organisms.” <em>Biological Reviews</em> 101, no. 3 (2026): 1059–72. https://doi.org/10.1002/brv.70115.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>Seeley, Thomas D. <em>Honeybee Democracy</em>. Princeton: Princeton University Press, 2010. https://doi.org/10.1515/9781400835959.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>Severs, Liberty, and Qiuran Wang. “Continual Decision-Making Dynamics across Biological Organisms.” <em>Biological Reviews</em> 101, no. 3 (2026): 1059–72. https://doi.org/10.1002/brv.70115.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p>Rosenblueth, Arturo, Norbert Wiener, and Julian Bigelow. “Behavior, Purpose and Teleology.” <em>Philosophy of Science</em> 10, no. 1 (1943): 18–24. https://doi.org/10.1086/286788.<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p>Balázsi, Gábor, Alexander van Oudenaarden, and James J. Collins. “Cellular Decision Making and Biological Noise: From Microbes to Mammals.” <em>Cell</em> 144, no. 6 (2011): 910–25. https://doi.org/10.1016/j.cell.2011.01.030.<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p>Perkins, Theodore J., and Peter S. Swain. “Strategies for Cellular Decision-Making.” <em>Molecular Systems Biology</em> 5, no. 1 (2009): 326. https://doi.org/10.1038/msb.2009.83.<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p>Gold, Joshua I., and Michael N. Shadlen. “The Neural Basis of Decision Making.” <em>Annual Review of Neuroscience</em> 30, no. 1 (2007): 535–74. https://doi.org/10.1146/annurev.neuro.29.051605.113038.<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn17"><p>Lyon, Pamela, Fred Keijzer, Detlev Arendt, and Michael Levin. “Reframing Cognition: Getting down to Biological Basics.” <em>Philosophical Transactions of the Royal Society B: Biological Sciences</em> 376, no. 1820 (2021): 20190750. https://doi.org/10.1098/rstb.2019.0750.<a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn18"><p>Severs, Liberty, and Qiuran Wang. “Continual Decision-Making Dynamics across Biological Organisms.” <em>Biological Reviews</em> 101, no. 3 (2026): 1059–72. https://doi.org/10.1002/brv.70115.<a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn19"><p>Levin, Michael. “Technological Approach to Mind Everywhere: An Experimentally-Grounded Framework for Understanding Diverse Bodies and Minds.” <em>Frontiers in Systems Neuroscience</em> 16 (2022): 768201. https://doi.org/10.3389/fnsys.2022.768201.<a href="#fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn20"><p>Charnov, Eric L. “Optimal Foraging, the Marginal Value Theorem.” <em>Theoretical Population Biology</em> 9, no. 2 (1976): 129–36. https://doi.org/10.1016/0040-5809(76)90040-X.<a href="#fnref20" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn21"><p>Simon, Herbert A. “A Behavioral Model of Rational Choice.” <em>The Quarterly Journal of Economics</em> 69, no. 1 (1955): 99–118. https://doi.org/10.2307/1884852.<a href="#fnref21" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn22"><p>Todd, Peter M., and Gerd Gigerenzer. “Environments That Make Us Smart: Ecological Rationality.” <em>Current Directions in Psychological Science</em> 16, no. 3 (2007): 167–71. https://doi.org/10.1111/j.1467-8721.2007.00497.x.<a href="#fnref22" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn23"><p>Keeney, Ralph L. “Decision Analysis: An Overview.” <em>Operations Research</em> 30, no. 5 (1982): 803–38. https://doi.org/10.1287/opre.30.5.803.<a href="#fnref23" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn24"><p>Dawkins, Marian Stamp. “Battery Hens Name Their Price: Consumer Demand Theory and the Measurement of Ethological ‘Needs.’” <em>Animal Behaviour</em> 31, no. 4 (1983): 1195–205. https://doi.org/10.1016/S0003-3472(83)80026-8.<a href="#fnref24" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn25"><p>Hampton, Robert R. “Rhesus Monkeys Know When They Remember.” <em>Proceedings of the National Academy of Sciences</em> 98, no. 9 (2001): 5359–62. https://doi.org/10.1073/pnas.071600998.<a href="#fnref25" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn26"><p>Dickinson, Anthony. “Actions and Habits: The Development of Behavioural Autonomy.” <em>Philosophical Transactions of the Royal Society of London. B, Biological Sciences</em> 308, no. 1135 (1985): 67–78. https://doi.org/10.1098/rstb.1985.0010.<a href="#fnref26" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn27"><p>Laland, Kevin N. “Social Learning Strategies.” <em>Learning &amp; Behavior</em> 32, no. 1 (2004): 4–14. https://doi.org/10.3758/BF03196002.<a href="#fnref27" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn28"><p>Allen, Jenny, Mason Weinrich, Will Hoppitt, and Luke Rendell. “Network-Based Diffusion Analysis Reveals Cultural Transmission of Lobtail Feeding in Humpback Whales.” <em>Science</em> 340, no. 6131 (2013): 485–88. https://doi.org/10.1126/science.1231976.<a href="#fnref28" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn29"><p>Klump, Barbara C., John M. Martin, Sonja Wild, Jana K. Hörsch, Richard E. Major, and Lucy M. Aplin. “Innovation and Geographic Spread of a Complex Foraging Culture in an Urban Parrot.” <em>Science</em> 373, no. 6553 (2021): 456–60. https://doi.org/10.1126/science.abe7808.<a href="#fnref29" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn30"><p>Ostrom, Elinor. <em>Governing the Commons: The Evolution of Institutions for Collective Action</em>. Cambridge: Cambridge University Press, 1990.<a href="#fnref30" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn31"><p>Scott, James C. <em>Seeing like a State: How Certain Schemes to Improve the Human Condition Have Failed</em>. New Haven: Yale University Press, 1998.<a href="#fnref31" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn32"><p>Raby, Caroline R., Dean M. Alexis, Anthony Dickinson, and Nicola S. Clayton. “Planning for the Future by Western Scrub-Jays.” <em>Nature</em> 445, no. 7130 (2007): 919–21. https://doi.org/10.1038/nature05575.<a href="#fnref32" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn33"><p>Kabadayi, Can, and Mathias Osvath. “Ravens Parallel Great Apes in Flexible Planning for Tool-Use and Bartering.” <em>Science</em> 357, no. 6347 (2017): 202–4. https://doi.org/10.1126/science.aam8138.<a href="#fnref33" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn34"><p>Keeney, Ralph L. “Decision Analysis: An Overview.” <em>Operations Research</em> 30, no. 5 (1982): 803–38. https://doi.org/10.1287/opre.30.5.803.<a href="#fnref34" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn35"><p>Marchau, Vincent A. W. J., Warren E. Walker, Pieter J. T. M. Bloemen, and Steven W. Popper, eds.&nbsp;<em>Decision Making under Deep Uncertainty: From Theory to Practice</em>. Cham: Springer, 2019.<a href="#fnref35" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn36"><p>Friston, Karl J. “The Free-Energy Principle: A Unified Brain Theory?” <em>Nature Reviews Neuroscience</em> 11, no. 2 (2010): 127–38. https://doi.org/10.1038/nrn2787.<a href="#fnref36" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn37"><p>Bostrom, Nick. <em>Superintelligence: Paths, Dangers, Strategies</em>. Oxford: Oxford University Press, 2014.<a href="#fnref37" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn38"><p>Rosenblueth, Arturo, Norbert Wiener, and Julian Bigelow. “Behavior, Purpose and Teleology.” <em>Philosophy of Science</em> 10, no. 1 (1943): 18–24. https://doi.org/10.1086/286788.<a href="#fnref38" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn39"><p>Severs, Liberty, and Qiuran Wang. “Continual Decision-Making Dynamics across Biological Organisms.” <em>Biological Reviews</em> 101, no. 3 (2026): 1059–72. https://doi.org/10.1002/brv.70115.<a href="#fnref39" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn40"><p>Dexter, Joseph P., Sudhakaran Prabakaran, and Jeremy Gunawardena. “A Complex Hierarchy of Avoidance Behaviors in a Single-Cell Eukaryote.” <em>Current Biology</em> 29, no. 24 (2019): 4323-4329.e2. https://doi.org/10.1016/j.cub.2019.10.059.<a href="#fnref40" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn41"><p>Schultz, Wolfram, Peter Dayan, and P. Read Montague. “A Neural Substrate of Prediction and Reward.” <em>Science</em> 275, no. 5306 (1997): 1593–99. https://doi.org/10.1126/science.275.5306.1593.<a href="#fnref41" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn42"><p>Blount, Zachary D., Christina Z. Borland, and Richard E. Lenski. “Historical Contingency and the Evolution of a Key Innovation in an Experimental Population of <em>Escherichia coli</em>.” <em>Proceedings of the National Academy of Sciences</em> 105, no. 23 (2008): 7899–906. https://doi.org/10.1073/pnas.0803151105.<a href="#fnref42" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn43"><p>Venable, D. Lawrence. “Bet Hedging in a Guild of Desert Annuals.” <em>Ecology</em> 88, no. 5 (2007): 1086–90. https://doi.org/10.1890/06-1495.<a href="#fnref43" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn44"><p>Schindler, Daniel E., Ray Hilborn, Brandon Chasco, Christopher P. Boatright, Thomas P. Quinn, Lauren A. Rogers, and Michael S. Webster. “Population Diversity and the Portfolio Effect in an Exploited Species.” <em>Nature</em> 465, no. 7298 (2010): 609–12. https://doi.org/10.1038/nature09060.<a href="#fnref44" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn45"><p>Lindblom, Charles E. “The Science of ‘Muddling Through.’” <em>Public Administration Review</em> 19, no. 2 (1959): 79–88. https://doi.org/10.2307/973677.<a href="#fnref45" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn46"><p>Rist, Lucy, Bruce M. Campbell, and Peter Frost. “Adaptive Management: Where Are We Now?” <em>Environmental Conservation</em> 40, no. 1 (2013): 5–18. https://doi.org/10.1017/s0376892912000240.<a href="#fnref46" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn47"><p>Watson, Richard A., and Eörs Szathmáry. “How Can Evolution Learn?” <em>Trends in Ecology &amp; Evolution</em> 31, no. 2 (2016): 147–57. https://doi.org/10.1016/j.tree.2015.11.009.<a href="#fnref47" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn48"><p>Perkins, Theodore J., and Peter S. Swain. “Strategies for Cellular Decision-Making.” <em>Molecular Systems Biology</em> 5, no. 1 (2009): 326. https://doi.org/10.1038/msb.2009.83.<a href="#fnref48" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn49"><p>Domenici, Paolo, David Booth, Jonathan M. Blagburn, and Jonathan P. Bacon. “Cockroaches Keep Predators Guessing by Using Preferred Escape Trajectories.” <em>Current Biology</em> 18, no. 22 (2008): 1792–96. https://doi.org/10.1016/j.cub.2008.09.062.<a href="#fnref49" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn50"><p>Fishkin, James S. <em>When the People Speak: Deliberative Democracy and Public Consultation</em>. Oxford: Oxford University Press, 2009.<a href="#fnref50" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn51"><p>Dove, Michael R. “Uncertainty, Humility, and Adaptation in the Tropical Forest: The Agricultural Augury of the Kantu’.” <em>Ethnology</em> 32, no. 2 (1993): 145–67. https://doi.org/10.2307/3773770.<a href="#fnref51" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn52"><p>Cohen, Michael D., James G. March, and Johan P. Olsen. “A Garbage Can Model of Organizational Choice.” <em>Administrative Science Quarterly</em> 17, no. 1 (1972): 1–25. https://doi.org/10.2307/2392088.<a href="#fnref52" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn53"><p>Jones, Clive G., John H. Lawton, and Moshe Shachak. “Organisms as Ecosystem Engineers.” <em>Oikos</em> 69, no. 3 (1994): 373–86. https://doi.org/10.2307/3545850.<a href="#fnref53" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn54"><p>Odling-Smee, F. John, Kevin N. Laland, and Marcus W. Feldman. <em>Niche Construction: The Neglected Process in Evolution</em>. Princeton: Princeton University Press, 2003.<a href="#fnref54" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn55"><p>Tebbich, Sabine, Andrea S. Griffin, Markus F. Peschl, and Kim Sterelny. “From Mechanisms to Function: An Integrated Framework of Animal Innovation.” <em>Philosophical Transactions of the Royal Society B: Biological Sciences</em> 371, no. 1690 (2016): 20150195. https://doi.org/10.1098/rstb.2015.0195.<a href="#fnref55" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn56"><p>Camazine, Scott, Jean-Louis Deneubourg, Nigel R. Franks, James Sneyd, Guy Theraulaz, and Eric Bonabeau. <em>Self-Organization in Biological Systems</em>. Princeton: Princeton University Press, 2001.<a href="#fnref56" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn57"><p>Simon, Herbert A. <em>The Sciences of the Artificial</em>. 1969. 3rd ed.&nbsp;Cambridge, MA: MIT Press, 1996.<a href="#fnref57" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn58"><p>Cross, Nigel. “Designerly Ways of Knowing.” <em>Design Studies</em> 3, no. 4 (1982): 221–27. https://doi.org/10.1016/0142-694x(82)90040-0.<a href="#fnref58" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn59"><p>Holland, Alexander, and Stanislav Roudavski. “Participatory Design for Multispecies Cohabitation: <em>by</em> Trees, <em>for</em> Birds, <em>with</em> Humans.” In <em>Designing More-than-Human Smart Cities: Beyond Sustainability, towards Cohabitation</em>, edited by Sara Heitlinger, Marcus Foth, and Rachel Clarke, 93–128. Oxford: Oxford University Press, 2024. https://doi.org/10.1093/9780191980060.003.0007.<a href="#fnref59" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn60"><p>Roudavski, Stanislav, and Alexander Holland. “Tree Designers and Bird Clients.” <em>Landscape Architecture Australia</em>, no. 177 (2023): 38–43. https://doi.org/10.5281/zenodo.10656301.<a href="#fnref60" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn61"><p>Roudavski, Stanislav, and Alexander Holland. “Are You Blocking Nonhuman Leadership? Five Questions to Find Out.” In <em>PDC ’26: Proceedings of the 19th Participatory Design Conference</em>, vol.&nbsp;2, edited by Laura Galluzzo, Anna Meroni, Daniela Selloni, Davide Fassi, Daniela de Sainz, Andrea Botero, Stefana Broadbent, et al., 372–81. New York: Association for Computing Machinery, 2026. https://doi.org/10.1145/3789492.3796416.<a href="#fnref61" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn62"><p>Conradt, Larissa, and Timothy J. Roper. “Consensus Decision Making in Animals.” <em>Trends in Ecology &amp; Evolution</em> 20, no. 8 (2005): 449–56. https://doi.org/10.1016/j.tree.2005.05.008.<a href="#fnref62" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn63"><p>Conradt, Larissa, and Christian List. “Group Decisions in Humans and Animals: A Survey.” <em>Philosophical Transactions of the Royal Society B: Biological Sciences</em> 364, no. 1518 (2009): 719–42. https://doi.org/10.1098/rstb.2008.0276.<a href="#fnref63" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn64"><p>Waters, Christopher M., and Bonnie L. Bassler. “Quorum Sensing: Cell-to-Cell Communication in Bacteria.” <em>Annual Review of Cell and Developmental Biology</em> 21, no. 1 (2005): 319–46. https://doi.org/10.1146/annurev.cellbio.21.012704.131001.<a href="#fnref64" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn65"><p>Pratt, Stephen C., Eamonn B. Mallon, David J. T. Sumpter, and Nigel R. Franks. “Quorum Sensing, Recruitment, and Collective Decision-Making during Colony Emigration by the Ant <em>Leptothorax albipennis</em>.” <em>Behavioral Ecology and Sociobiology</em> 52, no. 2 (2002): 117–27. https://doi.org/10.1007/s00265-002-0487-x.<a href="#fnref65" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn66"><p>Theraulaz, Guy, and Eric Bonabeau. “A Brief History of Stigmergy.” <em>Artificial Life</em> 5, no. 2 (1999): 97–116. https://doi.org/10.1162/106454699568700.<a href="#fnref66" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn67"><p>Hayek, Friedrich A. “The Use of Knowledge in Society.” <em>American Economic Review</em> 35, no. 4 (1945): 519–30.<a href="#fnref67" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn68"><p>Lamport, Leslie. “The Part-Time Parliament.” <em>ACM Transactions on Computer Systems</em> 16, no. 2 (1998): 133–69. https://doi.org/10.1145/279227.279229.<a href="#fnref68" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn69"><p>Valentini, Gabriele, Eliseo Ferrante, and Marco Dorigo. “The Best-of-<em>n</em> Problem in Robot Swarms: Formalization, State of the Art, and Novel Perspectives.” <em>Frontiers in Robotics and AI</em> 4 (2017): 9. https://doi.org/10.3389/frobt.2017.00009.<a href="#fnref69" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn70"><p>Seabright, Edmond, Sarah Alami, Monique Borgerhoff Mulder, Cathal O’Madagain, Jose Segovia-Martin, Paul E. Smaldino, James Winters, and Andrew Whiten. “The Evolutionary Past and Future of Collective Intelligence: Introduction to the Theme Issue.” <em>Philosophical Transactions of the Royal Society B: Biological Sciences</em> 381, no. 1948 (2026): 20240439. https://doi.org/10.1098/rstb.2024.0439.<a href="#fnref70" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn71"><p>Conradt, Larissa, and Timothy J. Roper. “Group Decision-Making in Animals.” <em>Nature</em> 421, no. 6919 (2003): 155–58. https://doi.org/10.1038/nature01294.<a href="#fnref71" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn72"><p>Smith, Jennifer E., Sergey Gavrilets, Monique Borgerhoff Mulder, Paul L. Hooper, Claire El Mouden, Daniel Nettle, Christoph Hauert, et al.&nbsp;“Leadership in Mammalian Societies: Emergence, Distribution, Power, and Payoff.” <em>Trends in Ecology &amp; Evolution</em> 31, no. 1 (2016): 54–66. https://doi.org/10.1016/j.tree.2015.09.013.<a href="#fnref72" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn73"><p>Stone, Christopher D. “Should Trees Have Standing? Toward Legal Rights for Natural Objects.” <em>Southern California Law Review</em> 45 (1972): 450–501.<a href="#fnref73" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn74"><p>O’Donnell, Erin, and Julia Talbot-Jones. “Creating Legal Rights for Rivers: Lessons from Australia, New Zealand, and India.” <em>Ecology and Society</em> 23, no. 1 (2018): 7. https://doi.org/10.5751/es-09854-230107.<a href="#fnref74" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn75"><p>Parasuraman, Raja, Thomas B. Sheridan, and Christopher D. Wickens. “A Model for Types and Levels of Human Interaction with Automation.” <em>IEEE Transactions on Systems, Man, and Cybernetics - Part A: Systems and Humans</em> 30, no. 3 (2000): 286–97. https://doi.org/10.1109/3468.844354.<a href="#fnref75" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn76"><p>Roudavski, Stanislav, and Alexander Holland. “Are You Blocking Nonhuman Leadership? Five Questions to Find Out.” In <em>PDC ’26: Proceedings of the 19th Participatory Design Conference</em>, vol.&nbsp;2, edited by Laura Galluzzo, Anna Meroni, Daniela Selloni, Davide Fassi, Daniela de Sainz, Andrea Botero, Stefana Broadbent, et al., 372–81. New York: Association for Computing Machinery, 2026. https://doi.org/10.1145/3789492.3796416.<a href="#fnref76" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn77"><p>Roudavski, Stanislav. “The Case for Nonhuman Leadership.” <em>Interactions</em> 33, no. 6 (2026): 64–67. https://doi.org/10.1145/3849465.<a href="#fnref77" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn78"><p>Kiers, E. Toby, Robert A. Rousseau, Stuart A. West, and R. Ford Denison. “Host Sanctions and the Legume–Rhizobium Mutualism.” <em>Nature</em> 425, no. 6953 (2003): 78–81. https://doi.org/10.1038/nature01931.<a href="#fnref78" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn79"><p>Sachs, Joel L., Ulrich G. Mueller, Thomas P. Wilcox, and James J. Bull. “The Evolution of Cooperation.” <em>The Quarterly Review of Biology</em> 79, no. 2 (2004): 135–60. https://doi.org/10.1086/383541.<a href="#fnref79" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn80"><p>Carter, Gerald G., and Gerald S. Wilkinson. “Food Sharing in Vampire Bats: Reciprocal Help Predicts Donations More than Relatedness or Harassment.” <em>Proceedings of the Royal Society B: Biological Sciences</em> 280, no. 1753 (2013): 20122573. https://doi.org/10.1098/rspb.2012.2573.<a href="#fnref80" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn81"><p>Maynard Smith, John, and George R. Price. “The Logic of Animal Conflict.” <em>Nature</em> 246, no. 5427 (1973): 15–18. https://doi.org/10.1038/246015a0.<a href="#fnref81" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn82"><p>Mouffe, Chantal. “Deliberative Democracy or Agonistic Pluralism?” <em>Social Research</em> 66, no. 3 (1999): 745–58.<a href="#fnref82" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn83"><p>Spottiswoode, Claire N., Keith S. Begg, and Colleen M. Begg. “Reciprocal Signaling in Honeyguide-Human Mutualism.” <em>Science</em> 353, no. 6297 (2016): 387–89. https://doi.org/10.1126/science.aaf4885.<a href="#fnref83" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn84"><p>Schlaepfer, Martin A., Michael C. Runge, and Paul W. Sherman. “Ecological and Evolutionary Traps.” <em>Trends in Ecology &amp; Evolution</em> 17, no. 10 (2002): 474–80. https://doi.org/10.1016/s0169-5347(02)02580-6.<a href="#fnref84" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn85"><p>Philo, Chris, and Chris Wilbert, eds.&nbsp;<em>Animal Spaces, Beastly Places: New Geographies of Human-Animal Relations</em>. London: Routledge, 2000.<a href="#fnref85" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn86"><p>Hodgetts, Timothy, and Jamie Lorimer. “Animals’ Mobilities.” <em>Progress in Human Geography</em> 44, no. 1 (2020): 4–26. https://doi.org/10.1177/0309132518817829.<a href="#fnref86" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn87"><p>Lindenmayer, David B., Mason Crane, Wade Blanchard, Sachiko Okada, and Rebecca Montague-Drake. “Do Nest Boxes in Restored Woodlands Promote the Conservation of Hollow-Dependent Fauna?” <em>Restoration Ecology</em> 24, no. 2 (2016): 244–51. https://doi.org/10.1111/rec.12306.<a href="#fnref87" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn88"><p>Pecl, Gretta T., Miguel B. Araújo, Johann D. Bell, Julia L. Blanchard, Timothy C. Bonebrake, I.-Ching Chen, Timothy D. Clark, et al.&nbsp;“Biodiversity Redistribution under Climate Change: Impacts on Ecosystems and Human Well-Being.” <em>Science</em> 355, no. 6332 (2017): eaai9214. https://doi.org/10.1126/science.aai9214.<a href="#fnref88" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn89"><p>Mancini, Clara, and Eleonora Nannoni. “Relevance, Impartiality, Welfare and Consent: Principles of an Animal-Centered Research Ethics.” <em>Frontiers in Animal Science</em> 3 (2022): 800186. https://doi.org/10.3389/fanim.2022.800186.<a href="#fnref89" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn90"><p>Dietvorst, Berkeley J., Joseph P. Simmons, and Cade Massey. “Algorithm Aversion: People Erroneously Avoid Algorithms after Seeing Them Err.” <em>Journal of Experimental Psychology: General</em> 144, no. 1 (2015): 114–26. https://doi.org/10.1037/xge0000033.<a href="#fnref90" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn91"><p>Roudavski, Stanislav. “The Case for Nonhuman Leadership.” <em>Interactions</em> 33, no. 6 (2026): 64–67. https://doi.org/10.1145/3849465.<a href="#fnref91" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn92"><p>Dennett, Daniel C. <em>Darwin’s Dangerous Idea: Evolution and the Meaning of Life</em>. New York: Simon &amp; Schuster, 1995.<a href="#fnref92" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn93"><p>Rosenblueth, Arturo, Norbert Wiener, and Julian Bigelow. “Behavior, Purpose and Teleology.” <em>Philosophy of Science</em> 10, no. 1 (1943): 18–24. https://doi.org/10.1086/286788.<a href="#fnref93" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn94"><p>Conradt, Larissa, and Christian List. “Group Decisions in Humans and Animals: A Survey.” <em>Philosophical Transactions of the Royal Society B: Biological Sciences</em> 364, no. 1518 (2009): 719–42. https://doi.org/10.1098/rstb.2008.0276.<a href="#fnref94" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+    tabsets.forEach(function(tabset) {
+      const tabby = new Tabby('#' + tabset.id);
+    });
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+
+
+
+
+</body></html>

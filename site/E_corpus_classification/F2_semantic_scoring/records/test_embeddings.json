@@ -1,0 +1,94 @@
+{
+ "common_map_works": 27428,
+ "labelled_pairs": 188,
+ "results": {
+  "kind|harrier": {
+   "cases": 44,
+   "median_percentile_in_query": 0.9936,
+   "in_top_1pct": 0.568,
+   "in_top_5pct": 0.773,
+   "in_top_10pct": 0.955,
+   "hit_at_1": 0.818,
+   "hit_at_3": 0.955,
+   "hit_at_5": 1.0,
+   "median_rank_in_work": 1.0
+  },
+  "kind|mean_of_three": {
+   "cases": 44,
+   "median_percentile_in_query": 0.9929,
+   "in_top_1pct": 0.545,
+   "in_top_5pct": 0.75,
+   "in_top_10pct": 0.864,
+   "hit_at_1": 0.818,
+   "hit_at_3": 0.955,
+   "hit_at_5": 1.0,
+   "median_rank_in_work": 1.0
+  },
+  "kind|nemotron": {
+   "cases": 44,
+   "median_percentile_in_query": 0.9961,
+   "in_top_1pct": 0.568,
+   "in_top_5pct": 0.773,
+   "in_top_10pct": 0.841,
+   "hit_at_1": 0.818,
+   "hit_at_3": 0.932,
+   "hit_at_5": 1.0,
+   "median_rank_in_work": 1.0
+  },
+  "kind|qwen": {
+   "cases": 44,
+   "median_percentile_in_query": 0.9934,
+   "in_top_1pct": 0.568,
+   "in_top_5pct": 0.75,
+   "in_top_10pct": 0.841,
+   "hit_at_1": 0.773,
+   "hit_at_3": 0.886,
+   "hit_at_5": 1.0,
+   "median_rank_in_work": 1.0
+  },
+  "style|harrier": {
+   "cases": 144,
+   "median_percentile_in_query": 0.9983,
+   "in_top_1pct": 0.785,
+   "in_top_5pct": 0.938,
+   "in_top_10pct": 0.958,
+   "hit_at_1": 0.708,
+   "hit_at_3": 0.875,
+   "hit_at_5": 0.896,
+   "median_rank_in_work": 1.0
+  },
+  "style|mean_of_three": {
+   "cases": 144,
+   "median_percentile_in_query": 0.998,
+   "in_top_1pct": 0.764,
+   "in_top_5pct": 0.924,
+   "in_top_10pct": 0.958,
+   "hit_at_1": 0.715,
+   "hit_at_3": 0.882,
+   "hit_at_5": 0.903,
+   "median_rank_in_work": 1.0
+  },
+  "style|nemotron": {
+   "cases": 144,
+   "median_percentile_in_query": 0.9988,
+   "in_top_1pct": 0.826,
+   "in_top_5pct": 0.938,
+   "in_top_10pct": 0.965,
+   "hit_at_1": 0.708,
+   "hit_at_3": 0.875,
+   "hit_at_5": 0.924,
+   "median_rank_in_work": 1.0
+  },
+  "style|qwen": {
+   "cases": 144,
+   "median_percentile_in_query": 0.9979,
+   "in_top_1pct": 0.736,
+   "in_top_5pct": 0.896,
+   "in_top_10pct": 0.951,
+   "hit_at_1": 0.681,
+   "hit_at_3": 0.875,
+   "hit_at_5": 0.896,
+   "median_rank_in_work": 1.0
+  }
+ }
+}
