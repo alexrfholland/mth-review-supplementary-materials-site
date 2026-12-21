@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 
-// Figure B2. Time horizon and complexity of goals
+// Figure C2. Time horizon and complexity of goals
 // Node.js 24. Install with npm install @napi-rs/canvas@0.1.100
 // node goal-gradient.js [output-directory] [--png]
 // By default the script writes goal-gradient.jpg beside itself.

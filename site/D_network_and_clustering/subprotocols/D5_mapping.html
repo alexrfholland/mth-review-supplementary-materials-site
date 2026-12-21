@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Protocol D5. Mapping – More-than-human participation</title>
+<title>Protocol E5. Mapping – More-than-human participation</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -45,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <header id="title-block-header">
-<h1 class="title">Protocol D5. Mapping</h1>
+<h1 class="title">Protocol E5. Mapping</h1>
 
 </header>
 
@@ -54,19 +54,19 @@ ul.task-list li input[type="checkbox"] {
 <h2 id="definitions">Definitions</h2>
 <ul>
 <li><strong>Design map.</strong> The earlier map of the more-than-human design works alone. It gives the design works their starting positions and fixes the frame of the field map.</li>
-<li><strong>Disciplinary anchor.</strong> The starting point of a main group, set by its disciplinary distance (D9) from the design group and from the other main groups.</li>
+<li><strong>Disciplinary anchor.</strong> The starting point of a main group, set by its disciplinary distance (E9) from the design group and from the other main groups.</li>
 <li><strong>Unplaced work.</strong> A work in the corpus with no links, which therefore receives no coordinates.</li>
 </ul>
 <h2 id="procedure">Procedure</h2>
 <ol type="1">
-<li><strong>Take the weighted network</strong> from D1, including its outside works.</li>
+<li><strong>Take the weighted network</strong> from E1, including its outside works.</li>
 <li><strong>Learn a vector for each work</strong> with node2vec, because random walks use link weights directly, so mixed citation and semantic relationships enter the layout without conversion to distances (<a href="https://doi.org/10.1145/2939672.2939754">Grover and Leskovec, 2016</a>).
 <ul>
 <li>We started ten walks of 40 steps from each corpus work.</li>
 <li>Each walk favours strong links and works near the previous step.</li>
-<li>Walks pass through outside works, so these shape the positions of the works they connect without appearing on the map, as the network design in D1 requires (a local choice).</li>
+<li>Walks pass through outside works, so these shape the positions of the works they connect without appearing on the map, as the network design in E1 requires (a local choice).</li>
 </ul></li>
-<li><strong>Anchor the main groups by disciplinary distance, with design at the centre</strong> (a local choice). The step takes the main groups and their satellites from D3 and the distances between main groups from D9.
+<li><strong>Anchor the main groups by disciplinary distance, with design at the centre</strong> (a local choice). The step takes the main groups and their satellites from E3 and the distances between main groups from D9.
 <ul>
 <li>The design group sits at the centre of its works on the design map.</li>
 <li>For each other principal group we set the radius in proportion to its disciplinary distance from the design group. Multidimensional scaling of distances among these groups gave their directions.</li>
@@ -85,8 +85,8 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Display the works.</strong> We used group labels, colours and outlines on this common layout. Readers can change the level of detail, search, highlight selections and inspect individual works in the <a href="https://more-than-human-participation-atlas.gigglycarp1.chatgpt.site/">Atlas</a>.</li>
 </ol>
 <ul>
-<li><a href="../../F_atlas_analysis/protocols/F1-design-pattern.protocol.html">Protocol F.1</a> gives the rules for the design pattern.</li>
-<li><a href="../../D_network_and_clustering/subprotocols/D9_disciplinary_distance.html">Protocol D9</a> describes disciplinary profiles and distances.</li>
+<li><a href="../../F_atlas_analysis/protocols/F1-design-pattern.protocol.html">Protocol G.1</a> gives the rules for the design pattern.</li>
+<li><a href="../../D_network_and_clustering/subprotocols/D9_disciplinary_distance.html">Protocol E9</a> describes disciplinary profiles and distances.</li>
 </ul>
 <h2 id="justification-and-precedents">Justification and precedents</h2>
 <ul>
@@ -103,7 +103,7 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><strong>Relational fidelity.</strong> For each work, the share of its ten most strongly linked works in the network found among its ten nearest works on the map, overall and between design and other works.</li>
 <li><strong>Separation of groups.</strong> At each level, the share of each work’s fifteen nearest map neighbours in its own group, and the silhouette of the groups. Each satellite should lie near its parent.</li>
-<li><strong>Meaning of distances.</strong> Rank correlation of the distances between main-group centres with their disciplinary distances (D9) and their citation distances.</li>
+<li><strong>Meaning of distances.</strong> Rank correlation of the distances between main-group centres with their disciplinary distances (E9) and their citation distances.</li>
 <li><strong>Alternatives.</strong> The same measures for the earlier start from the design map and for other anchor schemes, on the same vectors and settings.</li>
 </ul>
 <h2 id="results">Results</h2>
@@ -111,7 +111,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 id="limitations">Limitations</h2>
 <p>A two-dimensional layout approximates network neighbourhoods. Starting positions and the final spacing influence distances between regions. A gap or apparent proximity on the map therefore calls for a check of the underlying links and texts.</p>
 <ul>
-<li><a href="../../D_network_and_clustering/subprotocols/D11_knowledge_paths.html">Protocol D11</a> explains how to inspect directed paths of references.</li>
+<li><a href="../../D_network_and_clustering/subprotocols/D11_knowledge_paths.html">Protocol E11</a> explains how to inspect directed paths of references.</li>
 </ul>
 <div class="return-links">
 <p><a href="../../D_network_and_clustering/appendix-D-network-and-clustering.html">Back to D. Network and clustering</a></p>

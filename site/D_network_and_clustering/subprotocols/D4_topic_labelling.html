@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Protocol D4. Topic labelling – More-than-human participation</title>
+<title>Protocol E4. Topic labelling – More-than-human participation</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -45,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <header id="title-block-header">
-<h1 class="title">Protocol D4. Topic labelling</h1>
+<h1 class="title">Protocol E4. Topic labelling</h1>
 
 </header>
 
@@ -65,8 +65,8 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Find distinctive terms</strong> with class-based TF-IDF (c-TF-IDF), which treats all works of a group as one document and scores terms from titles and abstracts by how much more often they occur in that group than in the others (<a href="https://arxiv.org/abs/2203.05794">Grootendorst, 2022</a>). We keep ten terms per group.</li>
 <li><strong>Rank central works</strong> in two lists of up to ten, following the core documents with which <a href="https://doi.org/10.1007/s11192-017-2301-6">Glänzel and Thijs (2017)</a> represent clusters.
 <ul>
-<li>The semantic centre uses the embeddings of D2 and cosine similarity to the group’s mean.</li>
-<li>The citation centre uses the sum of extended direct citation weights to other corpus works in the same region (D1).</li>
+<li>The semantic centre uses the embeddings of E2 and cosine similarity to the group’s mean.</li>
+<li>The citation centre uses the sum of extended direct citation weights to other corpus works in the same region (E1).</li>
 <li>We keep the two lists apart, because a group can cohere by subject, by citation or by both (a local choice).</li>
 </ul></li>
 <li><strong>Assemble the evidence</strong> for each group. We included its terms, both rankings, its size, its parent, and its children with their leading terms and titles. The models see this evidence and no full texts, so each name stays traceable to it (a local choice).</li>
@@ -87,7 +87,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 id="limitations">Limitations</h2>
 <p>The model assessed the evidence supplied in the brief. Titles and distinctive terms can underrepresent differences within a cluster. A second pass by the same model can repeat its earlier assumptions. Agreement on a name gives limited evidence about the coherence of the group.</p>
 <ul>
-<li><a href="../../tables/clusters.html">Table F2</a> gives the visible names, scope and provenance of descriptions.</li>
+<li><a href="../../tables/clusters.html">Table G2</a> gives the visible names, scope and provenance of descriptions.</li>
 </ul>
 <div class="return-links">
 <p><a href="../../D_network_and_clustering/appendix-D-network-and-clustering.html">Back to D. Network and clustering</a></p>

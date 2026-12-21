@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Protocol E.2. Semantic scoring of agent kinds and decision styles – More-than-human participation</title>
+<title>Protocol F.2. Semantic scoring of agent kinds and decision styles – More-than-human participation</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -45,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <header id="title-block-header">
-<h1 class="title">Protocol E.2. Semantic scoring of agent kinds and decision styles</h1>
+<h1 class="title">Protocol F.2. Semantic scoring of agent kinds and decision styles</h1>
 
 </header>
 
@@ -57,18 +57,18 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Similarity.</strong> The cosine of the angle between the vector of a work and the vector of a concept.</li>
 <li><strong>Percentile rank.</strong> The rank of a work’s score among all works scored for the same concept by the same model, divided by the number of works scored.</li>
 <li><strong>Reranker.</strong> A model that reads a query and a text together and scores their relevance.</li>
-<li><strong>Tag.</strong> A concept assigned to a work that met both thresholds in Table E3.</li>
+<li><strong>Tag.</strong> A concept assigned to a work that met both thresholds in Table F3.</li>
 </ul>
 <h2 id="scoring-inputs">Procedure</h2>
 <ol type="1">
-<li><strong>Encoded the works and concepts.</strong> We used three embedding models: Qwen3-Embedding-8B (<a href="https://arxiv.org/abs/2506.05176">Zhang et al., 2025</a>), Harrier 27B and Nemotron 3.5 Embed 8B. Each model encoded the title and available abstract of each work as one vector. Each model encoded the three formulations of a concept separately (<a href="../../../E_corpus_classification/E1_search_formulations/protocols/search-formulations.protocol.html">Protocol E.1</a>), and we averaged the three vectors to represent the concept.</li>
+<li><strong>Encoded the works and concepts.</strong> We used three embedding models: Qwen3-Embedding-8B (<a href="https://arxiv.org/abs/2506.05176">Zhang et al., 2025</a>), Harrier 27B and Nemotron 3.5 Embed 8B. Each model encoded the title and available abstract of each work as one vector. Each model encoded the three formulations of a concept separately (<a href="../../../E_corpus_classification/E1_search_formulations/protocols/search-formulations.protocol.html">Protocol F.1</a>), and we averaged the three vectors to represent the concept.</li>
 <li><strong>Ranked the works.</strong> <span id="scoring-similarity"></span> For each concept and model, we calculated the similarity of every work to the concept and converted the similarities to percentile ranks, assigning tied scores their average rank. Percentile ranks placed the three models on a common scale (<a href="https://doi.org/10.1016/j.joi.2012.10.001">Bornmann, Leydesdorff and Mutz, 2013</a>).</li>
 <li><strong>Selected candidates.</strong> <span id="scoring-shortlist"></span> We averaged each work’s percentile ranks across the available models. For each work we selected the five highest-ranked agent kinds and the five highest-ranked decision styles. For each concept we also selected the 300 highest-ranked works in each model, so that strong matches were retained when other concepts ranked higher for the same work. We merged duplicate candidates.</li>
 <li><strong>Reranked the candidates.</strong> <span id="scoring-tags"></span> Nemotron 3.5 Rerank 8B assessed each candidate with more than 50 characters of text. For an agent kind, the query requested evidence of agency or decision-making by that kind of agent. For a decision style, it requested evidence of that way of making decisions. Each query included the search label and working definition. We reused 11,478 scores from an earlier test where the work, concept and text were unchanged, and scored 302,463 further candidates. We converted the reranker scores to percentile ranks among the candidates for each concept.</li>
-<li><strong>Assigned tags.</strong> We assigned a tag when a work met both thresholds in Table E3.</li>
+<li><strong>Assigned tags.</strong> We assigned a tag when a work met both thresholds in Table F3.</li>
 </ol>
 <table class="caption-top">
-<caption><span id="table-e3">Table E3. Percentile thresholds for assigning tags</span></caption>
+<caption><span id="table-e3">Table F3. Percentile thresholds for assigning tags</span></caption>
 <colgroup>
 <col style="width: 33%">
 <col style="width: 33%">
@@ -102,16 +102,16 @@ ul.task-list li input[type="checkbox"] {
 <li><strong><a href="https://arxiv.org/abs/2610.25948">Raimondi et al.&nbsp;(2026)</a>.</strong> Select candidate concepts for publications with embeddings and reassess the candidates with a language model.</li>
 <li><strong><a href="https://doi.org/10.1016/j.joi.2012.10.001">Bornmann, Leydesdorff and Mutz (2013)</a>.</strong> Use percentile ranks to compare citation impact across reference groups.</li>
 </ul>
-<p>The thresholds and the sizes of the candidate sets are choices for this review. Because the thresholds are percentiles, each concept receives a broadly similar number of tags regardless of how often it occurs in the literature. <a href="../../../F_atlas_analysis/protocols/F3.1-agent-style-pairs.protocol.html">Protocol F.3.1</a> therefore compares tags by lift rather than by raw counts.</p>
+<p>The thresholds and the sizes of the candidate sets are choices for this review. Because the thresholds are percentiles, each concept receives a broadly similar number of tags regardless of how often it occurs in the literature. <a href="../../../F_atlas_analysis/protocols/F3.1-agent-style-pairs.protocol.html">Protocol G.3.1</a> therefore compares tags by lift rather than by raw counts.</p>
 <h2 id="scoring-cases">Validation</h2>
 <p>We tested the candidate selection against works cited as examples in the mini review, matched by DOI and restricted to the 27,428 works scored by all three embedding models. Of the 132 matched works, the cited agent kind ranked among the five highest-ranked agent kinds in all 44 cases, and the cited decision style ranked among the five highest-ranked decision styles in 130 of 144 cases.</p>
 <p>The reranker removed a small proportion of matches. Of the 65,375 candidates that met the embedding threshold, it retained 57,385 and removed 7,990 (12.2%). Used alone, it ranked the cited decision style first in 54.5% of 143 cases, compared with 65.0% for Qwen3-Embedding-8B.</p>
 <ul>
-<li><a href="../../../E_corpus_classification/E2_semantic_scoring/protocols/search-checks.protocol.html">Protocol E.2.1</a> compares this search with alternative ways of combining formulations and searching for pairs.</li>
+<li><a href="../../../E_corpus_classification/E2_semantic_scoring/protocols/search-checks.protocol.html">Protocol F.2.1</a> compares this search with alternative ways of combining formulations and searching for pairs.</li>
 </ul>
 <h2 id="scoring-coverage">Results</h2>
 <table class="caption-top">
-<caption><span id="table-e4">Table E4. Works at each stage of semantic scoring</span></caption>
+<caption><span id="table-e4">Table F4. Works at each stage of semantic scoring</span></caption>
 <colgroup>
 <col style="width: 33%">
 <col style="width: 33%">
@@ -151,7 +151,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 id="scoring-limitations">Limitations</h2>
 <p>The tags depend on the wording of the formulations, the text available for each work and the agreement among models. We did not validate a sample of the final tags manually and cannot estimate their precision. A tag indicates that a work discusses a concept. It does not establish which agent made a decision.</p>
 <div class="return-links">
-<p><a href="../../../E_corpus_classification/appendix-E-corpus-classification.html#how-we-used-the-searches">Back to E.2</a></p>
+<p><a href="../../../E_corpus_classification/appendix-E-corpus-classification.html#how-we-used-the-searches">Back to F.2</a></p>
 </div>
 
 
