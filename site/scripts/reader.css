@@ -23,6 +23,8 @@ a:hover, a:focus-visible { text-decoration-color: currentColor; text-decoration-
 [id] { scroll-margin-top: 1.2rem; }
 .chapter-list ul, .section-links ul { list-style:none; padding:0; margin:0; }
 .chapter-list li, .section-links li { line-height:1.45; margin:.42rem 0; }
+.chapter-list li:has(.chapter-note) { margin:.85rem 0; }
+.chapter-note { display:block; margin-top:.12rem; font-size:.94rem; color:var(--quiet); }
 .reading-links { margin-top:1.1rem; font-size:.94rem; color:var(--quiet); }
 #appendices { margin-top:1.25em; }
 .directory > .section-links { margin-bottom:1.25rem; }
