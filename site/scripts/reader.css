@@ -79,6 +79,17 @@ table:not(.downloads table) td:nth-child(2), table:not(.downloads table) td:nth-
   #evidence-table:target h3 { margin:0; }
   #evidence-table:target table { max-height:none; min-height:0; }
 }
+/* A table opened on its own page fills the browser window and scrolls inside it. */
+@media screen {
+  body:has(> #table-window) { max-width:none; height:100dvh; box-sizing:border-box; padding:.9rem 1.1rem 1rem; display:flex; flex-direction:column; }
+  body:has(> #table-window) h1 { font-size:1.2rem; margin:0 0 .2rem; }
+  body:has(> #table-window) > p { margin:0 0 .6rem; }
+  #table-window { flex:1; min-height:0; display:flex; flex-direction:column; }
+  #table-window table { flex:1; min-height:0; max-height:none; }
+  #table-window :is(th,td):first-child { position:sticky; left:0; }
+  #table-window th:first-child { z-index:3; }
+  #table-window tr:nth-child(odd) td:first-child { background:white; }
+}
 .downloads table { font-size:.96rem; }
 .downloads td { padding-block:.72rem; }
 .downloads :is(td,th):last-child { width:29%; }
