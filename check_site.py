@@ -85,8 +85,8 @@ def check(directory):
     if not {"reading-mode", "agents-review", "agents-assessment", "agents-schema", "decisions",
             "styles-review", "styles-assessment", "styles-schema", "agents-and-styles"}.issubset(home.ids):
         problems.append("Reading mode or a review section is missing.")
-    tables = re.findall(r'>Table ([A-F]\d+)\. ', home.text.split('id="tables"><summary>')[-1].split('</details>')[0])
-    protocols = re.findall(r'<summary>Protocol ([A-F][.\d]+)\. ', home.text)
+    tables = re.findall(r'>Table ([A-I]\d+)\. ', home.text.split('id="tables"><summary>')[-1].split('</details>')[0])
+    protocols = re.findall(r'<summary>Protocol ([A-I][.\d]+)\. ', home.text)
     if len(set(tables)) < 50 or len(set(protocols)) < 22:
         problems.append("A numbered table or protocol is missing.")
     if problems:
