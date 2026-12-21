@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>decision-styles.definitions – More-than-human participation</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+<script src="../../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-6e8393b4274a6c51d8786c90e7567a85.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+
+
+<link rel="stylesheet" href="../../scripts/reader.css">
+</head>
+
+<body>
+
+
+
+
+
+<h1 id="decision-style-definitions">Decision-style definitions</h1>
+<p><a href="../../F_corpus_classification/appendix-E-corpus-classification.html#semantic-search-formulations">Appendix F</a> · <a href="../../tables/styles.html">Table F2</a></p>
+<p>We used the working definition and two alternative formulations in the searches. The recognition criteria and tests guide the reading of individual cases.</p>
+<p><a href="#assessment">Assessment</a> · <a href="#variation">Variation</a> · <a href="#interaction">Interaction</a></p>
+<h2 id="assessment">Assessment</h2>
+<h3 id="regulating-and-switching">Regulating and switching</h3>
+<h4 id="set-point-regulation">Set-point regulation</h4>
+<ul>
+<li><strong>Working definition</strong> An agent holds a condition near a target value: it acts when the condition drifts out of range and stops once the condition is back within it.</li>
+<li><strong>Second formulation</strong> Cells and organisms maintain homeostasis through negative feedback that corrects deviations in temperature, water balance or internal chemistry.</li>
+<li><strong>Third formulation</strong> Feedback keeps a variable such as temperature or chemical composition within bounds at scales from the cell to the planet, without a central controller.</li>
+<li><strong>How to recognise it</strong> The agent acts when a variable leaves its range and stops when the variable returns</li>
+<li><strong>Test</strong> Perturb the variable; does corrective action follow and then stop?</li>
+</ul>
+<h4 id="gradient-tracking">Gradient tracking</h4>
+<ul>
+<li><strong>Working definition</strong> An agent moves or grows along a gradient, comparing a signal over time or space and turning towards better conditions.</li>
+<li><strong>Second formulation</strong> Bacteria perform chemotaxis, biasing their swimming towards nutrients and away from toxins, and self-propelled droplets follow chemical gradients.</li>
+<li><strong>Third formulation</strong> Roots, fungal hyphae and migrating cells grow or crawl towards higher concentrations of water, nutrients or signalling molecules.</li>
+<li><strong>How to recognise it</strong> The agent compares a signal over time and biases its movement toward better conditions</li>
+<li><strong>Test</strong> Reverse the gradient; does movement reverse after a lag that matches the agent’s memory?</li>
+</ul>
+<h4 id="threshold-switch">Threshold switch</h4>
+<ul>
+<li><strong>Working definition</strong> A signal builds up until it crosses a threshold, and the agent then commits to one of several alternative states and stays there.</li>
+<li><strong>Second formulation</strong> Genetic switches commit cells or viruses to dormancy or growth, and a Venus flytrap closes after it counts a set number of touches.</li>
+<li><strong>Third formulation</strong> Cell-fate decisions and bistable switches commit a cell to one of two stable states, and the commitment persists after the signal has gone.</li>
+<li><strong>How to recognise it</strong> A signal accumulates until a switch commits the agent to one of several states</li>
+<li><strong>Test</strong> Add or remove signal near the threshold; does the state flip and then persist?</li>
+</ul>
+<h4 id="evidence-accumulation">Evidence accumulation</h4>
+<ul>
+<li><strong>Working definition</strong> An agent gathers noisy evidence over time and commits when the evidence for one option reaches a bound, so faster decisions are less accurate.</li>
+<li><strong>Second formulation</strong> Neurons integrate sensory evidence towards a decision threshold, as drift-diffusion models describe, which produces a speed-accuracy trade-off.</li>
+<li><strong>Third formulation</strong> Ant colonies and slime moulds that choose between nest sites or food sources decide more quickly and less accurately under pressure.</li>
+<li><strong>How to recognise it</strong> The agent samples until the evidence for one option reaches a bound; a lower bound gives faster and less accurate choices</li>
+<li><strong>Test</strong> Raise the cost of delay; do choices become faster and less accurate?</li>
+</ul>
+<h4 id="anticipation-from-a-cue">Anticipation from a cue</h4>
+<ul>
+<li><strong>Working definition</strong> An early cue triggers preparation for the condition that usually follows it, before that condition arrives.</li>
+<li><strong>Second formulation</strong> Microbes and plants use temperature, day length or other predictive signals to prepare for coming stress, and slime moulds anticipate periodic events.</li>
+<li><strong>Third formulation</strong> Communities read seasonal indicators, such as the flowering of one plant, to know when to hunt, harvest or burn.</li>
+<li><strong>How to recognise it</strong> An early cue triggers preparation for the condition that usually follows</li>
+<li><strong>Test</strong> Present the cue alone; does preparation follow?</li>
+</ul>
+<h4 id="growth-allocation">Growth allocation</h4>
+<ul>
+<li><strong>Working definition</strong> A modular body directs growth towards the parts or places where returns are higher and withholds it elsewhere.</li>
+<li><strong>Second formulation</strong> Plant roots proliferate in nutrient-rich patches and fungal mycelia redirect biomass towards new resources, which is foraging through growth.</li>
+<li><strong>Third formulation</strong> The form, branching and root spread of a tree record where it invested growth, and pruning or training redirects that investment.</li>
+<li><strong>How to recognise it</strong> A modular body grows more where returns are higher and less elsewhere</li>
+<li><strong>Test</strong> Enrich one patch; does growth shift toward it at the expense of other parts?</li>
+</ul>
+<h4 id="developmental-target-seeking">Developmental target-seeking</h4>
+<ul>
+<li><strong>Working definition</strong> The parts of a body adjust until the whole reaches a particular form, and they reach it again by another route after damage.</li>
+<li><strong>Second formulation</strong> Tissues regenerate lost structures and embryos correct perturbations, which some researchers describe as collectives of cells that navigate towards a target anatomy.</li>
+<li><strong>Third formulation</strong> Bioengineers build living machines and organoids from cells that assemble, maintain and repair their own shape.</li>
+<li><strong>How to recognise it</strong> The parts of a body adjust until the body reaches a target form, also after injury</li>
+<li><strong>Test</strong> Perturb the form; does the same target still arrive by another route?</li>
+</ul>
+<h3 id="valuing-and-choosing">Valuing and choosing</h3>
+<h4 id="value-comparison">Value comparison</h4>
+<ul>
+<li><strong>Working definition</strong> An agent weighs the costs and benefits of the available options in a common currency and takes the best one.</li>
+<li><strong>Second formulation</strong> Foraging animals leave a food patch when its return falls below the average for the habitat, as optimal foraging theory predicts.</li>
+<li><strong>Third formulation</strong> Choice tests and consumer-demand tests offer animals alternative shelters, substrates or foods and record what they choose and what price they will pay.</li>
+<li><strong>How to recognise it</strong> The agent scores options in one currency and takes the best</li>
+<li><strong>Test</strong> Change the cost of one option; does choice shift as the currency predicts?</li>
+</ul>
+<h4 id="satisficing-and-simple-rules">Satisficing and simple rules</h4>
+<ul>
+<li><strong>Working definition</strong> An agent stops searching at the first option that is good enough, or decides by a simple rule of thumb that uses one or two cues.</li>
+<li><strong>Second formulation</strong> Bounded rationality and fast and frugal heuristics describe how humans decide with limited time and information.</li>
+<li><strong>Third formulation</strong> Animals that choose mates, nest sites or prey apply threshold rules and rules of thumb that perform well in their usual environment.</li>
+<li><strong>How to recognise it</strong> The first option that passes a threshold wins, or one cue decides</li>
+<li><strong>Test</strong> Add better options after the threshold is met; does the search stop anyway?</li>
+</ul>
+<h4 id="state-dependent-choice">State-dependent choice</h4>
+<ul>
+<li><strong>Working definition</strong> The same options are ranked differently according to the internal state of the agent, such as hunger, fear, mood or reserves.</li>
+<li><strong>Second formulation</strong> Hungry animals accept greater predation risk, stressed animals judge ambiguous cues pessimistically, and plants take risks when resources are scarce.</li>
+<li><strong>Third formulation</strong> Prey avoid risky places in a landscape of fear and forgo food where predators or humans are likely.</li>
+<li><strong>How to recognise it</strong> Hunger, fear, mood or reserves change which option wins</li>
+<li><strong>Test</strong> Change the state and keep the options; does the choice reverse?</li>
+</ul>
+<h4 id="uncertainty-monitoring">Uncertainty monitoring</h4>
+<ul>
+<li><strong>Working definition</strong> An agent that finds a choice hard declines to choose or seeks more information before it commits.</li>
+<li><strong>Second formulation</strong> Metacognition experiments show monkeys, rats and bees that opt out of difficult trials, which suggests that they monitor their own uncertainty.</li>
+<li><strong>Third formulation</strong> Value of information analysis tells conservation managers when to gather more evidence before they act.</li>
+<li><strong>How to recognise it</strong> The agent declines to choose, or seeks information, when a choice is hard</li>
+<li><strong>Test</strong> Offer a way to opt out; does the agent use it more on hard trials?</li>
+</ul>
+<h3 id="following-what-is-stored">Following what is stored</h3>
+<h4 id="inherited-rule">Inherited rule</h4>
+<ul>
+<li><strong>Working definition</strong> An individual applies a response that earlier selection in its lineage fixed, without having to learn it.</li>
+<li><strong>Second formulation</strong> Innate behaviours such as inherited migration directions and evolved habitat preferences guide animals from birth.</li>
+<li><strong>Third formulation</strong> Instinctive responses and fixed action patterns appear in animals reared without experience, because earlier generations of the lineage acquired them.</li>
+<li><strong>How to recognise it</strong> Earlier selection in the lineage fixed the response, and the individual applies it</li>
+<li><strong>Test</strong> Rear the agent without experience; does the response still appear?</li>
+</ul>
+<h4 id="habit-and-routine">Habit and routine</h4>
+<ul>
+<li><strong>Working definition</strong> A response repeated many times becomes automatic and continues without fresh evaluation, even when its benefit has gone.</li>
+<li><strong>Second formulation</strong> After extended training, animals shift from goal-directed action to habits that persist when the reward has lost its value.</li>
+<li><strong>Third formulation</strong> Organisational routines, lock-in and path dependence hold institutions, technologies and infrastructure to earlier choices.</li>
+<li><strong>How to recognise it</strong> Repetition fixes a response, which then proceeds without fresh evaluation</li>
+<li><strong>Test</strong> Remove the benefit; does the response continue?</li>
+</ul>
+<h4 id="own-memory">Own memory</h4>
+<ul>
+<li><strong>Working definition</strong> The record of an agent’s own earlier experience, kept in its body or in marks that it left outside, directs its next choice.</li>
+<li><strong>Second formulation</strong> Slime moulds avoid their own trails, plants retain a learned response for weeks, and animals return to remembered food sites.</li>
+<li><strong>Third formulation</strong> Habituation and priming in plants, fungi and single cells store past exposure without neurons and change later responses.</li>
+<li><strong>How to recognise it</strong> The record of earlier outcomes, kept in the body or in traces outside it, directs the next choice</li>
+<li><strong>Test</strong> Erase the record; does performance drop?</li>
+</ul>
+<h4 id="copying-others">Copying others</h4>
+<ul>
+<li><strong>Working definition</strong> An agent adopts what others are doing, or acts on the cues and signals that others give.</li>
+<li><strong>Second formulation</strong> Social learning strategies and conformity spread new foraging techniques through animal groups along social ties.</li>
+<li><strong>Third formulation</strong> Birds settle where others of their kind are present, so playback of calls and decoys attract colonists to restored or artificial habitat.</li>
+<li><strong>How to recognise it</strong> The agent adopts what others do or what their signals indicate</li>
+<li><strong>Test</strong> Seed a new behaviour in a few individuals; does it spread along social ties?</li>
+</ul>
+<h4 id="tradition-and-culture">Tradition and culture</h4>
+<ul>
+<li><strong>Working definition</strong> Socially learned ways of doing things persist across generations and settle where, when and how a group acts.</li>
+<li><strong>Second formulation</strong> Animal cultures include learned migration routes, foraging techniques and song dialects that depend on knowledgeable older individuals.</li>
+<li><strong>Third formulation</strong> Traditional ecological knowledge, customary rules and taboos guide harvests and the care of land, and conservation seeks to protect animal cultures as well as numbers.</li>
+<li><strong>How to recognise it</strong> Socially learned choices persist across generations</li>
+<li><strong>Test</strong> Remove knowledgeable individuals, or move naive ones; is the choice lost or absent?</li>
+</ul>
+<h4 id="written-rule-and-precedent">Written rule and precedent</h4>
+<ul>
+<li><strong>Working definition</strong> A recorded rule, a regulation or an earlier ruling settles the case, so the decision follows what is written.</li>
+<li><strong>Second formulation</strong> Institutions govern shared resources through rules, rights and monitoring, and states plan from standardised records.</li>
+<li><strong>Third formulation</strong> Legislation, regulations, standards, building codes and legal precedent determine what planners and designers may do.</li>
+<li><strong>How to recognise it</strong> A recorded rule or an earlier ruling settles the case</li>
+<li><strong>Test</strong> Change the record; does the decision change with it?</li>
+</ul>
+<h3 id="anticipating-and-planning">Anticipating and planning</h3>
+<h4 id="planning-with-an-internal-model">Planning with an internal model</h4>
+<ul>
+<li><strong>Working definition</strong> An agent selects an action now for the sake of an outcome that lies ahead, using an internal model of what will follow.</li>
+<li><strong>Second formulation</strong> Corvids and apes cache food or keep tools for future needs, which shows foresight beyond their current motivation.</li>
+<li><strong>Third formulation</strong> Model-based reinforcement learning and game-playing programs search ahead through possible moves before they act.</li>
+<li><strong>How to recognise it</strong> The agent selects an action for an outcome that lies ahead</li>
+<li><strong>Test</strong> Offer an item that is useful only later; does the agent select it and keep it?</li>
+</ul>
+<h4 id="formal-analysis">Formal analysis</h4>
+<ul>
+<li><strong>Working definition</strong> An explicit model with stated objectives and data ranks the options, and the ranking determines the choice.</li>
+<li><strong>Second formulation</strong> Decision analysis, systematic conservation planning and optimisation select the actions or sites that best meet quantified targets.</li>
+<li><strong>Third formulation</strong> Multi-criteria decision analysis and computational optimisation rank design or planning alternatives for buildings, landscapes and infrastructure.</li>
+<li><strong>How to recognise it</strong> An explicit model, objectives and data yield a ranked choice</li>
+<li><strong>Test</strong> Change an input; does the recommended option change as computed?</li>
+</ul>
+<h4 id="robust-and-precautionary-choice">Robust and precautionary choice</h4>
+<ul>
+<li><strong>Working definition</strong> An agent prefers options that perform acceptably across many possible futures and keeps alternatives open.</li>
+<li><strong>Second formulation</strong> Decision making under deep uncertainty uses robust decision making and adaptive policy pathways to avoid lock-in.</li>
+<li><strong>Third formulation</strong> The precautionary principle guides action where harm is possible and evidence is incomplete, for example on animal sentience or novel technologies.</li>
+<li><strong>How to recognise it</strong> The agent prefers options that work across many futures and keeps alternatives open</li>
+<li><strong>Test</strong> Compare options across scenarios; is the chosen option adequate in most of them?</li>
+</ul>
+<h4 id="active-inference">Active inference</h4>
+<ul>
+<li><strong>Working definition</strong> An agent acts to reduce the gap between the states that it predicts and the states that it senses.</li>
+<li><strong>Second formulation</strong> The free energy principle and predictive processing describe brains as systems that minimise prediction error through perception and action.</li>
+<li><strong>Third formulation</strong> Researchers have applied active inference models to plants, cells and cultured neurons that learn under feedback.</li>
+<li><strong>How to recognise it</strong> The agent acts to reduce the gap between predicted states and sensed states</li>
+<li><strong>Test</strong> Do measured responses match the model’s predictions better than rival models do?</li>
+</ul>
+<h4 id="convergent-instrumental-goals">Convergent instrumental goals</h4>
+<ul>
+<li><strong>Working definition</strong> An agent that plans towards almost any final goal adopts the same intermediate goals, such as preserving itself and acquiring resources.</li>
+<li><strong>Second formulation</strong> Instrumental convergence predicts that advanced artificial agents would seek power, resist shutdown and protect their goals from change.</li>
+<li><strong>Third formulation</strong> Artificial intelligence safety research tests whether current models show self-preservation or resource-seeking behaviour.</li>
+<li><strong>How to recognise it</strong> An agent that plans toward almost any final goal adopts the same intermediate goals, among them its own preservation, the integrity of its goals and the acquisition of resources</li>
+<li><strong>Test</strong> Give a planning program different final goals; does it seek the same resources and protect itself under each?</li>
+</ul>
+<h2 id="variation">Variation</h2>
+<h3 id="trying-hedging-and-selecting">Trying, hedging and selecting</h3>
+<h4 id="trial-and-error">Trial and error</h4>
+<ul>
+<li><strong>Working definition</strong> An agent tries responses in turn, keeps the ones that worked and drops the ones that failed.</li>
+<li><strong>Second formulation</strong> Animals and machines learn by reinforcement: they repeat the actions that brought reward and abandon those that did not.</li>
+<li><strong>Third formulation</strong> Prototypes, pilots and incremental changes are tested in place and revised from how they perform and how occupants respond.</li>
+<li><strong>How to recognise it</strong> The agent tries responses, keeps what worked and drops what failed</li>
+<li><strong>Test</strong> Block the successful response; does the agent switch, and does it return when the block ends?</li>
+</ul>
+<h4 id="exploration-and-sampling">Exploration and sampling</h4>
+<ul>
+<li><strong>Working definition</strong> An agent spends part of its effort on options of unknown value in order to learn about them.</li>
+<li><strong>Second formulation</strong> The explore-exploit trade-off shapes foraging and learning, and scouts sample new sites before a group commits.</li>
+<li><strong>Third formulation</strong> Animals investigate novel objects and unfamiliar places, and exploratory behaviour or neophobia determines whether they discover new resources.</li>
+<li><strong>How to recognise it</strong> The agent spends part of its effort on options of unknown value</li>
+<li><strong>Test</strong> Remove the immediate reward; does sampling continue?</li>
+</ul>
+<h4 id="selection-among-variants">Selection among variants</h4>
+<ul>
+<li><strong>Working definition</strong> Many variants arise, and those that persist or reproduce make up the next round.</li>
+<li><strong>Second formulation</strong> Natural selection and experimental evolution change the mix of variants in a population over generations.</li>
+<li><strong>Third formulation</strong> Evolutionary algorithms and generative design produce many candidate forms and keep the best performers.</li>
+<li><strong>How to recognise it</strong> Many variants arise; those that persist or reproduce shape the next round</li>
+<li><strong>Test</strong> Change the conditions; does the mix of variants follow over generations?</li>
+</ul>
+<h4 id="bet-hedging-and-diversification">Bet-hedging and diversification</h4>
+<ul>
+<li><strong>Working definition</strong> A population or portfolio keeps several different responses in play at once, which spreads risk when conditions vary unpredictably.</li>
+<li><strong>Second formulation</strong> Bet-hedging in seed germination and phenotypic switching in microbes give up some average success to reduce variance.</li>
+<li><strong>Third formulation</strong> Response diversity and portfolio effects stabilise ecosystems and fisheries, and management that homogenises a system erodes its resilience.</li>
+<li><strong>How to recognise it</strong> A population or portfolio keeps several responses at once, so no single choice is needed</li>
+<li><strong>Test</strong> Let conditions fluctuate; does a mixed population outlast a uniform one?</li>
+</ul>
+<h3 id="using-chance-and-outside-signs">Using chance and outside signs</h3>
+<h4 id="randomising">Randomising</h4>
+<ul>
+<li><strong>Working definition</strong> A random draw selects the option, which makes the agent unpredictable and treats the options alike.</li>
+<li><strong>Second formulation</strong> Stochastic gene expression makes identical cells adopt different states, and prey escape in unpredictable directions.</li>
+<li><strong>Third formulation</strong> Sortition selects citizens by lot for assemblies, and randomisation allocates treatments in experiments.</li>
+<li><strong>How to recognise it</strong> A random draw selects the option, which prevents exploitation and spreads risk</li>
+<li><strong>Test</strong> Is the sequence of choices unpredictable where a predictable choice would be costly?</li>
+</ul>
+<h4 id="divination-and-omens">Divination and omens</h4>
+<ul>
+<li><strong>Working definition</strong> The decider hands the choice to a sign outside itself, such as an omen, an oracle or the behaviour of another species.</li>
+<li><strong>Second formulation</strong> Ethnographies describe augury and divination that guide where to farm, hunt or travel, with the behaviour of birds read as omens.</li>
+<li><strong>Third formulation</strong> Ritual specialists consult diviners or spirits before a family clears land or a community starts a harvest.</li>
+<li><strong>How to recognise it</strong> The agent hands the choice to an outside sign, which can be the behaviour of another species</li>
+<li><strong>Test</strong> Do choices that follow the sign differ in outcome, or in variety, from choices made without it?</li>
+</ul>
+<h4 id="chance-meetings">Chance meetings</h4>
+<ul>
+<li><strong>Working definition</strong> In loosely organised bodies, a decision happens when a problem, a solution and the participants happen to come together.</li>
+<li><strong>Second formulation</strong> The garbage can model describes organisational choice in which problems, solutions and decision makers flow independently and meet by timing.</li>
+<li><strong>Third formulation</strong> Decisions in universities and similar organisations depend on who attends and which issues are present at the time, more than on the merits of the options.</li>
+<li><strong>How to recognise it</strong> In loosely organised bodies, a decision occurs when a problem, a solution and participants happen to meet</li>
+<li><strong>Test</strong> Do decisions follow the timing of meetings more closely than the merits of options?</li>
+</ul>
+<h3 id="making-options">Making options</h3>
+<h4 id="construction-that-changes-options-for-others">Construction that changes options for others</h4>
+<ul>
+<li><strong>Working definition</strong> An agent builds or alters its surroundings, and the structures that it leaves change the options open to many others.</li>
+<li><strong>Second formulation</strong> Ecosystem engineers such as beavers, termites and trees, and niche construction more widely, create habitat on which other species depend.</li>
+<li><strong>Third formulation</strong> Large old trees, dead wood, hollows and burrows provide structures that other species choose and use, and their removal closes those options.</li>
+<li><strong>How to recognise it</strong> The agent builds or alters structures, and many later choices depend on them</li>
+<li><strong>Test</strong> Remove the builder; does the structure persist, and do others’ choices change when it decays?</li>
+</ul>
+<h4 id="individual-innovation">Individual innovation</h4>
+<ul>
+<li><strong>Working definition</strong> An individual produces a new behaviour or solution in response to a new problem.</li>
+<li><strong>Second formulation</strong> Animal innovation and problem solving include novel foraging techniques and tool use, which researchers study through tests with unfamiliar tasks.</li>
+<li><strong>Third formulation</strong> A single animal solves an unfamiliar task in a new way, such as opening a container that it has never met before.</li>
+<li><strong>How to recognise it</strong> An agent produces a new response to a new problem</li>
+<li><strong>Test</strong> Present an unprecedented task; does a new solution appear?</li>
+</ul>
+<h4 id="building-by-local-rules">Building by local rules</h4>
+<ul>
+<li><strong>Working definition</strong> Many builders each respond to local cues in the partly built structure, and a coherent whole emerges without a plan of the whole.</li>
+<li><strong>Second formulation</strong> Social insects build nests through self-organisation, in which each worker reacts to the state of the structure that it meets.</li>
+<li><strong>Third formulation</strong> Vernacular and craft traditions shape buildings and objects through incremental local adjustments, without professional designers.</li>
+<li><strong>How to recognise it</strong> Many builders follow local cues, and no builder has a plan of the whole</li>
+<li><strong>Test</strong> Alter the partly built structure; do builders respond to its new state?</li>
+</ul>
+<h4 id="design-reasoning">Design reasoning</h4>
+<ul>
+<li><strong>Working definition</strong> Designers develop the problem and the solution together, by proposing early, sketching, modelling and reflecting on what each attempt reveals.</li>
+<li><strong>Second formulation</strong> Studies of design cognition describe designerly ways of knowing, the co-evolution of problem and solution, and reflective practice.</li>
+<li><strong>Third formulation</strong> Protocol studies of architects and engineers record how framing, conjecture and sketching drive design decisions.</li>
+<li><strong>How to recognise it</strong> Designers develop the problem and the solution together through drawings, models and reflection</li>
+<li><strong>Test</strong> Record a design session; do problem statements change as designers test solutions?</li>
+</ul>
+<h4 id="generative-search-with-models-and-prototypes">Generative search with models and prototypes</h4>
+<ul>
+<li><strong>Working definition</strong> Designers generate many variants in computation or at full size and test them against measured outcomes.</li>
+<li><strong>Second formulation</strong> Parametric and generative design, simulation and optimisation explore large families of forms for buildings or structures.</li>
+<li><strong>Third formulation</strong> Designers produce many candidate forms with parametric models, compare their measured performance and build full-scale prototypes of the best.</li>
+<li><strong>How to recognise it</strong> Designers generate many variants and test them in computation or at full size</li>
+<li><strong>Test</strong> Do later variants perform better on measured outcomes?</li>
+</ul>
+<h4 id="supported-construction-across-kinds-of-agent">Supported construction across kinds of agent</h4>
+<ul>
+<li><strong>Working definition</strong> One kind of agent leads the making, and another kind supplies skills, materials or support.</li>
+<li><strong>Second formulation</strong> Design by trees, for birds and with humans: other species shape the brief and the form, and human designers assist.</li>
+<li><strong>Third formulation</strong> Engineers guide living materials, growing plants or collectives of cells towards a form, as in biofabrication, construction by plants with robots, and synthetic morphology.</li>
+<li><strong>How to recognise it</strong> One party leads the making, and another supplies skills or resources</li>
+<li><strong>Test</strong> Does the result follow the activity and the use of the leading party?</li>
+</ul>
+<h2 id="interaction">Interaction</h2>
+<h3 id="pooling-among-many">Pooling among many</h3>
+<h4 id="quorum">Quorum</h4>
+<ul>
+<li><strong>Working definition</strong> Members of a group commit to an option once enough of them signal or gather for it.</li>
+<li><strong>Second formulation</strong> Quorum sensing in bacteria and quorum responses in ant and honeybee colonies trigger collective commitment at a threshold number.</li>
+<li><strong>Third formulation</strong> Distributed computer systems and robot swarms reach consensus by majority rules or quorum protocols.</li>
+<li><strong>How to recognise it</strong> Members commit once enough of them signal or gather</li>
+<li><strong>Test</strong> Vary the number of signallers; does commitment appear at a threshold?</li>
+</ul>
+<h4 id="recruitment-and-cross-inhibition">Recruitment and cross-inhibition</h4>
+<ul>
+<li><strong>Working definition</strong> Supporters of each option recruit others to it and suppress the supporters of rival options until one option prevails.</li>
+<li><strong>Second formulation</strong> Honeybee scouts advertise nest sites with waggle dances and deliver stop signals to rivals, and ants recruit along pheromone trails.</li>
+<li><strong>Third formulation</strong> Models of collective decision making use positive feedback and mutual inhibition between competing populations to break deadlocks.</li>
+<li><strong>How to recognise it</strong> Supporters of each option recruit others and inhibit rivals until one option wins</li>
+<li><strong>Test</strong> Block the inhibiting signal; do deadlocks become more frequent?</li>
+</ul>
+<h4 id="alignment-with-neighbours">Alignment with neighbours</h4>
+<ul>
+<li><strong>Working definition</strong> Each member adjusts its movement to those nearby, and a few informed members can steer the whole group.</li>
+<li><strong>Second formulation</strong> Collective motion in fish schools, bird flocks and herds emerges from local alignment, attraction and repulsion.</li>
+<li><strong>Third formulation</strong> Robots inserted into groups of fish, bees or cockroaches influence where the group moves or settles.</li>
+<li><strong>How to recognise it</strong> Each member adjusts to those nearby, and a few informed members can steer the whole group</li>
+<li><strong>Test</strong> Add a few informed individuals; does the group’s direction follow?</li>
+</ul>
+<h4 id="voting-and-averaging">Voting and averaging</h4>
+<ul>
+<li><strong>Working definition</strong> A group counts the signals of its members or averages their estimates to reach one outcome.</li>
+<li><strong>Second formulation</strong> Animal groups decide when to depart by counting initiators or calls, and the wisdom of crowds improves accuracy by aggregating independent judgements.</li>
+<li><strong>Third formulation</strong> Elections, juries and majority votes aggregate individual preferences into a collective choice.</li>
+<li><strong>How to recognise it</strong> The group counts signals or averages estimates</li>
+<li><strong>Test</strong> Vary group size; does accuracy change as aggregation predicts?</li>
+</ul>
+<h4 id="deliberation">Deliberation</h4>
+<ul>
+<li><strong>Working definition</strong> Participants exchange reasons and arguments before they reach a collective choice.</li>
+<li><strong>Second formulation</strong> Deliberative democracy, citizens’ assemblies and deliberative polls test how discussion changes opinions and confers legitimacy.</li>
+<li><strong>Third formulation</strong> Multispecies assemblies, parliaments of things and participatory workshops invite humans to deliberate with other beings or on their behalf.</li>
+<li><strong>How to recognise it</strong> Participants exchange reasons before the collective choice</li>
+<li><strong>Test</strong> Compare choices before and after discussion; did the stated reasons shift them?</li>
+</ul>
+<h4 id="stigmergy">Stigmergy</h4>
+<ul>
+<li><strong>Working definition</strong> Traces that earlier action left in the surroundings direct the later action of the same agents or of others.</li>
+<li><strong>Second formulation</strong> Termites and ants coordinate building and foraging through pheromone marks and modified material.</li>
+<li><strong>Third formulation</strong> Old nest material, trails, scent marks and other traces left at a site influence whether animals later reuse it.</li>
+<li><strong>How to recognise it</strong> Traces left in the surroundings direct later action by the same agents or by others</li>
+<li><strong>Test</strong> Erase the trace; does coordination fail?</li>
+</ul>
+<h4 id="exchange-and-prices">Exchange and prices</h4>
+<ul>
+<li><strong>Working definition</strong> Each party adjusts what it gives to what it receives, and the rates of exchange carry information among many participants.</li>
+<li><strong>Second formulation</strong> Biological market theory explains trade between plants and mycorrhizal fungi, and between cleaner fish and their clients, through supply and demand.</li>
+<li><strong>Third formulation</strong> Markets, prices and payments for ecosystem services coordinate dispersed human decisions about resources.</li>
+<li><strong>How to recognise it</strong> Each party adjusts what it gives to what it receives, and rates of exchange transmit the information</li>
+<li><strong>Test</strong> Change supply on one side; do rates of exchange shift?</li>
+</ul>
+<h4 id="synchronised-timing">Synchronised timing</h4>
+<ul>
+<li><strong>Working definition</strong> Many individuals respond to a shared cue at the same time, so that their separate actions coincide.</li>
+<li><strong>Second formulation</strong> Mast seeding, mass spawning and synchronous emergence coordinate reproduction across a population.</li>
+<li><strong>Third formulation</strong> Fireflies, frogs and other animals synchronise their signals, and models of coupled oscillators show how the timing aligns.</li>
+<li><strong>How to recognise it</strong> Members respond to a shared cue at the same time</li>
+<li><strong>Test</strong> Shift the cue for part of the population; does synchrony break?</li>
+</ul>
+<h3 id="leading-and-delegating">Leading and delegating</h3>
+<h4 id="dominance">Dominance</h4>
+<ul>
+<li><strong>Working definition</strong> The choice of one dominant member binds the others in the group, whatever their needs.</li>
+<li><strong>Second formulation</strong> Despotic decisions in animal groups occur when a dominant individual determines where the group travels or feeds.</li>
+<li><strong>Third formulation</strong> Command-and-control management imposes fixed targets on natural resources and overrides local variation.</li>
+<li><strong>How to recognise it</strong> One member’s choice binds the others</li>
+<li><strong>Test</strong> Does the group follow one individual whatever the others need?</li>
+</ul>
+<h4 id="leadership-granted-by-followers">Leadership granted by followers</h4>
+<ul>
+<li><strong>Working definition</strong> Others choose to follow an individual that has knowledge, need or initiative, and the leadership lasts while they follow.</li>
+<li><strong>Second formulation</strong> Experienced elders such as elephant matriarchs lead group movements, and leadership in mammal societies varies in how it emerges and whom it benefits.</li>
+<li><strong>Third formulation</strong> Nonhuman leadership: trees, birds or other beings redirect a design or management project, with humans as followers and supporters.</li>
+<li><strong>How to recognise it</strong> Others follow those who have knowledge, need or initiative, also across species</li>
+<li><strong>Test</strong> Remove or replace the leader; does the group’s performance change?</li>
+</ul>
+<h4 id="representation-and-guardianship">Representation and guardianship</h4>
+<ul>
+<li><strong>Working definition</strong> An appointed party speaks or decides for another party that cannot take part directly.</li>
+<li><strong>Second formulation</strong> Rights of nature and legal personhood give rivers and ecosystems guardians who act for them in law.</li>
+<li><strong>Third formulation</strong> Proxies, spokespersons, personas and advocates represent animals, plants or ecosystems in design and governance processes.</li>
+<li><strong>How to recognise it</strong> An appointed party decides for another party that cannot take part directly</li>
+<li><strong>Test</strong> Does the outcome follow the observed preferences of the represented party?</li>
+</ul>
+<h4 id="expert-judgement">Expert judgement</h4>
+<ul>
+<li><strong>Working definition</strong> Trained specialists decide a matter by their professional experience, standards and judgement.</li>
+<li><strong>Second formulation</strong> Structured expert elicitation and Delphi methods collect and combine expert estimates where data are scarce.</li>
+<li><strong>Third formulation</strong> Conservation managers, planners and designers rely on professional experience and intuition more than on systematic evidence.</li>
+<li><strong>How to recognise it</strong> Trained specialists decide under professional standards</li>
+<li><strong>Test</strong> Do experts outperform simple rules on recorded cases?</li>
+</ul>
+<h4 id="delegation-to-automated-systems">Delegation to automated systems</h4>
+<ul>
+<li><strong>Working definition</strong> A set of rules or a learned model makes the decision, with more or less human oversight.</li>
+<li><strong>Second formulation</strong> Levels of automation, algorithmic decision making and algorithm aversion describe how tasks and trust pass between humans and machines.</li>
+<li><strong>Third formulation</strong> Sensors, digital twins, smart systems and milking robots automate the management of animals, forests or cities.</li>
+<li><strong>How to recognise it</strong> A set of rules or a learned model decides, with more or less human oversight</li>
+<li><strong>Test</strong> Remove the human check; do outcomes change?</li>
+</ul>
+<h4 id="ceding-to-other-species-and-processes">Ceding to other species and processes</h4>
+<ul>
+<li><strong>Working definition</strong> Humans withdraw from deciding and let other species or natural processes determine the outcome.</li>
+<li><strong>Second formulation</strong> Rewilding restores ecological processes and reduces human control, which allows natural dynamics to shape the landscape.</li>
+<li><strong>Third formulation</strong> Managers step back and let beavers, grazing animals or floods do the work of restoration.</li>
+<li><strong>How to recognise it</strong> Humans withdraw and other agents decide</li>
+<li><strong>Test</strong> After withdrawal, do outcomes follow the activity of the other agents?</li>
+</ul>
+<h3 id="adjusting-between-parties">Adjusting between parties</h3>
+<h4 id="partner-choice-and-sanctions">Partner choice and sanctions</h4>
+<ul>
+<li><strong>Working definition</strong> Each party gives more to partners that cooperate and less to partners that do not.</li>
+<li><strong>Second formulation</strong> In mutualisms, hosts sanction cheating symbionts and reward the better partners, as legumes do with rhizobia.</li>
+<li><strong>Third formulation</strong> Immune systems tolerate helpful microbes and exclude harmful ones, which polices the membership of the body.</li>
+<li><strong>How to recognise it</strong> Each party gives more to partners that give more and less to partners that give less</li>
+<li><strong>Test</strong> Make one partner less cooperative; does the other reduce its supply to that partner?</li>
+</ul>
+<h4 id="reciprocity">Reciprocity</h4>
+<ul>
+<li><strong>Working definition</strong> A party returns help that it received earlier, directly or through a wider circle.</li>
+<li><strong>Second formulation</strong> Reciprocal altruism appears in food sharing and grooming, where the help that an animal gives tracks the help that it received.</li>
+<li><strong>Third formulation</strong> Reciprocity and mutual obligation between humans and other beings underlie customary practices of giving back to land, rivers and animals.</li>
+<li><strong>How to recognise it</strong> A party returns help later, directly or through a wider circle</li>
+<li><strong>Test</strong> Does help received predict help given?</li>
+</ul>
+<h4 id="mutual-adjustment">Mutual adjustment</h4>
+<ul>
+<li><strong>Working definition</strong> Each party changes its behaviour in response to the other until a workable pattern holds.</li>
+<li><strong>Second formulation</strong> Wildlife shift their activity to the night and alter their movements where humans are active.</li>
+<li><strong>Third formulation</strong> Coexistence between humans and large carnivores or urban wildlife depends on adaptation by both sides.</li>
+<li><strong>How to recognise it</strong> Each party changes its behaviour in response to the other until a workable pattern stands</li>
+<li><strong>Test</strong> Change one party’s behaviour; does the other adjust?</li>
+</ul>
+<h4 id="contest">Contest</h4>
+<ul>
+<li><strong>Working definition</strong> Parties with opposed interests escalate or give way according to the costs, and the outcome of the contest settles the matter.</li>
+<li><strong>Second formulation</strong> Evolutionary game theory explains ritualised fighting and territorial contests between animals.</li>
+<li><strong>Third formulation</strong> Agonistic politics treats conflict between adversaries as a legitimate way to settle disputes, including conflicts over wildlife and land.</li>
+<li><strong>How to recognise it</strong> Parties escalate or yield according to the costs</li>
+<li><strong>Test</strong> Change the cost of escalation; does the outcome change?</li>
+</ul>
+<h4 id="signals-across-species">Signals across species</h4>
+<ul>
+<li><strong>Working definition</strong> Parties of different species exchange signals that coordinate what each does.</li>
+<li><strong>Second formulation</strong> Honeyguides lead human honey-hunters to the nests of bees, dolphins cue fishers to cast their nets, and groupers recruit moray eels to hunt.</li>
+<li><strong>Third formulation</strong> Technologies for interspecies communication and animal-computer interaction give animals ways to signal to humans.</li>
+<li><strong>How to recognise it</strong> Parties exchange signals that align their actions</li>
+<li><strong>Test</strong> Withhold or alter the signal; does joint success fall?</li>
+</ul>
+<h4 id="steering-anothers-choice">Steering another’s choice</h4>
+<ul>
+<li><strong>Working definition</strong> One party sets a cue, signal or structure that triggers a rule of another party, and so directs what the other chooses.</li>
+<li><strong>Second formulation</strong> Parasites manipulate the behaviour of their hosts, and ecological traps arise when animals prefer habitat where they fare worse.</li>
+<li><strong>Third formulation</strong> Attractants, deterrents, nudges and habitat cues direct animals towards or away from places, and electrical stimulation steers cyborg insects.</li>
+<li><strong>How to recognise it</strong> A signal or structure from one party triggers the other party’s evolved or learned rule, or acts on its body directly</li>
+<li><strong>Test</strong> Remove the cue; does the choice return to its earlier pattern?</li>
+</ul>
+<h3 id="refusing-and-leaving">Refusing and leaving</h3>
+<h4 id="avoidance-and-non-use">Avoidance and non-use</h4>
+<ul>
+<li><strong>Working definition</strong> An agent that is present and able to accept an offered thing declines to use it.</li>
+<li><strong>Second formulation</strong> Monitoring finds that target species leave nest boxes, artificial hollows or wildlife crossings unoccupied.</li>
+<li><strong>Third formulation</strong> Humans who have seen an algorithm err avoid it and prefer the judgement of another human.</li>
+<li><strong>How to recognise it</strong> The agent declines an offered condition</li>
+<li><strong>Test</strong> Offer the condition where the agent is present; does the agent use it?</li>
+</ul>
+<h4 id="exit-and-dispersal">Exit and dispersal</h4>
+<ul>
+<li><strong>Working definition</strong> An agent leaves a group or a place when conditions there fall short.</li>
+<li><strong>Second formulation</strong> Dispersal decisions depend on local density and habitat quality, and species shift their ranges as the climate changes.</li>
+<li><strong>Third formulation</strong> Animals abandon nests, roosts or territories after disturbance and move to other sites.</li>
+<li><strong>How to recognise it</strong> The agent leaves a group or a place</li>
+<li><strong>Test</strong> Lower local quality; does departure rise?</li>
+</ul>
+<h4 id="resistance">Resistance</h4>
+<ul>
+<li><strong>Working definition</strong> An agent repeatedly opposes or obstructs an arrangement that another party imposes on it.</li>
+<li><strong>Second formulation</strong> Animals escape from enclosures, break fences, refuse to work and return after removal, which authors read as resistance to human control.</li>
+<li><strong>Third formulation</strong> Wildlife habituate to deterrents and return to crops, and floods or beavers undo infrastructure.</li>
+<li><strong>How to recognise it</strong> The agent opposes or obstructs an arrangement</li>
+<li><strong>Test</strong> Does opposition recur while the arrangement persists?</li>
+</ul>
+<h4 id="veto-and-consent">Veto and consent</h4>
+<ul>
+<li><strong>Working definition</strong> The signal of one party stops or permits a joint act, and the other party is bound to heed it.</li>
+<li><strong>Second formulation</strong> Animal-centred research ethics seeks consent or assent from animals and treats their withdrawal as refusal.</li>
+<li><strong>Third formulation</strong> Choice and control for captive animals, free, prior and informed consent, and veto rights give a party the power to stop a project.</li>
+<li><strong>How to recognise it</strong> One party’s signal stops or permits a joint act</li>
+<li><strong>Test</strong> Does the act stop when the party gives the signal?</li>
+</ul>
+
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+    tabsets.forEach(function(tabset) {
+      const tabby = new Tabby('#' + tabset.id);
+    });
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+
+
+
+
+</body></html>
