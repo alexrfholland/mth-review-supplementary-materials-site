@@ -5,7 +5,7 @@
   // Keep the direct links usable for full-screen viewing and CSV downloads.
   // Input tables use the full browser window for their filters and columns.
   const fullPageTables = new Set([
-    "design-seed.html", "seed-taxonomies.html", "zotero-additional-design-inputs.html",
+    "design-seed.html", "agent-decision-seed.html", "zotero-additional-design-inputs.html",
     "overton-inputs.html", "confirmed-policy-documents.html"
   ]);
   function addTableViews() {

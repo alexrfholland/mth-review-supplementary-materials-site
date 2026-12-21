@@ -127,7 +127,7 @@ table thead th:nth-child(n) { width:auto }
 #none { padding:10px }
 @media(min-width:761px) {
   .design-seed table,.zotero-additional-design-inputs table { min-width:920px }
-  .seed-taxonomies table { min-width:1170px }
+  .agent-decision-seed table { min-width:1170px }
   form select { max-width:155px }
   .confirmed-policy-documents td:last-child { text-align:left }
 }
@@ -135,9 +135,9 @@ table thead th:nth-child(n) { width:auto }
   colgroup,td:empty { display:none }
   td { overflow-wrap:anywhere; min-width:0 }
   form select { min-width:0 }
-  .seed-taxonomies td:nth-child(7) { grid-column:1/-1 }
+  .agent-decision-seed td:nth-child(7) { grid-column:1/-1 }
 }
 @media(min-width:1200px) {
-  .seed-taxonomies form select { max-width:clamp(108px,9.5vw,165px) }
-  .seed-taxonomies form input { width:clamp(145px,14vw,235px) }
+  .agent-decision-seed form select { max-width:clamp(108px,9.5vw,165px) }
+  .agent-decision-seed form input { width:clamp(145px,14vw,235px) }
 }
