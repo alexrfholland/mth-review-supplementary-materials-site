@@ -14,18 +14,18 @@ routes = {
     "live": atlas + "guide.html",
     "agent-styles": "tables/pairs.html",
     "interactive/agent-styles": "tables/pairs.html",
-    "style-trends": "F_atlas_analysis/tables/style-trends.html",
-    "interactive/style-trends": "F_atlas_analysis/tables/style-trends.html",
+    "style-trends": "G_atlas_analysis/tables/style-trends.html",
+    "interactive/style-trends": "G_atlas_analysis/tables/style-trends.html",
     "appendices/protocol": "index.html#protocols",
     "appendices/flow": "index.html#appendices",
     "appendices/coding": "index.html#appendix-b",
     "appendices/corpus": "index.html#appendix-c",
-    "appendices/network": "index.html#method-d1-network-construction",
+    "appendices/network": "index.html#method-e1-network-construction",
     "appendices/mapping": "index.html#groups-clusters-and-topics",
     "appendices/scoring": "index.html#method-semantic-scoring-protocol",
     "appendices/patterns": "index.html#atlas-design-pattern",
-    "appendices/lift": "index.html#method-f3-1-agent-style-pairs-protocol",
-    "appendices/scales": "index.html#method-f3-2-goal-scales-protocol",
+    "appendices/lift": "index.html#method-g3-1-agent-style-pairs-protocol",
+    "appendices/scales": "index.html#method-g3-2-goal-scales-protocol",
     "appendices/flows": "index.html#relations-between-clusters",
     "appendices/earlier-ranks": "tables/pairs.html?leaders=Top+five",
     "appendices/additional-references": "tables/zotero-additional-design-inputs.html",
@@ -57,8 +57,8 @@ if (page === "appendices/seeds") {{
   if (["Design", "Agency"].includes(type)) params.delete("comparison");
 }}
 if (page === "appendices/patterns" && location.hash === "#policy") url.hash = "research-and-policy-attention";
-if (page === "appendices/coding" && location.hash === "#coding") url.hash = "method-b1-agent-taxonomy-coding-protocol";
-if (page === "appendices/coding" && location.hash === "#methods") url.hash = "method-b-add1-seed-comparison-protocol";
+if (page === "appendices/coding" && location.hash === "#coding") url.hash = "method-c1-agent-taxonomy-coding-protocol";
+if (page === "appendices/coding" && location.hash === "#methods") url.hash = "method-b1-seed-comparison-protocol";
 if (url.origin === location.origin) {{
   for (const [key, value] of params) url.searchParams.set(key, value);
 }}
