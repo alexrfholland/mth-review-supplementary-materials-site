@@ -20,7 +20,7 @@ routes = {
     "appendices/flow": "index.html#appendices",
     "appendices/coding": "index.html#appendix-b",
     "appendices/corpus": "index.html#appendix-c",
-    "appendices/network": "index.html#method-e1-network-construction",
+    "appendices/network": "index.html#method-e1-1-network-construction-protocol",
     "appendices/mapping": "index.html#groups-clusters-and-topics",
     "appendices/scoring": "index.html#method-semantic-scoring-protocol",
     "appendices/patterns": "index.html#atlas-design-pattern",
