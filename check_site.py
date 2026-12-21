@@ -76,7 +76,10 @@ def check(directory):
                 problems.append(f"{path.relative_to(root)} -> {link}")
             count += 1
     home = pages[root / "index.html"]
-    main = ["#appendix-" + c for c in ("a", "b-add", "b", "c", "d", "e", "f")] + ["#tables", "#protocols"]
+    chapters = ("a", "b-add", "b", "c", "d", "e", "f")
+    if "appendix-h" in home.ids or "appendix-i" in home.ids:
+        chapters += ("h", "i")
+    main = ["#appendix-" + c for c in chapters] + ["#tables", "#protocols"]
     if home.contents[:len(main)] != main or len(home.contents) != len(set(home.contents)):
         problems.append("Check the order and uniqueness of the links in Contents.")
     if not {"reading-mode", "agents-review", "agents-assessment", "agents-schema", "decisions",
