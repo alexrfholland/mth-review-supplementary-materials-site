@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Appendix E. Network and clustering – More-than-human participation</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-6e8393b4274a6c51d8786c90e7567a85.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+
+
+<link rel="stylesheet" href="../scripts/reader.css">
+</head>
+
+<body>
+
+
+<header id="title-block-header">
+<h1 class="title">Appendix E. Network and clustering</h1>
+
+</header>
+
+
+<p>To analyse a large and heterogeneous collection of publications, we first established quantitative relationships between them. We then constructed a network from these relationships to identify, map and compare areas of research.</p>
+<table class="caption-top">
+<caption><span id="table-e-steps">Table E1. Steps in constructing and analysing the Atlas</span></caption>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">What we do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>E.1 Construct the network</strong></td>
+<td style="text-align: left;">Establish numeric relationships between publications through extended direct citation and semantic similarity.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>E.2 Identify groups, clusters and topics</strong></td>
+<td style="text-align: left;">Identify concentrations of related publications at three levels of resolution.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>E.3 Characterise clusters and identify publications for closer examination</strong></td>
+<td style="text-align: left;">Identify distinctive terminology and publications representative of each cluster.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>E.4 Assess relationships between clusters</strong></td>
+<td style="text-align: left;">Examine disciplinary distance, diffusion, citation exchange and knowledge paths.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>E.5 Project the network onto a map and conduct an initial visual assessment</strong></td>
+<td style="text-align: left;">Examine the spatial distribution of publications, the boundaries between clusters and their relative positions.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>E.6 Name the groups, clusters and topics and verify cluster membership</strong></td>
+<td style="text-align: left;">Interpret and name the regions of the map and manually adjust cluster membership where the evidence supports revision.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="network-construction">E.1 Construct the network</h2>
+<p>We defined numeric relationships between publications through extended direct citation and semantic similarity.</p>
+<p><strong>Extended direct citation.</strong> Direct citation connects two publications when one cites the other. Extended direct citation also connects two publications through a third publication outside the corpus that cites both, is cited by both, or cites one and is cited by the other. Bibliometric studies report that this technique performs well in clustering large collections of publications across different fields (<a href="https://doi.org/10.1162/qss_a_00027">Ahlgren et al., 2020</a>, <a href="https://doi.org/10.1162/qss_a_00035">Waltman et al., 2020</a>).</p>
+<p><strong>Semantic similarity.</strong> We also established relationships between publications on the basis of their content. We compared their titles and abstracts using text embeddings, adjusting for differences in document type to reduce the influence of writing conventions on our assessment of subject matter (<a href="https://doi.org/10.18653/v1/2025.emnlp-main.1634">Fan et al., 2025</a>).</p>
+<ul>
+<li><a href="../E_corpus_clustering/protocols/E1.2-embeddings.protocol.html"><strong>Protocol E.1.2. Semantic similarity and embeddings</strong></a></li>
+</ul>
+<p><strong>Combining relationships.</strong> <a href="https://doi.org/10.1162/qss_a_00085">Boyack and Klavans (2020)</a> found that combining citation and textual relationships improved clustering accuracy in a comparison involving nine million publications. We combined extended direct citation (90%) and semantic similarity (10%) so that citations largely determined the clusters while allowing publications with few or no citation links to connect through their content.</p>
+<table class="caption-top">
+<caption><span id="table-e-relationships">Table E2. Relationships between publications</span></caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Relationship</th>
+<th style="text-align: left;">How we measure it</th>
+<th style="text-align: right;">Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Extended direct citation</td>
+<td style="text-align: left;">We divide each corpus publication’s weight equally among the publications it cites or that cite it.</td>
+<td style="text-align: right;">90%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Semantic similarity</td>
+<td style="text-align: left;">We calculate the cosine similarity of title and abstract embeddings and distribute each publication’s weight among its ten closest neighbours in proportion to their similarity.</td>
+<td style="text-align: right;">10%</td>
+</tr>
+</tbody>
+</table>
+<p>The resulting network connected all 31,493 research publications. A further 307,618 documents outside the corpus, including policy documents indexed by Overton, provided citation links.</p>
+<ul>
+<li><a href="../E_corpus_clustering/protocols/E1.1-network-construction.protocol.html"><strong>Protocol E.1.1. Network construction</strong></a></li>
+</ul>
+<h2 id="groups-clusters-and-topics">E.2 Identify groups, clusters and topics</h2>
+<p>To define regions on the map, we used the Leiden algorithm to identify concentrations of closely related publications. This algorithm identifies internally connected communities within large networks (<a href="https://doi.org/10.1038/s41598-019-41695-z">Traag et al., 2019</a>) and provides an established method for delineating areas of research in bibliometric studies (<a href="https://doi.org/10.1162/qss_a_00216">Sjögårde, 2022</a>).</p>
+<p>As in other multilevel approaches to bibliometric classification (<a href="https://doi.org/10.1002/asi.22748">Waltman and van Eck, 2012</a>), we distinguished three levels of clustering.</p>
+<ul>
+<li><strong>Groups</strong> identify broad fields of research.</li>
+<li><strong>Clusters</strong> distinguish research traditions.</li>
+<li><strong>Topics</strong> distinguish more specific subjects within clusters.</li>
+</ul>
+<p><span id="table-d1"></span>To define these levels, we compared the consistency of classifications across different resolutions and repeated runs. We selected an initial classification of 17 groups, 44 clusters and 192 topics.</p>
+<ul>
+<li><a href="../E_corpus_clustering/protocols/E2-clustering.protocol.html"><strong>Protocol E.2. Clustering and selection of resolutions</strong></a></li>
+</ul>
+<h2 id="characterise-clusters">E.3 Characterise clusters and identify publications for closer examination</h2>
+<p>To describe each cluster quantitatively and inform the purposeful selection of publications for closer examination, we used three measures.</p>
+<ul>
+<li><strong>Distinctive terminology</strong> identifies the words and phrases that distinguish a cluster from others. We used class-based term frequency–inverse document frequency (c-TF-IDF), which gives greater weight to terms that occur frequently within a cluster but relatively infrequently across the corpus (<a href="https://arxiv.org/abs/2203.05794">Grootendorst, 2022</a>).</li>
+<li><strong>Semantic centrality</strong> identifies publications whose content most closely resembles that of the cluster as a whole. We measured the similarity between each publication’s embedding and the mean embedding of its cluster.</li>
+<li><strong>Citation centrality</strong> identifies publications that connect most strongly through citations to other publications within the cluster. We measured the combined weight of these connections.</li>
+</ul>
+<p>Following <a href="https://doi.org/10.1007/s11192-017-2301-6">Glänzel and Thijs (2017)</a>, we used representative publications to help interpret each cluster. We retained both measures of centrality because publications central to a research tradition through citations can differ from those most representative of its subject matter.</p>
+<ul>
+<li><a href="../E_corpus_clustering/protocols/E3.1-topic-labelling.protocol.html#procedure"><strong>Protocol E.3. Characterising clusters and identifying representative publications</strong></a></li>
+</ul>
+<h2 id="relations-between-clusters">E.4 Assess relationships between clusters</h2>
+<p>To examine how research traditions relate and identify opportunities for knowledge exchange, we used four bibliometric measures.</p>
+<ul>
+<li><strong>Disciplinary distance</strong> indicates how closely two clusters relate in terms of the disciplines they draw on. We compared the disciplinary composition of their references, accounting for differences in relatedness between disciplines (<a href="https://doi.org/10.1002/asi.21368">Rafols et al., 2010</a>).</li>
+<li><strong>Diffusion</strong> indicates how widely research in a cluster circulates across disciplines. Diffusion is low when most citations come from one discipline or closely related disciplines. It is high when citations come from a range of disciplines that draw on different literatures (<a href="https://doi.org/10.1098/rsif.2007.0213">Stirling, 2007</a>, <a href="https://doi.org/10.1108/00220411211200310">Liu et al., 2012</a>).</li>
+<li><strong>Exchange</strong> indicates how strongly two clusters connect. We compared citations between them in each direction with the numbers expected from their overall citing and cited activity (<a href="https://doi.org/10.1007/BF02279354">Tijssen et al., 1987</a>, <a href="https://doi.org/10.1002/asi.24829">Zhou et al., 2023</a>).</li>
+<li><strong>Knowledge paths</strong> indicate how knowledge could travel between clusters, directly or through intermediary publications. We traced short chains of citations and identified the publications that connect the clusters (<a href="https://doi.org/10.1002/asi.23106">Yan, 2014</a>, <a href="https://doi.org/10.1098/rsos.190207">Šubelj et al., 2020</a>).</li>
+</ul>
+<p>These measures helped us identify publications for closer examination, including those that draw on distant research traditions and those that connect otherwise weakly related clusters. Establishing whether researchers adopted or adapted particular ideas requires reading the publications themselves.</p>
+<ul>
+<li><a href="../E_corpus_clustering/protocols/E4.1-disciplinary-distance.protocol.html"><strong>Protocol E.4.1. Disciplinary distance and diffusion</strong></a></li>
+<li><a href="../E_corpus_clustering/protocols/E4.2-translators.protocol.html"><strong>Protocol E.4.2. Translators and shared readers</strong></a></li>
+<li><a href="../E_corpus_clustering/protocols/E4.3-knowledge-paths.protocol.html"><strong>Protocol E.4.3. Knowledge paths</strong></a></li>
+<li><a href="../E_corpus_clustering/protocols/E4.4-structural-roles.protocol.html"><strong>Protocol E.4.4. Structural roles and citation exchange</strong></a></li>
+</ul>
+<h2 id="spatial-projection">E.5 Project the network onto a map and conduct an initial visual assessment</h2>
+<p>To project the network onto a two-dimensional map, we first used node2vec (<a href="https://doi.org/10.1145/2939672.2939754">Grover and Leskovec, 2016</a>) to represent each publication’s position within the network as a vector. This technique follows paths through the network to identify publications that share similar network neighbourhoods.</p>
+<p>We then projected these vectors onto a two-dimensional plane using Uniform Manifold Approximation and Projection (<a href="https://arxiv.org/abs/1802.03426">UMAP, McInnes et al., 2018</a>).</p>
+<p>The resulting map provides a spatial representation of relationships between publications and clusters. We visually examined concentrations of publications, overlapping regions and apparent divisions within clusters. Because the projection can distort distances between publications, we checked these observations against the underlying citation relationships and publication content.</p>
+<ul>
+<li><a href="../E_corpus_clustering/protocols/E3.2-mapping.protocol.html"><strong>Protocol E.5. Spatial projection and visual assessment</strong></a></li>
+</ul>
+<h2 id="naming-the-regions">E.6 Name the groups, clusters and topics and verify cluster membership</h2>
+<p><strong>Naming.</strong> We used a semi-automated procedure adapted from <a href="https://doi.org/10.1007/s11192-025-05445-5">Murray et al.&nbsp;(2026)</a>. In their <a href="https://arxiv.org/pdf/2511.02601#page=26">comparison across four fields</a>, reviewers matched 78% to 90% of clusters to the correct model-generated name from four alternatives.</p>
+<p>We supplied a large language model with the distinctive terminology and titles of representative publications identified in <a href="#characterise-clusters">E.3</a>. We asked the model to propose names that reflected who made decisions, what they decided and for whom.</p>
+<p>We then examined the publications in each cluster ourselves and revised the names to better reflect the agents, decisions and interests that researchers studied.</p>
+<ul>
+<li><a href="../E_corpus_clustering/protocols/E3.1-topic-labelling.protocol.html"><strong>Protocol E.6.1. Semi-automated naming and manual review</strong></a></li>
+</ul>
+<p><strong>Verification and adjustment.</strong> We reviewed cluster membership through visual inspection, close reading and comparison of citation relationships within and between topics. Where we identified relevant topics that the initial clustering potentially underrepresented, we tested alternative subdivisions.</p>
+<p>We retained both the original algorithmic classification and our manually adjusted classification. The Leiden algorithm produced similarly stable classifications across a range of resolutions encompassing both cluster counts (see <a href="../E_corpus_clustering/protocols/E2-clustering.protocol.html">Protocol E.2</a>).</p>
+<ul>
+<li><a href="../E_corpus_clustering/protocols/E2-clustering.protocol.html#procedure"><strong>Protocol E.6.2. Verification and manual adjustment of clusters</strong></a></li>
+</ul>
+<div class="return-links">
+<p><a href="../index.html#appendix-d">Supplementary materials</a></p>
+</div>
+
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+    tabsets.forEach(function(tabset) {
+      const tabby = new Tabby('#' + tabset.id);
+    });
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+
+
+
+
+</body></html>

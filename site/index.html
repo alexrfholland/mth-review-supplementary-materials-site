@@ -51,6 +51,8 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Our review compares the decisions that researchers attribute to nonhuman agents with those that more-than-human design methods support, override or overlook. The Atlas extends this comparison to 31,399 research works and the policy documents that cite them.</p>
+<p>We consider the Atlas both as a method and as an output. As a method, it serves discovery by focusing attention, generating ideas and supporting innovation. We use it to consult collective more-than-human knowledge and to find ideas we would not otherwise reach. As an output, and more ambitiously, we hope that an extended version can form the first steps of a deliberative arena for better ways of interacting with nonhuman intelligences, participations and knowledges.</p>
+<p>Accordingly, these supplementary materials first describe how we built the Atlas as a method, beginning with two rapid reviews that establish the seeds and schema (Appendices A to C) from which we built the Atlas (Appendices D to G). We then describe its uses (Appendices H and I). These uses aim to show how such an arena could support further exploration, learning and deliberation with nonhuman beings and their political inclusion.</p>
 <h2 id="appendices">Contents</h2>
 <nav aria-labelledby="appendices">
 <div class="chapter-list">
@@ -62,7 +64,7 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="#appendix-b">Appendix C. Agents and decision styles</a><br>
 <span class="chapter-note">This appendix reviews how research describes agents, decisions and decision styles, and defines the schema that the synthesis uses.</span></li>
 <li><a href="#appendix-c">Appendix D. Expansion through snowballing</a><br>
-<span class="chapter-note">This appendix describes how we expanded the two seeds through snowballing, using the Dimensions, OpenAlex and Overton databases. We followed citations to and from the works in both seeds, screened the results for relevance and distinguished policy documents that cite this research from those we selected by hand.</span></li>
+<span class="chapter-note">This appendix describes how we expanded the two seeds through citation searches, screened the scholarly literature, identified policy documents that cite the research and recorded our decisions.</span></li>
 <li><a href="#appendix-d">Appendix E. Network and clustering</a><br>
 <span class="chapter-note">This appendix describes how we linked works through citations and textual similarity, identified clusters of research with the Leiden algorithm and projected the network as the map of the atlas.</span></li>
 <li><a href="#appendix-e">Appendix F. Corpus classification by agent kind and decision style</a><br>
@@ -91,17 +93,16 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <h2 class="chapter" id="appendix-a"><span id="part-i"></span>Appendix A. Inputs</h2>
 <p>This appendix describes the two seeds and the additional sources for the Atlas.</p>
-<p>The review builds the Atlas from two seeds and extends it with two additional sources.</p>
-<ul>
-<li>The Atlas ingests written materials.</li>
-<li>Intangible practices and behaviours are beyond its scope. Other traditions, such as laws and professional accreditation, are also beyond its scope. Later work could take them in.</li>
-<li><strong>First seed: more-than-human design.</strong> Handbooks, readers, anthologies and reviews show how the field presents itself.</li>
-<li><strong>Second seed: agents and their decision styles.</strong> Frameworks, theories, models and cases from primary research establish the forms of agents and the ways in which they decide.</li>
-<li><strong>Additional sources.</strong> The wider design literature in our research group’s library, and policy documents.</li>
-</ul>
+<p>This section introduces the logic behind the inputs to the Atlas. By inputs, we mean an initial framework of agents and decision styles, which we call the schema, and two seeds of works. We produced them through two initial rapid reviews. This method is less established than later stages of building the Atlas, such as expansion through citation snowballing (<a href="#appendix-c">Appendix D</a>), so we explain our reasons for it here.</p>
+<p>We extend inclusive approaches to research synthesis, which consider whose knowledge a review’s procedures leave out (<a href="https://doi.org/10.3102/0034654308326349">Suri and Clarke, 2009</a>; <a href="https://doi.org/10.1080/09518398.2012.691565">Suri, 2013</a>), to nonhuman beings. Empirical evidence now demonstrates that communities of elephants, chimpanzees, orcas and others hold traditional knowledge (<a href="https://doi.org/10.1186/s13002-026-00877-6">Freymann et al., 2026</a>). However, because we can access this knowledge only through what humans write about it, we work with a large volume of literature through bibliometric and computational techniques, which recent advances in machine learning and language models have made far more sophisticated (<a href="https://doi.org/10.1007/s11192-025-05323-0">Rafols, 2025</a>). Research on relational approaches that recognise nonhuman agency describes such techniques as an underutilised but promising direction (<a href="https://doi.org/10.1002/pan3.70400">Gould et al., 2026</a>). Following critical bibliometrics (<a href="https://doi.org/10.1177/16094069261420676">Kahlke et al., 2026</a>; <a href="https://doi.org/10.3390/sci8080181">Kolev, 2026</a>), we recognise that such techniques need a guiding framework if they are to surface more than dominant patterns.</p>
+<p>To supply this framework, we draw on best-fit framework synthesis, developed to handle large bodies of evidence in limited time (<a href="https://doi.org/10.1186/1471-2288-11-29">Carroll et al., 2011</a>, <a href="https://doi.org/10.1186/1471-2288-13-37">2013</a>). The method takes an existing model as a starting framework, codes the evidence against it and adds categories where findings do not fit it. We developed this initial framework through the two rapid reviews. Together they define the schema for the Atlas to map against, with attention to the areas where design holds less knowledge (<a href="#appendix-b">Appendix C</a>). Each review also supplies a seed from which the Atlas grows. The automated parts of the Atlas allowed us to conduct these reviews in stages, observing their effect on the Atlas each time to see whether we needed further sources in the seeds or additional agents and decision styles in the schema.</p>
+<p>This appendix lists the two seeds that build the schema and the additional sources that extend them in the Atlas. The two rapid reviews follow in Appendices <a href="#appendix-b-add">B</a> and <a href="#appendix-b">C</a>.</p>
 <h3 id="seeds">A.1 Seeds</h3>
+<p>The two seeds correspond to the two parts of a possibility space that the review compares. Design, which we understand as a subdiscipline with the explicit objective of including nonhuman beings in human and institutional decision-making structures, covers one region. The larger set comprises the wide array of different and unusual systems, beings and entities that might have goals and preferences, take actions and make selections that empirical evidence could establish as decisions.</p>
+<p>Each seed is a collection of publications that provides a starting point for the review and subsequent expansion of the corpus through citation searches.</p>
+<p>The Atlas draws on written materials. Intangible practices and behaviours remain beyond its scope. Other traditions, such as laws and professional accreditation, could inform future extensions.</p>
 <h4 id="design-seed">Seed 1. More-than-human design</h4>
-<p>This seed is a set of works that captures the current coverage of the field. Handbooks, readers, anthologies and reviews show how the field presents itself. We selected works that describe current methods and speculative proposals for involving nonhuman beings in design decisions.</p>
+<p>This review and its seed define the area that design covers. The seed samples works in which the field describes itself, such as reviews, handbooks and overviews of more-than-human design. We sought to capture the current coverage of the field, including its established methods and most speculative proposals.</p>
 <p>We use these rules to decide which works enter.</p>
 <ul>
 <li><strong>Reviews and handbooks.</strong> We include reviews, handbooks, readers and anthologies in which the field summarises itself.</li>
@@ -140,7 +141,7 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 <h4 id="agency-seed">Seed 2. Agents and their decision styles</h4>
-<p>This seed is a set of works that captures the forms of agents and the ways in which they decide. Frameworks, theories, models and cases from primary research establish these forms.</p>
+<p>This review and its seed sample the universe of agents and decision styles. We treat agents as things that keep some individuality and boundaries in an unpredictable world. Accounts of agency define an agent by its ability to select among possible actions towards a goal (<a href="https://doi.org/10.4324/9780429202131-10">van Hateren, 2022</a>; <a href="https://doi.org/10.1007/s13752-023-00439-z">Okasha, 2024</a>), and many call that selection a decision (<a href="https://doi.org/10.1098/rstb.2019.0750">Lyon et al., 2021</a>; <a href="https://doi.org/10.1098/rstb.2019.0751">Bechtel and Bich, 2021</a>). The review therefore considers agents and their decisions together, with published taxonomies of both as the starting framework.</p>
 <p>We sought variation in living and artificial agents and their decision styles across scales. We gave little-studied agents the same consideration as widely studied agents. We included contested accounts where researchers had tested the claims or could test them empirically.</p>
 <p>We use these rules to decide which cases enter.</p>
 <ul>
@@ -319,16 +320,24 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>We built the set on 13 November 2026 from the results of these searches. We then selected by hand against these rules. This left 504 documents. On 30 November, we graded each document against our definition of a policy document, which left 423.</p>
+<p>On 13 November 2026, we applied the inclusion rules to the search results and the policy documents already in our collection. This left 504 documents.</p>
+<p><span id="policy-grades"></span>We classified the 504 documents into four grades according to the type of document and the institution that issued or commissioned it.</p>
+<ul>
+<li><strong>A</strong> covers policy that a government, intergovernmental organisation or legislature proposed or enacted.</li>
+<li><strong>B</strong> covers assessments and briefings that these institutions issued or commissioned.</li>
+<li><strong>C</strong> covers reports, guidance and plans from NGOs, think tanks, charities, learned societies and firms.</li>
+<li><strong>D</strong> covers documents outside our definition of policy. We retained two by exception.</li>
+</ul>
+<p>We excluded 69 documents outside the definition and 12 others by individual decision, leaving 423.</p>
 <ul>
 <li><a href="#method-a2-policy-participation-protocol">Protocol A.2</a> gives the searches and the selection in full.</li>
 <li><a href="tables/overton-inputs.html">Table A7. Overton inputs</a> records every search, both the earlier ones and the new ones.</li>
-<li><a href="tables/confirmed-policy-documents.html">Table D4. Hand-selected policy documents</a> lists the documents we retained.</li>
+<li><a href="tables/confirmed-policy-documents.html">Table D5. Policy documents on agents and decision styles</a> lists the 423 documents with their grades and grading reasons.</li>
 </ul>
 <h5 id="overton-inputs">Policy documents that cite the Atlas</h5>
 <p>To measure policy uptake, we traced citations from policy documents to research works in the Atlas. We retained English-language documents in the <em>Publication</em> series that cited at least two distinct eligible DOIs, which left 19,472 documents.</p>
 <ul>
-<li><a href="#method-a3-policy-uptake-protocol">Protocol A.3</a> gives the search by DOI set, the checks and the screening rules.</li>
+<li><a href="#method-a3-policy-uptake-protocol">Protocol D.3</a> gives the search by DOI set, the checks and the screening rules.</li>
 <li><a href="#policy-uptake">Protocol G.2</a> explains how we counted the retained documents by cluster.</li>
 </ul>
 <h3 id="appendix-a-protocols">Protocols</h3>
@@ -3246,7 +3255,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Topic check.</strong> A language model (a smaller, cheaper model than the one used for analysis) coded each candidate from its title, publisher and Overton description as on topic, related or off topic.</li>
 <li><strong>Policy check.</strong> The same pass coded the genre. We kept strategies and plans, guidance and standards, commissioned assessments and briefings, and laws, bills and decisions, and set aside research papers, education material and news.</li>
 <li><strong>Author review.</strong> The author read the results as they came in and added or removed individual documents, adding 18 directly. Applied machine-learning monitoring reports and plans from Indigenous relational traditions were first trimmed, then restored and flagged for possible deletion (22 and 34 documents carry the flag). The United Nations Harmony with Nature series stayed out apart from three reports.</li>
-<li><strong>Grading.</strong> On 30 November, a language model proposed a grade for each document based on its type and the institution that issued or commissioned it. The author accepted the grades. <a href="#confirmed-policy">Appendix D</a> explains grades A to D and the two exceptions.</li>
+<li><strong>Grading.</strong> On 30 November, a language model proposed a grade for each of the 504 documents based on its type and the institution that issued or commissioned it. We then reviewed the grades. <a href="#policy-grades">Appendix A</a> explains grades A to D and the two exceptions.</li>
 </ol>
 <h4 id="policy-justification">Justification and precedents</h4>
 <p>Overton describes itself as the world’s largest searchable index of policy documents (<a href="https://www.overton.io/">Overton</a>) and records the citations between policy documents and research (<a href="https://doi.org/10.1162/qss_a_00204">Szomszor and Adie, 2022</a>).</p>
@@ -3255,76 +3264,11 @@ ul.task-list li input[type="checkbox"] {
 <p>The set held 504 documents on 13 November 2026. Of these, 113 came from the targeted searches (107 from Overton and 6 from Dimensions) and 391 were already among the review’s policy records.</p>
 <p>The grading of 30 November removed 69 documents graded as outside the definition and 12 others by individual decision, which left 423.</p>
 <ul>
-<li><a href="tables/confirmed-policy-documents.html">Table D4. Hand-selected policy documents</a> lists the 423 documents with their publishers, grades and grading reasons.</li>
+<li><a href="tables/confirmed-policy-documents.html">Table D5. Policy documents on agents and decision styles</a> lists the 423 documents with their publishers, grades and grading reasons.</li>
 <li><a href="tables/overton-inputs.html">Table A7. Overton inputs</a> lists every query and lookup, with the number of results where available.</li>
 </ul>
 <h4 id="policy-limitations">Limitations</h4>
 <p>The model coding has not had a hand check.</p>
-</details>
-<details class="reading-section method" id="method-a3-policy-uptake-protocol"><summary>Protocol A.3. Policy documents that cite the Atlas</summary>
-<p>To measure policy uptake, we traced citations from policy documents to research works in the Atlas (<a href="https://doi.org/10.1162/qss_a_00204">Szomszor and Adie, 2022</a>).</p>
-<h4 id="uptake-definitions">Definitions</h4>
-<ul>
-<li><strong>Eligible DOI.</strong> A distinct research DOI in the Atlas, outside clusters 41, 43 and 44, which we had marked for removal.</li>
-</ul>
-<h4 id="uptake-procedure">Procedure</h4>
-<ol type="1">
-<li><strong>Searched by DOI set.</strong> <span id="overton-records"></span> On 30 November 2026, we divided the 31,444 distinct research DOIs into six sets. We searched Overton for documents citing any DOI in each set and combined the results by Overton document identifier.</li>
-<li><strong>Screened the documents.</strong> <span id="overton-screen"></span> On 1 December, we retained English-language documents in the <em>Publication</em> series that cited at least two distinct eligible DOIs. We counted each DOI once per document.</li>
-<li><strong>Set further exclusions.</strong> <span id="method-a3-policy-uptake-protocol-policy-exclusions"></span> On 3 December, we removed 726 documents from central banks and financial institutions, 92 reports on European Union research projects (CORDIS) and 31 single academic items such as journal articles.</li>
-</ol>
-<table class="caption-top">
-<caption><span id="table-a7">Table A6. Selection of policy documents for the uptake analysis</span></caption>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Step</th>
-<th style="text-align: right;">Excluded</th>
-<th style="text-align: right;">Remaining</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Combine records by Overton identifier</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">91,231</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Keep the <em>Publication</em> series</td>
-<td style="text-align: right;">15,419</td>
-<td style="text-align: right;">75,812</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Require an English language tag</td>
-<td style="text-align: right;">20,410</td>
-<td style="text-align: right;">55,402</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Remove documents citing no eligible DOI</td>
-<td style="text-align: right;">79</td>
-<td style="text-align: right;">55,323</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Remove documents citing only one eligible DOI</td>
-<td style="text-align: right;">35,851</td>
-<td style="text-align: right;">19,472</td>
-</tr>
-</tbody>
-</table>
-<h4 id="uptake-justification">Justification and precedents</h4>
-<p>The requirement of two eligible DOIs adapts the two-work rule that we used for the citation network.</p>
-<ul>
-<li><a href="#method-e1-1-network-construction-protocol">Protocol E.1.1</a> gives the two-work rule.</li>
-</ul>
-<h4 id="uptake-validation">Validation</h4>
-<p>We checked 3,558 DOIs individually. The set searches returned the same counts for 3,395 DOIs and fewer documents for 163.</p>
-<h4 id="uptake-results">Results</h4>
-<p>The screening left 19,472 documents. The further exclusions of 3 December leave 18,623, including 3,892 think-tank documents that we retained provisionally.</p>
-<ul>
-<li><a href="#policy-uptake">Protocol G.2</a> explains how we counted the 19,472 retained documents by cluster.</li>
-<li><a href="tables/policy.html">Table G3</a> gives the uptake rates. They predate the exclusions of 3 December and use all 19,472 documents.</li>
-</ul>
-<h4 id="uptake-limitations">Limitations</h4>
-<p>The set searches can return fewer citing documents than a search for a single DOI, as they did for 163 of the 3,558 DOIs we checked.</p>
 </details>
 <div class="back-to-contents">
 <a href="#appendices">Contents</a>
@@ -3534,13 +3478,13 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 <p>This collection lets us sample the range of agents as broadly as the literature allows. We treat each taxonomy’s description of a system as an estimate that experiments can revise (<a href="https://doi.org/10.3389/fnsys.2022.768201">Levin, 2022</a>; <a href="https://doi.org/10.1007/s13752-025-00524-5">Levin and Resnik, 2026</a>).</p>
 <ul>
-<li><a href="./C_agents_and_decisions/C1_agents/agents-selection.mini-review.html">Mini-review of agents, selection of taxonomies</a> gives the full compilation, with the taxonomies of each type.</li>
+<li><a href="./C_minireview_agents-decisions/C1_agents/agents-selection.mini-review.html">Mini-review of agents, selection of taxonomies</a> gives the full compilation, with the taxonomies of each type.</li>
 <li>Formal selection of the taxonomies [proposed]</li>
 </ul>
 <h4 id="agents-assessment">C.1.2 Assessment</h4>
 <p>Descriptions of agency are contested and highly diverse. They differ in what counts as agency, in the criteria that define an agent, and in how they bound agents that are nested, overlapping and blurred across levels. We therefore compare the taxonomies. For each one, we record the property by which it arranges agents, the agents it places and the limits its authors state. This comparison supplies seed works from which to grow the corpus. It also marks the contested regions and the disagreements, so that we can consider what they imply for design. The marginal cases stand out as well, and we can examine them more closely.</p>
 <ul>
-<li><a href="./C_agents_and_decisions/C1_agents/agents-assessment.mini-review.html">Mini-review of agents, assessment</a> gives the background, the working groupings and the disputes among the taxonomies.</li>
+<li><a href="./C_minireview_agents-decisions/C1_agents/agents-assessment.mini-review.html">Mini-review of agents, assessment</a> gives the background, the working groupings and the disputes among the taxonomies.</li>
 </ul>
 <h4 id="agents-schema">C.1.3 Schema</h4>
 <p>From these taxonomies we define the agent schema that the synthesis uses. No taxonomy covers the full range, so we combine the units that several taxonomies recognise into eighteen kinds, from abiotic processes to proposed superintelligence. For each kind, we give examples and state how far research supports the claim that agents of that kind act or decide. This sampling of agents allows us to compare more-than-human design with the wider literature.</p>
@@ -3548,12 +3492,12 @@ ul.task-list li input[type="checkbox"] {
 <p>Following established protocols (<a href="https://doi.org/10.1162/coli_a_00502">Ziems et al., 2024</a>; <a href="https://doi.org/10.1002/jrsm.1715">Khraisha et al., 2024</a>), two large language models coded each taxonomy of agents independently against a template that included the definitions. We then verified the coding against the full texts and built the evidence map.</p>
 <ul>
 <li><a href="#method-c1-agent-taxonomy-coding-protocol">Protocol C.1</a> gives the steps of the assessment.</li>
-<li><a href="./C_agents_and_decisions/C1_agents/protocols/templates/agents.coding.instructions.html">Coding instructions</a> gives the instructions that both coders received.</li>
-<li>Coding templates for <a href="C_agents_and_decisions/C1_agents/protocols/templates/agents.coding.scale.yaml">scales</a>, <a href="C_agents_and_decisions/C1_agents/protocols/templates/agents.coding.several-dimensions.yaml">several dimensions</a>, <a href="C_agents_and_decisions/C1_agents/protocols/templates/agents.coding.criterion.yaml">criteria</a> and <a href="C_agents_and_decisions/C1_agents/protocols/templates/agents.coding.classification.yaml">classifications</a></li>
+<li><a href="./C_minireview_agents-decisions/C1_agents/protocols/templates/agents.coding.instructions.html">Coding instructions</a> gives the instructions that both coders received.</li>
+<li>Coding templates for <a href="C_minireview_agents-decisions/C1_agents/protocols/templates/agents.coding.scale.yaml">scales</a>, <a href="C_minireview_agents-decisions/C1_agents/protocols/templates/agents.coding.several-dimensions.yaml">several dimensions</a>, <a href="C_minireview_agents-decisions/C1_agents/protocols/templates/agents.coding.criterion.yaml">criteria</a> and <a href="C_minireview_agents-decisions/C1_agents/protocols/templates/agents.coding.classification.yaml">classifications</a></li>
 </ul>
 <div id="taxonomy-grid" class="quarto-figure quarto-figure-center">
 <figure>
-<p><img src="C_agents_and_decisions/C1_agents/figures/agents.output.taxonomy-grid.jpg" class="img-fluid" alt="How 54 taxonomies classify the 18 kinds of agent."></p>
+<p><img src="C_minireview_agents-decisions/C1_agents/figures/agents.output.taxonomy-grid.jpg" class="img-fluid" alt="How 54 taxonomies classify the 18 kinds of agent."></p>
 <figcaption>Figure C1. Agent kinds by taxonomy.</figcaption>
 </figure>
 </div>
@@ -3738,7 +3682,7 @@ ul.task-list li input[type="checkbox"] {
 </table>
 </div>
 <ul>
-<li><a href="./C_agents_and_decisions/C1_agents/tables/agents-evidence.html" target="_blank">Table C6. Evidence by kind of agent, in its own window</a></li>
+<li><a href="./C_minireview_agents-decisions/C1_agents/tables/agents-evidence.html" target="_blank">Table C6. Evidence by kind of agent, in its own window</a></li>
 </ul>
 <h5 id="kinds-of-agents">Kinds of agents</h5>
 <ul>
@@ -3776,18 +3720,18 @@ ul.task-list li input[type="checkbox"] {
 <li>Decision styles provide a way to characterise and compare that diversity.</li>
 </ol>
 <ul>
-<li><a href="./C_agents_and_decisions/C2_decision_making/decision-making.mini-review.html">Mini-review of decision-making</a> compares accounts of decision-making and gives the definitions and quoted passages that we drew on.</li>
+<li><a href="./C_minireview_agents-decisions/C2_decision_making/decision-making.mini-review.html">Mini-review of decision-making</a> compares accounts of decision-making and gives the definitions and quoted passages that we drew on.</li>
 </ul>
 <h3 id="decision-styles">C.3 Decision styles</h3>
 <h4 id="styles-review">C.3.1 Review</h4>
 <p>We investigate how research describes the ways in which agents decide. Many fields already sort decision-making into types. We collect their main taxonomies by field and record what each one distinguishes. We use an established name for a decision style wherever one exists.</p>
 <ul>
-<li><a href="./C_agents_and_decisions/C3_decision_styles/decision-styles.mini-review.html#style-taxonomies">Mini-review of decision styles, published taxonomies of decision-making</a> gives the review in full.</li>
+<li><a href="./C_minireview_agents-decisions/C3_decision_styles/decision-styles.mini-review.html#style-taxonomies">Mini-review of decision styles, published taxonomies of decision-making</a> gives the review in full.</li>
 </ul>
 <h4 id="styles-assessment">C.3.2 Assessment</h4>
 <p>Fields describe ways of deciding in terms that overlap and sometimes conflict. One case can belong to several families of styles. We therefore record the patterns of overlap that recur and the disagreements that concern the families as a whole.</p>
 <ul>
-<li><a href="./C_agents_and_decisions/C3_decision_styles/decision-styles.mini-review.html#style-disputes">Mini-review of decision styles, where the taxonomies overlap or disagree</a> gives the assessment in full.</li>
+<li><a href="./C_minireview_agents-decisions/C3_decision_styles/decision-styles.mini-review.html#style-disputes">Mini-review of decision styles, where the taxonomies overlap or disagree</a> gives the assessment in full.</li>
 </ul>
 <h4 id="styles-schema">C.3.3 Schema</h4>
 <p>We define a decision style as a recurring way in which an agent, or several together, settle on one course of action among alternatives. We consider it as four components.</p>
@@ -3879,24 +3823,24 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <p>To group the styles, we drew on best-fit framework synthesis (<a href="https://doi.org/10.1186/1471-2288-11-29">Carroll et al., 2011</a>, <a href="https://doi.org/10.1186/1471-2288-13-37">2013</a>). Published classifications gave us a starting vocabulary. We compared the decisions they described to see which distinctions we could carry across fields.</p>
 <ul>
-<li><a href="./C_agents_and_decisions/C3_decision_styles/decision-styles.mini-review.html#grounding">Mini-review of decision styles, sources of the decision-style families</a> gives the research behind each family.</li>
-<li><a href="./C_agents_and_decisions/C3_decision_styles/decision-styles.schema.html">Working schema of decision styles</a> lists the styles, terms and main disagreements in each family and compares their components.</li>
+<li><a href="./C_minireview_agents-decisions/C3_decision_styles/decision-styles.mini-review.html#grounding">Mini-review of decision styles, sources of the decision-style families</a> gives the research behind each family.</li>
+<li><a href="./C_minireview_agents-decisions/C3_decision_styles/decision-styles.schema.html">Working schema of decision styles</a> lists the styles, terms and main disagreements in each family and compares their components.</li>
 <li><a href="#method-c3-decision-style-grouping-protocol">Protocol C.3</a> describes how we grouped styles into families.</li>
 <li><a href="tables/cases-by-family.html">Table C12. Cases by family</a> gives a test and examples for each style, with the overlaps and controversies of each family.</li>
 </ul>
 <h3 id="agents-and-styles">C.4 Agents and decision styles together</h3>
 <p><strong>Kinds and families.</strong> Table C13 shows which of the 11 families we found for each of the 18 kinds of agent. A single case can illustrate several styles. We distinguished two kinds of evidence. A filled mark means that at least one cited case reports an experiment, an observation or a review. An open mark means that the only cases are proposals, contested findings, models or comparisons. A blank cell means that we found no case, and it leaves open whether the agent can decide in that way.</p>
 <ul>
-<li><a href="./C_agents_and_decisions/C4_associations/associations.mini-review.html#agent-family-matrix">Mini-review of associations, Table C13. Evidence for associations between agents and decision styles</a></li>
+<li><a href="./C_minireview_agents-decisions/C4_associations/associations.mini-review.html#agent-family-matrix">Mini-review of associations, Table C13. Evidence for associations between agents and decision styles</a></li>
 <li><a href="tables/earlier-accounts.html">Table C7. Earlier accounts of agents and decision-style families</a></li>
 </ul>
 <p><strong>Hybrid cases.</strong> Table C14 describes decisions that humans make with other species and places. Table C15 describes decisions that involve living bodies and machines.</p>
 <ul>
-<li><a href="./C_agents_and_decisions/C4_associations/associations.mini-review.html#hybrid-cases">Mini-review of associations, hybrid cases</a> gives both tables.</li>
+<li><a href="./C_minireview_agents-decisions/C4_associations/associations.mini-review.html#hybrid-cases">Mini-review of associations, hybrid cases</a> gives both tables.</li>
 </ul>
 <p><strong>Scale of goals.</strong> Agents can pursue different goals through the same decision style. For each pairing of agent kind and decision style, we ask how far the goal extends in space, how far it reaches into the future and what the agent needs to represent about that future. The scales adapt the cognitive light cone of <a href="https://doi.org/10.3389/fnsys.2022.768201">Levin (2022)</a>, which characterises an agent by the spatial and temporal extent of the goals it can pursue.</p>
 <ul>
-<li><a href="./C_agents_and_decisions/C2_decision_making/decision-making.mini-review.html#comparing-goals">Mini-review of decision-making, Figure C2. Time horizon and complexity of goals</a> accompanies the definitions of spatial reach, time horizon and complexity.</li>
+<li><a href="./C_minireview_agents-decisions/C2_decision_making/decision-making.mini-review.html#comparing-goals">Mini-review of decision-making, Figure C2. Time horizon and complexity of goals</a> accompanies the definitions of spatial reach, time horizon and complexity.</li>
 </ul>
 <p><strong>Decisions in the two seeds.</strong> We grouped examples from both seeds by family of decision styles.</p>
 <ul>
@@ -3911,13 +3855,13 @@ ul.task-list li input[type="checkbox"] {
 <p>Our procedure combined a check of quoted wording with a separate reading of disagreements. A third reader compared the records against the source. For example, both coders counted single-celled organisms in Lewis-Martin’s account. Only one recorded the condition in footnote 4. The final record retains that condition.</p>
 <p>We kept the two readings, comparison and final judgement where available. Each final record separately identifies the status of author verification.</p>
 <ul>
-<li><a href="./C_agents_and_decisions/C1_agents/agents.schema.html#kinds-of-agents">Agent schema</a></li>
+<li><a href="./C_minireview_agents-decisions/C1_agents/agents.schema.html#kinds-of-agents">Agent schema</a></li>
 <li><a href="#coding-prompt">Coding instructions and four templates</a></li>
-<li><a href="./C_agents_and_decisions/C1_agents/agents.schema.html#taxonomy-grid">Figure C1</a> shows the judgements available on 1 December.</li>
+<li><a href="./C_minireview_agents-decisions/C1_agents/agents.schema.html#taxonomy-grid">Figure C1</a> shows the judgements available on 1 December.</li>
 </ul>
 <h4 id="prompt-download">Coding prompt</h4>
 <ul>
-<li><a href="./C_agents_and_decisions/C1_agents/protocols/templates/agents.coding.prompt.md" download="">Download the complete coding prompt</a> (Markdown)</li>
+<li><a href="./C_minireview_agents-decisions/C1_agents/protocols/templates/agents.coding.prompt.md" download="">Download the complete coding prompt</a> (Markdown)</li>
 </ul>
 <details id="coding-prompt">
 <summary>
@@ -4169,88 +4113,128 @@ Return the record as Markdown, with the name of the taxonomy and the source as t
 <p>We drew on best-fit framework synthesis (<a href="https://doi.org/10.1186/1471-2288-11-29">Carroll et al., 2011</a>, <a href="https://doi.org/10.1186/1471-2288-13-37">2013</a>). Published classifications gave us a starting vocabulary. We compared the decisions they described to see which distinctions we could carry across fields. The practical question was whether the distinction changed how a researcher could recognise a decision or how a designer could support it.</p>
 <p>For example, bacteria can respond to the concentration of a signal (<a href="https://doi.org/10.1146/annurev.cellbio.21.012704.131001">Waters and Bassler, 2005</a>). A honeybee swarm can respond to the number of scouts at a site (<a href="https://doi.org/10.1515/9781400835959">Seeley, 2010</a>). In each case the question is whether commitment depends on reaching a threshold. That common test connects the cases to <em>quorum</em>. We placed quorum in <em>pooling among many</em>, within <em>interaction</em>. The three groups and eleven families are our provisional arrangement. The tests indicate what evidence could challenge a classification.</p>
 <ul>
-<li><a href="./C_agents_and_decisions/C3_decision_styles/decision-styles.mini-review.html">Classification and disagreements</a></li>
-<li><a href="./C_agents_and_decisions/C3_decision_styles/decision-styles.mini-review.html#components">Components of a style</a></li>
+<li><a href="./C_minireview_agents-decisions/C3_decision_styles/decision-styles.mini-review.html">Classification and disagreements</a></li>
+<li><a href="./C_minireview_agents-decisions/C3_decision_styles/decision-styles.mini-review.html#components">Components of a style</a></li>
 <li><a href="#method-search-formulations-protocol">Search formulations</a> describe the later use of styles for retrieval.</li>
 </ul>
 <h4 id="compare-style-terms">1. Compare the distinctions in use</h4>
 <p>Record what each classification distinguishes. Retain the field’s term for a style wherever possible. Compare the decision that each term describes, since different fields can use the same term for different processes.</p>
 <ul>
-<li><a href="./C_agents_and_decisions/C3_decision_styles/decision-styles.mini-review.html#table-b8">Table C8</a> compares published classifications of decision-making.</li>
+<li><a href="./C_minireview_agents-decisions/C3_decision_styles/decision-styles.mini-review.html#table-b8">Table C8</a> compares published classifications of decision-making.</li>
 </ul>
 <h4 id="describe-decision">2. Describe the decision</h4>
 <p>Identify who decides, the functions the agent uses, how the parties interact and which alternatives they can select or create. Record a test for recognising the style. For example, in a quorum, members commit once enough of them signal or gather. The test asks whether varying the number of signallers reveals a threshold for commitment.</p>
 <ul>
-<li><a href="./C_agents_and_decisions/C3_decision_styles/decision-styles.schema.html#aspects-of-a-decision-style">Table C9</a> lists aspects of identity, interactions and the available options. <a href="./C_agents_and_decisions/C2_decision_making/decision-making.mini-review.html#agent-functions">Agent functions</a> describes the capacities involved.</li>
+<li><a href="./C_minireview_agents-decisions/C3_decision_styles/decision-styles.schema.html#aspects-of-a-decision-style">Table C9</a> lists aspects of identity, interactions and the available options. <a href="./C_minireview_agents-decisions/C2_decision_making/decision-making.mini-review.html#agent-functions">Agent functions</a> describes the capacities involved.</li>
 <li><a href="tables/cases-by-family.html?family=Pooling+among+many">Table C12</a> gives the cases and sources for quorum and other forms of pooling.</li>
 </ul>
 <h4 id="group-decision-styles">3. Group styles by what settles the choice</h4>
 <p>We grouped 59 styles into 11 families. We distinguished three groups of families. In <em>assessment</em>, an agent assesses the options it registers. In <em>variation</em>, agents try, encounter or create alternatives. In <em>interaction</em>, several agents settle the choice between them. A single case can illustrate more than one style.</p>
 <ul>
-<li><a href="./C_agents_and_decisions/C3_decision_styles/decision-styles.schema.html#families-of-decision-styles">Table C10</a> lists the families and styles.</li>
-<li><a href="./C_agents_and_decisions/C3_decision_styles/decision-styles.schema.html#composition-of-each-family">Table C11</a> compares their components.</li>
-<li><a href="./C_agents_and_decisions/C3_decision_styles/decision-styles.mini-review.html#table-b21">Table C21</a> distinguishes the published accounts from our decisions about grouping them.</li>
+<li><a href="./C_minireview_agents-decisions/C3_decision_styles/decision-styles.schema.html#families-of-decision-styles">Table C10</a> lists the families and styles.</li>
+<li><a href="./C_minireview_agents-decisions/C3_decision_styles/decision-styles.schema.html#composition-of-each-family">Table C11</a> compares their components.</li>
+<li><a href="./C_minireview_agents-decisions/C3_decision_styles/decision-styles.mini-review.html#table-b21">Table C21</a> distinguishes the published accounts from our decisions about grouping them.</li>
 </ul>
 </details>
 <div class="back-to-contents">
 <a href="#appendices">Contents</a>
 </div>
 <h2 class="chapter" id="appendix-c"><span id="part-ii"></span>Appendix D. Expansion through snowballing</h2>
-<p>This appendix describes how we expanded the two seeds through snowballing, using the Dimensions, OpenAlex and Overton databases. We followed citations to and from the works in both seeds, screened the results for relevance and distinguished policy documents that cite this research from those we selected by hand.</p>
-<p>We built a corpus that would let us compare how researchers describe nonhuman decision-making with the decisions that design methods accommodate. Starting from both literatures allowed each to contribute works in its own vocabulary (<a href="https://doi.org/10.1007/s11192-025-05323-0">Ràfols, 2025</a>). We kept the routes by which each work entered the corpus separate from the evidence we later used to group works.</p>
+<p>This appendix describes how we expanded the two seeds through citation searches, screened the scholarly literature, identified policy documents that cite the research and recorded our decisions.</p>
+<p>Our mini-reviews of more-than-human design and of agents and their decision styles (<a href="#appendix-b-add">Appendix B</a> and <a href="#appendix-b">Appendix C</a>) established a working schema of agents and decision styles.</p>
+<p>To examine how human attention to these agents and decision styles varies across the wider research landscape, we combined a purposeful sampling strategy that prioritised variation across research traditions (<a href="https://doi.org/10.3316/QRJ1102063">Suri, 2011</a>, <a href="https://doi.org/10.1002/pan3.70312">Gallagher et al., 2026</a>) with quantitative bibliometric techniques.</p>
+<p>To do this, we expanded the two seeds described in <a href="#seeds">Appendix A</a> through citation snowballing. This technique allows us to identify related research across disciplines that use different terminology to describe similar phenomena. <a href="https://doi.org/10.1371/journal.pone.0223994">Chen and Song (2019)</a> demonstrated that citation expansion can identify areas of research that keyword searches overlook.</p>
+<p>We also extended our snowballing to policy documents that cite the research publications, using Dimensions and Overton. We used these citations as a proxy measure of research impact on policy.</p>
 <table class="caption-top">
-<caption><span id="table-c3">Table D3. Sources of metadata for the corpus and the Atlas</span></caption>
+<caption><span id="table-d-steps">Table D1. Steps in expanding and documenting the corpus</span></caption>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">What we do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>D.1 Expand the scholarly literature through citations</strong></td>
+<td style="text-align: left;">Follow references and citations from both seeds to identify related research across disciplines.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>D.2 Screen the scholarly literature</strong></td>
+<td style="text-align: left;">Assess the relevance of retrieved publications using citation relationships and semantic similarity.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>D.3 Expand the policy literature through citations</strong></td>
+<td style="text-align: left;">Identify policy documents that cite research publications and retrieve their own citation counts.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>D.4 Record and trace decisions</strong></td>
+<td style="text-align: left;">Document how publications entered the corpus and preserve the history of selection and classification decisions.</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top">
+<caption><span id="table-c3">Table D2. Databases used for expansion and metadata collection</span></caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Database</th>
+<th style="text-align: left;">Data collected</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://doi.org/10.3389/frma.2018.00023">Dimensions</a></td>
+<td style="text-align: left;">Bibliographic records, abstracts, references, citing publications, citation counts, Field Citation Ratios, Altmetric scores and Fields of Research codes</td>
+<td style="text-align: left;">Expand the scholarly literature and describe its disciplinary composition.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://help.openalex.org/data/works/attributes/">OpenAlex</a></td>
+<td style="text-align: left;">Publication identifiers, abstracts, primary topics, fields and subfields</td>
+<td style="text-align: left;">Supplement missing abstracts and describe the subject matter of publications.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://doi.org/10.1162/qss_a_00204">Overton</a></td>
+<td style="text-align: left;">Policy documents, bibliographic records, references to research, citation counts and document summaries</td>
+<td style="text-align: left;">Identify policy documents citing the research literature and examine its uptake in policy.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="citation-snowballing">D.1 Expand the scholarly literature through citations</h3>
+<p>We used backward and forward citation snowballing (<a href="https://doi.org/10.1145/2601248.2601268">Wohlin, 2014</a>).</p>
+<p><strong>Backward snowballing.</strong> We retrieved up to 100 publications that each starting publication cited, ranked by citation count.</p>
+<p><strong>Forward snowballing.</strong> We retrieved up to 200 publications that cited each starting publication. We combined the 50 highest-ranking publications under each of four measures.</p>
+<ul>
+<li>Total citation count.</li>
+<li>Field Citation Ratio.</li>
+<li>Altmetric attention score.</li>
+<li>Recency of publication.</li>
+</ul>
+<p>Citation snowballing can reinforce the prominence of established research traditions. We sought to mitigate this bias by expanding from two independently assembled seeds and including publications with different forms of visibility. The recency measure allowed us to include publications that had little time to accumulate citations.</p>
+<p>Following the reporting recommendations of <a href="https://doi.org/10.1136/bmj-2023-078384">Hirt et al. (2024)</a>, we recorded the starting publications, search directions, databases, dates, limits and overlaps between searches.</p>
+<ul>
+<li><a href="#method-d1-citation-snowballing-protocol"><strong>Protocol D.1. Citation snowballing</strong></a></li>
+</ul>
+<h3 id="relevance-screening">D.2 Screen the scholarly literature</h3>
+<p>A publication may cite a starting publication for reasons peripheral to our research question. We therefore assessed the relevance of publications retrieved through snowballing using citation relationships and semantic similarity. Previous studies have combined these measures to screen publications for literature reviews (<a href="https://ceur-ws.org/Vol-2080/paper3.pdf">Sarol, Liu and Schneider, 2018</a>).</p>
+<p>We excluded 2,194 publications, leaving 31,493 research publications.</p>
+<ul>
+<li><a href="#method-d2-relevance-screening-protocol"><strong>Protocol D.2. Relevance screening</strong></a></li>
+</ul>
+<details>
+<summary>
+<strong>Search and screening records</strong>
+</summary>
+<table class="caption-top">
+<caption><span id="table-c1">Table D3. From the citation search to the research corpus</span></caption>
 <colgroup>
 <col style="width: 33%">
 <col style="width: 33%">
 <col style="width: 33%">
 </colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Source</th>
-<th style="text-align: left;">Metadata</th>
-<th style="text-align: left;">Use in the review</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Dimensions</td>
-<td style="text-align: left;">Publication records, references, citing works and Fields of Research codes</td>
-<td style="text-align: left;">We matched seed works, followed citations in both directions and compared the disciplines of citing and cited works.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Our research group’s Zotero library</td>
-<td style="text-align: left;">Bibliographic records and identifiers for design works</td>
-<td style="text-align: left;">We found additional design references and matched them against the results of the citation search.</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">OpenAlex</td>
-<td style="text-align: left;">Primary topic, field, subfield and abstract</td>
-<td style="text-align: left;">We described clusters by subject and retrieved some missing abstracts for classification.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Web of Science</td>
-<td style="text-align: left;">Journal subject categories from Journal Citation Reports</td>
-<td style="text-align: left;">We matched journals by ISSN and compared the disciplines cited by each cluster.</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Overton</td>
-<td style="text-align: left;">Policy document records, references to research and citations received by policy documents</td>
-<td style="text-align: left;">We counted policy documents citing each cluster and weighted their links to research by one plus the citing document’s citation count.</td>
-</tr>
-</tbody>
-</table>
-<h3 id="citation-snowballing">D.1 Extend the seeds through citations</h3>
-<p>We followed citations from the design and agency seeds and added works from the Deep Design Lab’s Zotero library.</p>
-<ul>
-<li><a href="#seeds">Selection criteria for the two seeds</a> gives the starting works.</li>
-<li><a href="#method-a1-zotero-search-protocol">Protocol A.1</a> gives the Zotero searches that supplied the additional design works.</li>
-<li><a href="#method-d1-citation-snowballing-protocol">Protocol D.1</a> describes how we selected references and citing works and combined the results.</li>
-</ul>
-<h3 id="relevance-screening">D.2 Screen the retrieved works</h3>
-<p>A citation alone tells us little about why two works connect. For works found only through citations, we looked for further links to the wider corpus or shared subject matter with other starting works.</p>
-<table class="caption-top">
-<caption><span id="table-c1">Table D1. From the citation search to the research corpus</span></caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Step</th>
@@ -4260,7 +4244,7 @@ Return the record as Markdown, with the name of the taxonomy and the source as t
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Combine the starting works and results of the Dimensions searches</td>
+<td style="text-align: left;">Combine the starting publications and results of the Dimensions searches</td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;">33,173</td>
 </tr>
@@ -4270,46 +4254,46 @@ Return the record as Markdown, with the name of the taxonomy and the source as t
 <td style="text-align: right;">33,160</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Merge two identifiers for the same work</td>
+<td style="text-align: left;">Merge two identifiers for the same publication</td>
 <td style="text-align: right;">−1</td>
 <td style="text-align: right;">33,159</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Add design works found only through Zotero</td>
+<td style="text-align: left;">Add design publications found only through Zotero</td>
 <td style="text-align: right;">+528</td>
 <td style="text-align: right;">33,687</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Exclude works that met both screening conditions</td>
+<td style="text-align: left;">Exclude publications that met both screening conditions</td>
 <td style="text-align: right;">−2,194</td>
 <td style="text-align: right;"><strong>31,493</strong></td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li><a href="#method-d2-relevance-screening-protocol">Protocol D.2</a> explains which works we screened and when we excluded a work.</li>
-<li><a href="#table-c1">Table D1</a> traces the number of works from the search to the network.</li>
-<li><a href="#table-c2">Table D2</a> compares the exclusions under nine screening rules.</li>
+<li><a href="#table-c2">Table D4. Publications excluded under alternative thresholds</a></li>
 </ul>
-<h3 id="corpus-records">D.3 Link the research records to the network</h3>
-<p>We used a work identifier to link each publication’s bibliographic record to its citations, cluster and classification. One work can have several routes into the corpus. For example, a work found both in Zotero and through a citation search retains both routes and counts once in the corpus.</p>
-<p>The network connected 31,493 research works through citations and text. A further 307,618 outside works, including documents indexed by Overton, linked research works in the network. We assigned clusters to the research works.</p>
+</details>
+<h3 id="policy-selection">D.3 Expand the policy literature through citations</h3>
+<p>We used forward citation snowballing in Overton to identify policy documents that cite research publications in the Atlas. Overton records relationships between scholarly publications and policy documents, allowing researchers to examine the visibility of research in policy (<a href="https://doi.org/10.1162/qss_a_00204">Szomszor and Adie, 2022</a>).</p>
+<p>We also retrieved the number of citations each policy document received from other policy documents.</p>
 <ul>
-<li><a href="#method-d3-activity-logging-protocol">Protocol D.3</a> describes how we traced works to their sources and recorded changes to our judgements.</li>
-<li><a href="#method-e1-1-network-construction-protocol">Protocol E.1.1</a> explains how research works entered the network.</li>
+<li><a href="#method-a3-policy-uptake-protocol"><strong>Protocol D.3. Policy citation snowballing and screening</strong></a></li>
 </ul>
-<h3 id="policy-selection">D.4 Select the policy documents</h3>
-<p><span id="policy-exclusions"></span>On 3 December, we set further exclusions for the 19,472 policy documents in <a href="#table-a7">Table A6</a>. They remove 726 documents from central banks and financial institutions, 92 reports on European Union research projects (CORDIS) and 31 single academic items such as journal articles. This leaves 18,623, including 3,892 think-tank documents that we retained provisionally. The uptake rates in <a href="tables/policy.html">Table G3</a> predate these exclusions and use all 19,472 documents.</p>
-<p><span id="confirmed-policy"></span>We selected a separate set of policy documents by hand. Targeted searches in Overton and Dimensions, documents already on the map and our own choices gave 504 documents on 13 November. On 30 November, we assessed whether an institution had issued or commissioned each document and whether it carried a policy consequence. A language model proposed grades based on the document type and the institution. The author accepted the grades.</p>
+<details>
+<summary>
+<strong>Policy selection records</strong>
+</summary>
 <ul>
-<li><strong>A</strong> covers policy that a government, intergovernmental organisation or legislature proposed or enacted.</li>
-<li><strong>B</strong> covers assessments and briefings that these institutions issued or commissioned.</li>
-<li><strong>C</strong> covers reports, guidance and plans from NGOs, think tanks, charities, learned societies and firms.</li>
-<li><strong>D</strong> covers documents outside our definition of policy. We retained two by exception.</li>
+<li><a href="#table-a7">Table A6. Selection of policy documents for the uptake analysis</a></li>
+<li><span id="policy-exclusions"></span><a href="#uptake-results">Further exclusions and the documents used to calculate uptake</a></li>
+<li><span id="confirmed-policy"></span><a href="tables/confirmed-policy-documents.html">Table D5. Policy documents on agents and decision styles</a> lists the 423 documents we selected separately using the criteria in <a href="#policy-grades">Appendix A</a>.</li>
 </ul>
-<p>We excluded 69 documents outside the definition and 12 others by individual decision, leaving 423.</p>
+</details>
+<h3 id="corpus-records">D.4 Record and trace decisions</h3>
+<p>We maintained a decision log to document how we assembled, classified and analysed the corpus. We recorded how we retrieved each publication, the procedures we applied to it and the outcomes of those procedures. When we revised a judgement, we retained the earlier decision and recorded what changed, who made the change and why.</p>
 <ul>
-<li><a href="tables/confirmed-policy-documents.html">Table D4. Hand-selected policy documents</a> lists the 423 documents with their publishers, grades and grading reasons.</li>
+<li><a href="#method-d3-activity-logging-protocol"><strong>Protocol D.4. Activity logging and decision tracing</strong></a></li>
 </ul>
 <h3 id="appendix-c-protocols">Protocols</h3>
 <details class="reading-section method" id="method-d1-citation-snowballing-protocol"><summary>Protocol D.1. Citation snowballing</summary>
@@ -4344,8 +4328,8 @@ Return the record as Markdown, with the name of the taxonomy and the source as t
 <p>The search depends on the references and citation links that <a href="https://doi.org/10.3389/frma.2018.00023">Dimensions</a> records. Missing or misattributed references affect the works we can reach. The caps give priority to highly cited and otherwise visible works. One generation covers only the immediate citation neighbourhood of the seeds.</p>
 <ul>
 <li><a href="tables/zotero-additional-design-inputs.html">Table A3</a> lists the design library works.</li>
-<li><a href="#table-c1">Table D1</a> gives the counts at each stage.</li>
-<li><a href="#table-c3">Table D3</a> lists the sources of metadata.</li>
+<li><a href="#table-c1">Table D3</a> gives the counts at each stage.</li>
+<li><a href="#table-c3">Table D2</a> lists the sources of metadata.</li>
 <li><a href="#method-d2-relevance-screening-protocol">Protocol D.2</a> gives the screening rule.</li>
 </ul>
 </details>
@@ -4374,10 +4358,10 @@ Return the record as Markdown, with the name of the taxonomy and the source as t
 <h4 id="validation">Validation</h4>
 <p>We compared nine combinations of thresholds. Each cell gives the number of exclusions. The middle setting removed 2,194 works and left <strong>31,493 works</strong>.</p>
 <ul>
-<li><a href="#table-c2">Table D2</a> compares the nine screening rules.</li>
+<li><a href="#table-c2">Table D4</a> compares the nine screening rules.</li>
 </ul>
 <table class="caption-top">
-<caption><span id="table-c2">Table D2. Works excluded under alternative thresholds</span></caption>
+<caption><span id="table-c2">Table D4. Publications excluded under alternative thresholds</span></caption>
 <colgroup>
 <col style="width: 25%">
 <col style="width: 25%">
@@ -4423,7 +4407,72 @@ Return the record as Markdown, with the name of the taxonomy and the source as t
 <li><a href="#method-e1-1-network-construction-protocol">Protocol E.1.1</a> explains how we connected retained works.</li>
 </ul>
 </details>
-<details class="reading-section method" id="method-d3-activity-logging-protocol"><summary>Protocol D.3. Activity logging and decision tracing</summary>
+<details class="reading-section method" id="method-a3-policy-uptake-protocol"><summary>Protocol D.3. Policy citation snowballing and screening</summary>
+<p>To measure policy uptake, we traced citations from policy documents to research works in the Atlas (<a href="https://doi.org/10.1162/qss_a_00204">Szomszor and Adie, 2022</a>).</p>
+<h4 id="uptake-definitions">Definitions</h4>
+<ul>
+<li><strong>Eligible DOI.</strong> A distinct research DOI in the Atlas, outside clusters 41, 43 and 44, which we had marked for removal.</li>
+</ul>
+<h4 id="uptake-procedure">Procedure</h4>
+<ol type="1">
+<li><strong>Searched by DOI set.</strong> <span id="overton-records"></span> On 30 November 2026, we divided the 31,444 distinct research DOIs into six sets. We searched Overton for documents citing any DOI in each set and combined the results by Overton document identifier.</li>
+<li><strong>Screened the documents.</strong> <span id="overton-screen"></span> On 1 December, we retained English-language documents in the <em>Publication</em> series that cited at least two distinct eligible DOIs. We counted each DOI once per document.</li>
+<li><strong>Set further exclusions.</strong> <span id="method-a3-policy-uptake-protocol-policy-exclusions"></span> On 3 December, we removed 726 documents from central banks and financial institutions, 92 reports on European Union research projects (CORDIS) and 31 single academic items such as journal articles.</li>
+</ol>
+<table class="caption-top">
+<caption><span id="table-a7">Table A6. Selection of policy documents for the uptake analysis</span></caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: right;">Excluded</th>
+<th style="text-align: right;">Remaining</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Combine records by Overton identifier</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">91,231</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Keep the <em>Publication</em> series</td>
+<td style="text-align: right;">15,419</td>
+<td style="text-align: right;">75,812</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Require an English language tag</td>
+<td style="text-align: right;">20,410</td>
+<td style="text-align: right;">55,402</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Remove documents citing no eligible DOI</td>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">55,323</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Remove documents citing only one eligible DOI</td>
+<td style="text-align: right;">35,851</td>
+<td style="text-align: right;">19,472</td>
+</tr>
+</tbody>
+</table>
+<h4 id="uptake-justification">Justification and precedents</h4>
+<p>The requirement of two eligible DOIs adapts the two-work rule that we used for the citation network.</p>
+<ul>
+<li><a href="#method-e1-1-network-construction-protocol">Protocol E.1.1</a> gives the two-work rule.</li>
+</ul>
+<h4 id="uptake-validation">Validation</h4>
+<p>We checked 3,558 DOIs individually. The set searches returned the same counts for 3,395 DOIs and fewer documents for 163.</p>
+<h4 id="uptake-results">Results</h4>
+<p>The screening left 19,472 documents. The further exclusions of 3 December leave 18,623, including 3,892 think-tank documents that we retained provisionally.</p>
+<ul>
+<li><a href="#policy-uptake">Protocol G.2</a> explains how we counted the 19,472 retained documents by cluster.</li>
+<li><a href="tables/policy.html">Table G3</a> gives the uptake rates. They predate the exclusions of 3 December and use all 19,472 documents.</li>
+</ul>
+<h4 id="uptake-limitations">Limitations</h4>
+<p>The set searches can return fewer citing documents than a search for a single DOI, as they did for 163 of the 3,558 DOIs we checked.</p>
+</details>
+<details class="reading-section method" id="method-d3-activity-logging-protocol"><summary>Protocol D.4. Activity logging and decision tracing</summary>
 <p>A work could enter the review through several routes. We kept each route under the same work identifier so that we could trace how we found the work and count it once.</p>
 <h4 id="method-d3-activity-logging-protocol-definitions">Definitions</h4>
 <ul>
@@ -4445,7 +4494,7 @@ Return the record as Markdown, with the name of the taxonomy and the source as t
 <p><strong>A revised judgement.</strong> On 16 December 2026, all three model runs rated the time horizon of <em>voting and averaging</em> in families and social groups as <em>short</em>. The ratings concerned the group’s next movement. On 17 December, the author changed the rating to <em>middle</em> because group members can draw on knowledge accumulated over their lifetimes when choosing a route.</p>
 <ul>
 <li><a href="tables/seed-works.html">Table A8</a> lists the starting works and their membership at each stage.</li>
-<li><a href="#table-c1">Table D1</a> gives the number of works at each stage of corpus construction.</li>
+<li><a href="#table-c1">Table D3</a> gives the number of works at each stage of corpus construction.</li>
 <li><a href="#method-g3-2-goal-scales-protocol">Protocol G.3.2</a> describes how we rated the time horizon of goals.</li>
 </ul>
 </details>
@@ -4454,81 +4503,141 @@ Return the record as Markdown, with the name of the taxonomy and the source as t
 </div>
 <h2 class="chapter" id="appendix-d">Appendix E. Network and clustering</h2>
 <p>This appendix describes how we linked works through citations and textual similarity, identified clusters of research with the Leiden algorithm and projected the network as the map of the atlas.</p>
-<p>We mapped how research on human and nonhuman decision-making connects across fields. We used the structure of the literature to guide closer reading, following <a href="https://aisel.aisnet.org/sim/vol22/iss3/4/">Walsh and Renaud (2017)</a>. We moved between critical reading and bibliometric analysis as <a href="https://doi.org/10.1177/16094069261420676">Kahlke et al. (2026)</a> recommend. Reading the works helped us decide which distinctions to preserve when several partitions of the network proved equally consistent.</p>
-<h3 id="network-construction">E.1 Construct the network</h3>
-<p>We started with the 31,493 works retained after screening. We distinguished the works we wanted to classify from outside works that connected them through citations. An outside work could cite two corpus works, receive citations from both or lie on a citation path between them.</p>
-<p>We gave citation links the greater share of the weight because our question concerns how literatures relate through their use of one another’s work. Text similarity helped us place works with few recorded citations. We normalised each relationship separately before combining them.</p>
-<ul>
-<li><a href="#appendix-c">Appendix D</a> explains how the works entered the corpus.</li>
-<li><a href="#method-e1-1-network-construction-protocol">Protocol E.1.1</a> gives the rules for connecting works and weighting links.</li>
-<li><a href="#method-e1-2-embeddings-protocol">Protocol E.1.2</a> describes how we represented titles and abstracts.</li>
-</ul>
-<h3 id="groups-clusters-and-topics">E.2 Identify groups, clusters and topics</h3>
-<p>Broad groups locate fields of research. We compared the literature at the level of clusters and used topics to distinguish lines of research within them. We compared partitions across resolutions and random starts before examining the terms, titles and citation links within the initial clusters.</p>
-<p>We reviewed subdivisions that brought several subjects together. The resulting clusters serve as units of comparison for research and policy attention. The final display omits three clusters and preserves the numbers of the others.</p>
+<p>To analyse a large and heterogeneous collection of publications, we first established quantitative relationships between them. We then constructed a network from these relationships to identify, map and compare areas of research.</p>
 <table class="caption-top">
-<caption><span id="table-d1">Table E1. Research works and their groupings at each stage</span></caption>
+<caption><span id="table-e-steps">Table E1. Steps in constructing and analysing the Atlas</span></caption>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Stage</th>
-<th style="text-align: right;">Works</th>
-<th style="text-align: right;">Groups</th>
-<th style="text-align: right;">Clusters</th>
-<th style="text-align: right;">Topics</th>
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">What we do</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Initial partition</td>
-<td style="text-align: right;">31,493</td>
-<td style="text-align: right;">17</td>
-<td style="text-align: right;">44</td>
-<td style="text-align: right;">192</td>
+<td style="text-align: left;"><strong>E.1 Construct the network</strong></td>
+<td style="text-align: left;">Establish numeric relationships between publications through extended direct citation and semantic similarity.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">After reviewing subdivisions</td>
-<td style="text-align: right;">31,493</td>
-<td style="text-align: right;">17</td>
-<td style="text-align: right;">64</td>
-<td style="text-align: right;">181</td>
+<td style="text-align: left;"><strong>E.2 Identify groups, clusters and topics</strong></td>
+<td style="text-align: left;">Identify concentrations of related publications at three levels of resolution.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">After omitting three clusters from the display</td>
-<td style="text-align: right;">31,399</td>
-<td style="text-align: right;">17</td>
-<td style="text-align: right;">61</td>
-<td style="text-align: right;">177</td>
+<td style="text-align: left;"><strong>E.3 Characterise clusters and identify publications for closer examination</strong></td>
+<td style="text-align: left;">Identify distinctive terminology and publications representative of each cluster.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>E.4 Assess relationships between clusters</strong></td>
+<td style="text-align: left;">Examine disciplinary distance, diffusion, citation exchange and knowledge paths.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>E.5 Project the network onto a map and conduct an initial visual assessment</strong></td>
+<td style="text-align: left;">Examine the spatial distribution of publications, the boundaries between clusters and their relative positions.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>E.6 Name the groups, clusters and topics and verify cluster membership</strong></td>
+<td style="text-align: left;">Interpret and name the regions of the map and manually adjust cluster membership where the evidence supports revision.</td>
 </tr>
 </tbody>
 </table>
-<p>We retained the original cluster numbers. The three omitted clusters contained 94 works on robotic guide dogs (41), Balinese irrigation systems (43) and distinctions, systems, relationships and perspectives theory (44).</p>
+<h3 id="network-construction">E.1 Construct the network</h3>
+<p>We defined numeric relationships between publications through extended direct citation and semantic similarity.</p>
+<p><strong>Extended direct citation.</strong> Direct citation connects two publications when one cites the other. Extended direct citation also connects two publications through a third publication outside the corpus that cites both, is cited by both, or cites one and is cited by the other. Bibliometric studies report that this technique performs well in clustering large collections of publications across different fields (<a href="https://doi.org/10.1162/qss_a_00027">Ahlgren et al., 2020</a>, <a href="https://doi.org/10.1162/qss_a_00035">Waltman et al., 2020</a>).</p>
+<p><strong>Semantic similarity.</strong> We also established relationships between publications on the basis of their content. We compared their titles and abstracts using text embeddings, adjusting for differences in document type to reduce the influence of writing conventions on our assessment of subject matter (<a href="https://doi.org/10.18653/v1/2025.emnlp-main.1634">Fan et al., 2025</a>).</p>
 <ul>
-<li><a href="#method-e2-clustering-protocol">Protocol E.2</a> explains how we selected the three levels and measured recurrence.</li>
-<li><a href="#table-d1">Table E1</a> traces the changes from the initial partition to the visible Atlas.</li>
-<li><a href="#table-d3">Table E3</a> shows which initial clusters recurred across four starts.</li>
+<li><a href="#method-e1-2-embeddings-protocol"><strong>Protocol E.1.2. Semantic similarity and embeddings</strong></a></li>
 </ul>
-<h3 id="naming-the-regions">E.3 Name the regions and position the works</h3>
-<p>We compared the terms distinctive of each region with the works most central to it by vocabulary and by citation. We named each region for the agents, decisions and interests that its researchers studied.</p>
-<p>We centred the <a href="https://more-than-human-participation-atlas.gigglycarp1.chatgpt.site/">Atlas</a> on more-than-human design. Disciplinary distances set the starting positions of the broad groups. Network connections shaped the neighbourhood of each work. We determined membership before placing works on the map.</p>
+<p><strong>Combining relationships.</strong> <a href="https://doi.org/10.1162/qss_a_00085">Boyack and Klavans (2020)</a> found that combining citation and textual relationships improved clustering accuracy in a comparison involving nine million publications. We combined extended direct citation (90%) and semantic similarity (10%) so that citations largely determined the clusters while allowing publications with few or no citation links to connect through their content.</p>
+<table class="caption-top">
+<caption><span id="table-e-relationships">Table E2. Relationships between publications</span></caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Relationship</th>
+<th style="text-align: left;">How we measure it</th>
+<th style="text-align: right;">Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Extended direct citation</td>
+<td style="text-align: left;">We divide each corpus publication’s weight equally among the publications it cites or that cite it.</td>
+<td style="text-align: right;">90%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Semantic similarity</td>
+<td style="text-align: left;">We calculate the cosine similarity of title and abstract embeddings and distribute each publication’s weight among its ten closest neighbours in proportion to their similarity.</td>
+<td style="text-align: right;">10%</td>
+</tr>
+</tbody>
+</table>
+<p>The resulting network connected all 31,493 research publications. A further 307,618 documents outside the corpus, including policy documents indexed by Overton, provided citation links.</p>
 <ul>
-<li><a href="#method-e3-1-topic-labelling-protocol">Protocol E.3.1</a> describes the evidence and review of names.</li>
-<li><a href="tables/clusters.html">Table G2</a> lists the 61 visible clusters and describes their scope.</li>
-<li><a href="#method-e3-2-mapping-protocol">Protocol E.3.2</a> describes the layout and the checks on proximity.</li>
+<li><a href="#method-e1-1-network-construction-protocol"><strong>Protocol E.1.1. Network construction</strong></a></li>
 </ul>
-<h3 id="relations-between-clusters">E.4 Compare the relationships between regions</h3>
-<p>Outgoing references show which disciplines a literature draws on. Incoming citations show the audiences it reaches. We then examined works that cite across distant topics, traced individual paths of references and compared observed citation counts with the counts expected from each cluster’s citation activity.</p>
+<h3 id="groups-clusters-and-topics">E.2 Identify groups, clusters and topics</h3>
+<p>To define regions on the map, we used the Leiden algorithm to identify concentrations of closely related publications. This algorithm identifies internally connected communities within large networks (<a href="https://doi.org/10.1038/s41598-019-41695-z">Traag et al., 2019</a>) and provides an established method for delineating areas of research in bibliometric studies (<a href="https://doi.org/10.1162/qss_a_00216">Sjögårde, 2022</a>).</p>
+<p>As in other multilevel approaches to bibliometric classification (<a href="https://doi.org/10.1002/asi.22748">Waltman and van Eck, 2012</a>), we distinguished three levels of clustering.</p>
 <ul>
-<li><a href="#method-e4-1-disciplinary-distance-protocol">Protocol E.4.1</a> gives the measures of disciplinary distance and diffusion.</li>
-<li><a href="tables/cluster-diffusion.html">Table E2</a> reports diffusion and coverage by cluster.</li>
-<li><a href="#method-e4-2-translators-protocol">Protocol E.4.2</a> identifies works that draw on distant topics or cite both selections.</li>
-<li><a href="#method-e4-3-knowledge-paths-protocol">Protocol E.4.3</a> traces directed citations between selections.</li>
-<li><a href="#method-e4-4-structural-roles-protocol">Protocol E.4.4</a> identifies unusually frequent citation exchange between clusters.</li>
+<li><strong>Groups</strong> identify broad fields of research.</li>
+<li><strong>Clusters</strong> distinguish research traditions.</li>
+<li><strong>Topics</strong> distinguish more specific subjects within clusters.</li>
 </ul>
-<h3 id="using-the-map">E.5 Use the map for comparison</h3>
-<p>We applied the working schema to the research works and traced policy references to them. A tag identifies a possible subject of a work. A citation identifies a connection between documents. We used both to locate works for closer reading before drawing conclusions about the roles of particular agents in decision-making.</p>
+<p><span id="table-d1"></span>To define these levels, we compared the consistency of classifications across different resolutions and repeated runs. We selected an initial classification of 17 groups, 44 clusters and 192 topics.</p>
 <ul>
-<li><a href="#method-semantic-scoring-protocol">Protocol F.2</a> explains how we assigned agent and decision-style tags.</li>
-<li><a href="#method-g2-research-policy-attention-protocol">Protocol G.2</a> compares research and policy attention.</li>
+<li><a href="#method-e2-clustering-protocol"><strong>Protocol E.2. Clustering and selection of resolutions</strong></a></li>
+</ul>
+<h3 id="characterise-clusters">E.3 Characterise clusters and identify publications for closer examination</h3>
+<p>To describe each cluster quantitatively and inform the purposeful selection of publications for closer examination, we used three measures.</p>
+<ul>
+<li><strong>Distinctive terminology</strong> identifies the words and phrases that distinguish a cluster from others. We used class-based term frequency–inverse document frequency (c-TF-IDF), which gives greater weight to terms that occur frequently within a cluster but relatively infrequently across the corpus (<a href="https://arxiv.org/abs/2203.05794">Grootendorst, 2022</a>).</li>
+<li><strong>Semantic centrality</strong> identifies publications whose content most closely resembles that of the cluster as a whole. We measured the similarity between each publication’s embedding and the mean embedding of its cluster.</li>
+<li><strong>Citation centrality</strong> identifies publications that connect most strongly through citations to other publications within the cluster. We measured the combined weight of these connections.</li>
+</ul>
+<p>Following <a href="https://doi.org/10.1007/s11192-017-2301-6">Glänzel and Thijs (2017)</a>, we used representative publications to help interpret each cluster. We retained both measures of centrality because publications central to a research tradition through citations can differ from those most representative of its subject matter.</p>
+<ul>
+<li><a href="#method-e3-1-topic-labelling-protocol-procedure"><strong>Protocol E.3. Characterising clusters and identifying representative publications</strong></a></li>
+</ul>
+<h3 id="relations-between-clusters">E.4 Assess relationships between clusters</h3>
+<p>To examine how research traditions relate and identify opportunities for knowledge exchange, we used four bibliometric measures.</p>
+<ul>
+<li><strong>Disciplinary distance</strong> indicates how closely two clusters relate in terms of the disciplines they draw on. We compared the disciplinary composition of their references, accounting for differences in relatedness between disciplines (<a href="https://doi.org/10.1002/asi.21368">Rafols et al., 2010</a>).</li>
+<li><strong>Diffusion</strong> indicates how widely research in a cluster circulates across disciplines. Diffusion is low when most citations come from one discipline or closely related disciplines. It is high when citations come from a range of disciplines that draw on different literatures (<a href="https://doi.org/10.1098/rsif.2007.0213">Stirling, 2007</a>, <a href="https://doi.org/10.1108/00220411211200310">Liu et al., 2012</a>).</li>
+<li><strong>Exchange</strong> indicates how strongly two clusters connect. We compared citations between them in each direction with the numbers expected from their overall citing and cited activity (<a href="https://doi.org/10.1007/BF02279354">Tijssen et al., 1987</a>, <a href="https://doi.org/10.1002/asi.24829">Zhou et al., 2023</a>).</li>
+<li><strong>Knowledge paths</strong> indicate how knowledge could travel between clusters, directly or through intermediary publications. We traced short chains of citations and identified the publications that connect the clusters (<a href="https://doi.org/10.1002/asi.23106">Yan, 2014</a>, <a href="https://doi.org/10.1098/rsos.190207">Šubelj et al., 2020</a>).</li>
+</ul>
+<p>These measures helped us identify publications for closer examination, including those that draw on distant research traditions and those that connect otherwise weakly related clusters. Establishing whether researchers adopted or adapted particular ideas requires reading the publications themselves.</p>
+<ul>
+<li><a href="#method-e4-1-disciplinary-distance-protocol"><strong>Protocol E.4.1. Disciplinary distance and diffusion</strong></a></li>
+<li><a href="#method-e4-2-translators-protocol"><strong>Protocol E.4.2. Translators and shared readers</strong></a></li>
+<li><a href="#method-e4-3-knowledge-paths-protocol"><strong>Protocol E.4.3. Knowledge paths</strong></a></li>
+<li><a href="#method-e4-4-structural-roles-protocol"><strong>Protocol E.4.4. Structural roles and citation exchange</strong></a></li>
+</ul>
+<h3 id="spatial-projection">E.5 Project the network onto a map and conduct an initial visual assessment</h3>
+<p>To project the network onto a two-dimensional map, we first used node2vec (<a href="https://doi.org/10.1145/2939672.2939754">Grover and Leskovec, 2016</a>) to represent each publication’s position within the network as a vector. This technique follows paths through the network to identify publications that share similar network neighbourhoods.</p>
+<p>We then projected these vectors onto a two-dimensional plane using Uniform Manifold Approximation and Projection (<a href="https://arxiv.org/abs/1802.03426">UMAP, McInnes et al., 2018</a>).</p>
+<p>The resulting map provides a spatial representation of relationships between publications and clusters. We visually examined concentrations of publications, overlapping regions and apparent divisions within clusters. Because the projection can distort distances between publications, we checked these observations against the underlying citation relationships and publication content.</p>
+<ul>
+<li><a href="#method-e3-2-mapping-protocol"><strong>Protocol E.5. Spatial projection and visual assessment</strong></a></li>
+</ul>
+<h3 id="naming-the-regions">E.6 Name the groups, clusters and topics and verify cluster membership</h3>
+<p><strong>Naming.</strong> We used a semi-automated procedure adapted from <a href="https://doi.org/10.1007/s11192-025-05445-5">Murray et al. (2026)</a>. In their <a href="https://arxiv.org/pdf/2511.02601#page=26">comparison across four fields</a>, reviewers matched 78% to 90% of clusters to the correct model-generated name from four alternatives.</p>
+<p>We supplied a large language model with the distinctive terminology and titles of representative publications identified in <a href="#characterise-clusters">E.3</a>. We asked the model to propose names that reflected who made decisions, what they decided and for whom.</p>
+<p>We then examined the publications in each cluster ourselves and revised the names to better reflect the agents, decisions and interests that researchers studied.</p>
+<ul>
+<li><a href="#method-e3-1-topic-labelling-protocol"><strong>Protocol E.6.1. Semi-automated naming and manual review</strong></a></li>
+</ul>
+<p><strong>Verification and adjustment.</strong> We reviewed cluster membership through visual inspection, close reading and comparison of citation relationships within and between topics. Where we identified relevant topics that the initial clustering potentially underrepresented, we tested alternative subdivisions.</p>
+<p>We retained both the original algorithmic classification and our manually adjusted classification. The Leiden algorithm produced similarly stable classifications across a range of resolutions encompassing both cluster counts (see <a href="#method-e2-clustering-protocol">Protocol E.2</a>).</p>
+<ul>
+<li><a href="#method-e2-clustering-protocol-procedure"><strong>Protocol E.6.2. Verification and manual adjustment of clusters</strong></a></li>
 </ul>
 <h3 id="appendix-d-protocols">Protocols</h3>
 <details class="reading-section method" id="method-e1-1-network-construction-protocol"><summary>Protocol E.1.1. Network construction</summary>
@@ -4962,7 +5071,7 @@ Return the record as Markdown, with the name of the taxonomy and the source as t
 <li><a href="#table-e4">Table F4</a> gives the number of works at each stage.</li>
 </ul>
 <h4 id="checking-the-searches">F.2.1 Validation against cited cases</h4>
-<p>We tested the scoring against works cited as examples in the <a href="./C_agents_and_decisions/C4_associations/associations.mini-review.html#agent-family-matrix">mini review</a> before applying it to the Atlas. Of the 132 cited works scored by all three embedding models, the cited agent kind ranked among the five highest-scoring agent kinds in all 44 cases, and the cited decision style ranked among the five highest-scoring decision styles in 130 of 144 cases.</p>
+<p>We tested the scoring against works cited as examples in the <a href="./C_minireview_agents-decisions/C4_associations/associations.mini-review.html#agent-family-matrix">mini review</a> before applying it to the Atlas. Of the 132 cited works scored by all three embedding models, the cited agent kind ranked among the five highest-scoring agent kinds in all 44 cases, and the cited decision style ranked among the five highest-scoring decision styles in 130 of 144 cases.</p>
 <p>We also tested whether a single query describing an agent kind and a decision style together would identify pairs more accurately than two separate tags. Across 1,062 combined queries applied to 131 cited works, the combined queries ranked the cited decision style first in 65.7% of 143 cases and the cited agent kind first in 75.0% of 44 cases. The mean of the three embedding models achieved 69.9% and 79.5%. We therefore identified pairs as works carrying both separate tags.</p>
 <p>These tests measure the recovery of known cases. They do not estimate the precision of the remaining tags.</p>
 <ul>
@@ -4980,7 +5089,7 @@ Return the record as Markdown, with the name of the taxonomy and the source as t
 </ul>
 <h4 id="formulations-schema">Procedure</h4>
 <ol type="1">
-<li><strong>Derived the concepts from the working schema.</strong> We developed the schema from the agency seed by best-fit framework synthesis (<a href="https://doi.org/10.1186/1471-2288-13-37">Carroll et al., 2013</a>). For each <a href="./C_agents_and_decisions/C1_agents/agents.schema.html">agent kind</a> and <a href="./C_agents_and_decisions/C3_decision_styles/decision-styles.schema.html#style-families">decision style</a>, we recorded a search label and a working definition. We retained the schema name alongside the search label to show where their scope differs.</li>
+<li><strong>Derived the concepts from the working schema.</strong> We developed the schema from the agency seed by best-fit framework synthesis (<a href="https://doi.org/10.1186/1471-2288-13-37">Carroll et al., 2013</a>). For each <a href="./C_minireview_agents-decisions/C1_agents/agents.schema.html">agent kind</a> and <a href="./C_minireview_agents-decisions/C3_decision_styles/decision-styles.schema.html#style-families">decision style</a>, we recorded a search label and a working definition. We retained the schema name alongside the search label to show where their scope differs.</li>
 <li><strong>Wrote alternative formulations.</strong> <span id="formulations-wording"></span> We used the working definition as the first formulation and wrote two further statements using terms from the literatures in which the concept occurs. Dense retrieval methods compare documents with written descriptions of the content sought (<a href="https://doi.org/10.18653/v1/2023.acl-long.99">Gao et al., 2023</a>). We wrote the alternatives from our reading of the seed literature rather than generating them with a model.</li>
 <li><strong>Recorded tests separately.</strong> <span id="formulations-test"></span> For each decision style we recorded a test that distinguishes the style in a particular case. The searches identify works that discuss a style. The tests support a reader in judging whether a given agent uses it.</li>
 </ol>
@@ -5187,7 +5296,7 @@ Return the record as Markdown, with the name of the taxonomy and the source as t
 </ul>
 <h3 id="atlas-pairs">G.3 Associations between agent kinds and decision styles</h3>
 <h4 id="identifying-atlas-pairs">G.3.1 Pairing agent kinds and decision styles in the Atlas</h4>
-<p>The <a href="./C_agents_and_decisions/C4_associations/associations.mini-review.html#agent-family-matrix">mini review</a> recorded cases by agent kind and family of decision styles. In the Atlas we considered all 1,062 combinations of the 18 agent kinds and 59 decision styles. A work belongs to a pair when it carries both <a href="#checking-the-searches">separately assigned tags</a>, and one work can belong to several pairs. A tag indicates that a work discusses a concept; it does not establish which agent made a decision.</p>
+<p>The <a href="./C_minireview_agents-decisions/C4_associations/associations.mini-review.html#agent-family-matrix">mini review</a> recorded cases by agent kind and family of decision styles. In the Atlas we considered all 1,062 combinations of the 18 agent kinds and 59 decision styles. A work belongs to a pair when it carries both <a href="#checking-the-searches">separately assigned tags</a>, and one work can belong to several pairs. A tag indicates that a work discusses a concept; it does not establish which agent made a decision.</p>
 <p><span id="atlas-lift"></span>We used lift to compare how often the two tags occurred together with how often we would expect them to coincide by chance. A pair passed when at least ten works carried both tags and the lower limit of lift reached 1.5.</p>
 <ul>
 <li><a href="#method-g3-1-agent-style-pairs-protocol">Protocol G.3.1</a> describes how we identified pairs, calculated lift and selected pairs for comparison.</li>
@@ -5200,7 +5309,7 @@ Return the record as Markdown, with the name of the taxonomy and the source as t
 </ul></li>
 </ul>
 <h4 id="atlas-goal-scales">G.3.2 Goals of each pair</h4>
-<p>We rated the goal associated with each pair on the scales of spatial reach, time horizon and complexity defined in <a href="./C_agents_and_decisions/C2_decision_making/decision-making.mini-review.html#comparing-goals">Section C.2.3</a>. The ratings determine the colours of the clusters in Figure 2.</p>
+<p>We rated the goal associated with each pair on the scales of spatial reach, time horizon and complexity defined in <a href="./C_minireview_agents-decisions/C2_decision_making/decision-making.mini-review.html#comparing-goals">Section C.2.3</a>. The ratings determine the colours of the clusters in Figure 2.</p>
 <ul>
 <li><a href="#method-g3-2-goal-scales-protocol">Protocol G.3.2</a> describes the coding with language models, adjudication, agreement and review.</li>
 <li><a href="G_atlas_analysis/protocols/G3.2-pair-coding-instructions.md" download="">Coding instructions for the first 350 pairs</a></li>
@@ -5435,7 +5544,7 @@ Return the record as Markdown, with the name of the taxonomy and the source as t
 <p>The confidence interval reflects chance variation in the joint count only. It does not reflect errors in the tags or uncertainty about which agent made a decision. With unequal weights the interval is approximate. Lift is unstable for rare pairs, which the minimum count is intended to exclude.</p>
 </details>
 <details class="reading-section method" id="method-g3-2-goal-scales-protocol"><summary>Protocol G.3.2. Coding the goals of agent kinds and decision styles</summary>
-<p>This protocol describes how we rated the goals of agent kinds and decision styles with language models and how we verified the ratings. <a href="./C_agents_and_decisions/C2_decision_making/decision-making.mini-review.html#comparing-goals">Section C.2.3</a> defines the three scales and their bands, which correspond to Table 1 in the article.</p>
+<p>This protocol describes how we rated the goals of agent kinds and decision styles with language models and how we verified the ratings. <a href="./C_minireview_agents-decisions/C2_decision_making/decision-making.mini-review.html#comparing-goals">Section C.2.3</a> defines the three scales and their bands, which correspond to Table 1 in the article.</p>
 <h4 id="goal-definitions">Definitions</h4>
 <ul>
 <li><strong>Pair.</strong> One agent kind and one decision style that pass the lift threshold (<a href="#lift-selection">Protocol G.3.1</a>).</li>
@@ -5645,84 +5754,86 @@ December 2026)</summary>
 <li><a href="#tables-h">Atlas overview</a></li>
 </ul>
 </div>
-<h3 id="tables-a"><a href="./A_inputs/appendix-A-inputs.html">A. Inputs</a></h3>
+<h3 id="tables-a"><a href="./A_inputs/appendix-A_inputs.html">A. Inputs</a></h3>
 <h4 id="tables-seeds">Seeds</h4>
 <ul>
 <li><a href="tables/design-seed.html">Table A1. Design seed</a></li>
 <li><a href="tables/agent-decision-seed.html">Table A2. Agents and decision styles</a></li>
 <li><a href="tables/seed-works.html">Table A8. Seed membership by stage</a></li>
-<li><a href="./A_inputs/appendix-A-inputs.html#table-a10">Seed works on agents and decision styles</a></li>
+<li><a href="./A_inputs/appendix-A_inputs.html#table-a10">Seed works on agents and decision styles</a></li>
 </ul>
 <h4 id="additional-design-references-from-zotero">Additional design references from Zotero</h4>
 <ul>
 <li><a href="tables/zotero-additional-design-inputs.html">Table A3. Additional design inputs from Zotero</a></li>
-<li><a href="./A_inputs/appendix-A-inputs.html#search-records">Table A4. Zotero search terms and results</a></li>
+<li><a href="./A_inputs/appendix-A_inputs.html#search-records">Table A4. Zotero search terms and results</a></li>
 <li><a href="./A_inputs/protocols/A1-zotero-search.protocol.html#table-a6">Table A5. Selecting works for screening</a></li>
 </ul>
 <h4 id="overton-searches-and-policy-uptake">Overton searches and policy uptake</h4>
 <ul>
 <li><a href="tables/overton-inputs.html">Table A7. Overton inputs</a></li>
-<li><a href="tables/confirmed-policy-documents.html">Table D4. Hand-selected policy documents</a></li>
+<li><a href="tables/confirmed-policy-documents.html">Table D5. Policy documents on agents and decision styles</a></li>
 <li><a href="./A_inputs/protocols/A3-policy-uptake.protocol.html#table-a7">Table A6. Selection of policy documents for the uptake analysis</a></li>
 </ul>
-<h3 id="tables-b-add"><a href="./B_more_than_human_design/appendix-B-more-than-human-design.html">B. More-than-human design</a></h3>
+<h3 id="tables-b-add"><a href="./B_minireview_MTH-design/appendix-B_minireview_MTH-design.html">B. More-than-human design</a></h3>
 <ul>
 <li><a href="tables/decisions-in-the-two-seeds.html">Table B3. Decisions in the two seeds</a></li>
 </ul>
-<h3 id="tables-b"><a href="./C_agents_and_decisions/appendix-C-agents-and-decision-styles.html">C. Agents and decision styles</a></h3>
+<h3 id="tables-b"><a href="./C_minireview_agents-decisions/appendix-C_minireview_agents-decisions.html">C. Agents and decision styles</a></h3>
 <h4 id="b.1-agents">C.1 Agents</h4>
 <ul>
-<li><a href="./C_agents_and_decisions/appendix-C-agents-and-decision-styles.html#taxonomy-grid">Figure C1. Agent kinds by taxonomy</a>
+<li><a href="./C_minireview_agents-decisions/appendix-C_minireview_agents-decisions.html#taxonomy-grid">Figure C1. Agent kinds by taxonomy</a>
 <ul>
-<li><a href="C_agents_and_decisions/C1_agents/figures/agents.output.taxonomy-grid.html">Full grid</a></li>
+<li><a href="C_minireview_agents-decisions/C1_agents/figures/agents.output.taxonomy-grid.html">Full grid</a></li>
 </ul></li>
-<li><a href="./C_agents_and_decisions/C1_agents/agents-assessment.mini-review.html#minimal-agency">Table C1. Van Hateren’s comparison of five theories of minimal agency</a></li>
-<li><a href="./C_agents_and_decisions/C1_agents/agents-selection.mini-review.html#taxonomy-scale">Table C2. Taxonomies that rank agents on one scale</a></li>
-<li><a href="./C_agents_and_decisions/C1_agents/agents-selection.mini-review.html#taxonomy-dimensions">Table C3. Taxonomies that describe agents on several dimensions</a></li>
-<li><a href="./C_agents_and_decisions/C1_agents/agents-selection.mini-review.html#taxonomy-criteria">Table C4. Criteria for counting as an agent</a></li>
-<li><a href="./C_agents_and_decisions/C1_agents/agents-selection.mini-review.html#taxonomy-domain">Table C5. Classifications within one domain</a></li>
-<li><a href="./C_agents_and_decisions/appendix-C-agents-and-decision-styles.html#evidence-table">Table C6. Evidence by kind of agent</a></li>
+<li><a href="./C_minireview_agents-decisions/C1_agents/agents-assessment.mini-review.html#minimal-agency">Table C1. Van Hateren’s comparison of five theories of minimal agency</a></li>
+<li><a href="./C_minireview_agents-decisions/C1_agents/agents-selection.mini-review.html#taxonomy-scale">Table C2. Taxonomies that rank agents on one scale</a></li>
+<li><a href="./C_minireview_agents-decisions/C1_agents/agents-selection.mini-review.html#taxonomy-dimensions">Table C3. Taxonomies that describe agents on several dimensions</a></li>
+<li><a href="./C_minireview_agents-decisions/C1_agents/agents-selection.mini-review.html#taxonomy-criteria">Table C4. Criteria for counting as an agent</a></li>
+<li><a href="./C_minireview_agents-decisions/C1_agents/agents-selection.mini-review.html#taxonomy-domain">Table C5. Classifications within one domain</a></li>
+<li><a href="./C_minireview_agents-decisions/appendix-C_minireview_agents-decisions.html#evidence-table">Table C6. Evidence by kind of agent</a></li>
 <li><a href="tables/earlier-accounts.html">Table C7. Earlier accounts of agents and decision-style families</a></li>
 </ul>
 <h4 id="b.2-decision-making">C.2 Decision-making</h4>
 <ul>
-<li><a href="./C_agents_and_decisions/C2_decision_making/decision-making.mini-review.html#table-b16">Table C16. Accounts of decision-making</a></li>
-<li><a href="./C_agents_and_decisions/C2_decision_making/decision-making.mini-review.html#table-b17">Table C17. Approaches in Severs and Wang</a></li>
-<li><a href="./C_agents_and_decisions/C2_decision_making/decision-making.mini-review.html#table-b18">Table C18. Attributing decisions to non-neural organisms</a></li>
-<li><a href="./C_agents_and_decisions/C2_decision_making/decision-making.mini-review.html#table-b19">Table C19. Continual decision-making</a></li>
-<li><a href="./C_agents_and_decisions/C2_decision_making/decision-making.mini-review.html#table-b20">Table C20. Published classifications of decision-making</a></li>
-<li><a href="./C_agents_and_decisions/C2_decision_making/decision-making.mini-review.html#goal-gradient">Figure C2. Time horizon and complexity of goals</a></li>
-<li><a href="./C_agents_and_decisions/C2_decision_making/decision-making.mini-review.html#table-b22">Table C22. Proposed comparison of spatial reach, time and goal complexity in the mini-review</a></li>
+<li><a href="./C_minireview_agents-decisions/C2_decision_making/decision-making.mini-review.html#table-b16">Table C16. Accounts of decision-making</a></li>
+<li><a href="./C_minireview_agents-decisions/C2_decision_making/decision-making.mini-review.html#table-b17">Table C17. Approaches in Severs and Wang</a></li>
+<li><a href="./C_minireview_agents-decisions/C2_decision_making/decision-making.mini-review.html#table-b18">Table C18. Attributing decisions to non-neural organisms</a></li>
+<li><a href="./C_minireview_agents-decisions/C2_decision_making/decision-making.mini-review.html#table-b19">Table C19. Continual decision-making</a></li>
+<li><a href="./C_minireview_agents-decisions/C2_decision_making/decision-making.mini-review.html#table-b20">Table C20. Published classifications of decision-making</a></li>
+<li><a href="./C_minireview_agents-decisions/C2_decision_making/decision-making.mini-review.html#goal-gradient">Figure C2. Time horizon and complexity of goals</a></li>
+<li><a href="./C_minireview_agents-decisions/C2_decision_making/decision-making.mini-review.html#table-b22">Table C22. Proposed comparison of spatial reach, time and goal complexity in the mini-review</a></li>
 </ul>
 <h4 id="b.3-decision-styles">C.3 Decision styles</h4>
 <ul>
-<li><a href="./C_agents_and_decisions/C3_decision_styles/decision-styles.mini-review.html#table-b8">Table C8. How fields classify decision-making</a></li>
-<li><a href="./C_agents_and_decisions/C3_decision_styles/decision-styles.schema.html#aspects-of-a-decision-style">Table C9. Aspects of a decision style</a></li>
-<li><a href="./C_agents_and_decisions/C3_decision_styles/decision-styles.schema.html#families-of-decision-styles">Table C10. Families of decision styles</a></li>
-<li><a href="./C_agents_and_decisions/C3_decision_styles/decision-styles.schema.html#composition-of-each-family">Table C11. Composition of each family</a></li>
-<li><a href="./C_agents_and_decisions/C3_decision_styles/decision-styles.mini-review.html#table-b21">Table C21. Sources of the 11 families</a></li>
+<li><a href="./C_minireview_agents-decisions/C3_decision_styles/decision-styles.mini-review.html#table-b8">Table C8. How fields classify decision-making</a></li>
+<li><a href="./C_minireview_agents-decisions/C3_decision_styles/decision-styles.schema.html#aspects-of-a-decision-style">Table C9. Aspects of a decision style</a></li>
+<li><a href="./C_minireview_agents-decisions/C3_decision_styles/decision-styles.schema.html#families-of-decision-styles">Table C10. Families of decision styles</a></li>
+<li><a href="./C_minireview_agents-decisions/C3_decision_styles/decision-styles.schema.html#composition-of-each-family">Table C11. Composition of each family</a></li>
+<li><a href="./C_minireview_agents-decisions/C3_decision_styles/decision-styles.mini-review.html#table-b21">Table C21. Sources of the 11 families</a></li>
 <li><a href="tables/cases-by-family.html">Table C12. Cases by family</a></li>
 </ul>
 <h4 id="b.4-associations-and-comparison-of-the-two-seeds">C.4 Associations and comparison of the two seeds</h4>
 <ul>
-<li><a href="./C_agents_and_decisions/C4_associations/associations.mini-review.html#table-b13">Table C13. Evidence for associations between agents and decision styles</a></li>
-<li><a href="./C_agents_and_decisions/C4_associations/associations.mini-review.html#hybrid-places">Table C14. Humans with other species and places</a></li>
-<li><a href="./C_agents_and_decisions/C4_associations/associations.mini-review.html#hybrid-machines">Table C15. Living bodies with machines</a></li>
+<li><a href="./C_minireview_agents-decisions/C4_associations/associations.mini-review.html#table-b13">Table C13. Evidence for associations between agents and decision styles</a></li>
+<li><a href="./C_minireview_agents-decisions/C4_associations/associations.mini-review.html#hybrid-places">Table C14. Humans with other species and places</a></li>
+<li><a href="./C_minireview_agents-decisions/C4_associations/associations.mini-review.html#hybrid-machines">Table C15. Living bodies with machines</a></li>
 </ul>
-<h3 id="tables-c"><a href="./D_corpus_construction/appendix-D-corpus-construction.html">D. Expansion through snowballing</a></h3>
+<h3 id="tables-c"><a href="./D_corpus_snowball/appendix-D_corpus_snowball.html">D. Expansion through snowballing</a></h3>
 <ul>
-<li><a href="./D_corpus_construction/appendix-D-corpus-construction.html#table-c1">Table D1. From the citation search to the research corpus</a></li>
-<li><a href="./D_corpus_construction/protocols/D2-relevance-screening.protocol.html#table-c2">Table D2. Works excluded under alternative thresholds</a></li>
-<li><a href="./D_corpus_construction/appendix-D-corpus-construction.html#table-c3">Table D3. Sources of metadata for the corpus and the Atlas</a></li>
-<li><a href="tables/confirmed-policy-documents.html">Table D4. Hand-selected policy documents</a></li>
+<li><a href="./D_corpus_snowball/appendix-D_corpus_snowball.html#table-d-steps">Table D1. Steps in expanding and documenting the corpus</a></li>
+<li><a href="./D_corpus_snowball/appendix-D_corpus_snowball.html#table-c3">Table D2. Databases used for expansion and metadata collection</a></li>
+<li><a href="./D_corpus_snowball/appendix-D_corpus_snowball.html#table-c1">Table D3. From the citation search to the research corpus</a></li>
+<li><a href="./D_corpus_snowball/protocols/D2-relevance-screening.protocol.html#table-c2">Table D4. Publications excluded under alternative thresholds</a></li>
+<li><a href="tables/confirmed-policy-documents.html">Table D5. Policy documents on agents and decision styles</a></li>
 </ul>
-<h3 id="tables-d"><a href="./E_network_and_clustering/appendix-E-network-and-clustering.html">E. Network and clustering</a></h3>
+<h3 id="tables-d"><a href="./E_corpus_clustering/appendix-E_corpus_clustering.html">E. Network and clustering</a></h3>
 <ul>
-<li><a href="./E_network_and_clustering/appendix-E-network-and-clustering.html#table-d1">Table E1. Research works and their groupings at each stage</a></li>
-<li><a href="./E_network_and_clustering/protocols/E2-clustering.protocol.html#table-d3">Table E3. Recurrence of the 44 initial clusters across four starts, including the reference start</a></li>
-<li><a href="tables/cluster-diffusion.html">Table E2. Disciplinary diffusion by cluster</a></li>
+<li><a href="./E_corpus_clustering/appendix-E_corpus_clustering.html#table-e-steps">Table E1. Steps in constructing and analysing the Atlas</a></li>
+<li><a href="./E_corpus_clustering/appendix-E_corpus_clustering.html#table-e-relationships">Table E2. Relationships between publications</a></li>
+<li><a href="./E_corpus_clustering/protocols/E2-clustering.protocol.html#table-d3">Table E3. Recurrence of the 44 initial clusters across four starts, including the reference start</a></li>
+<li><a href="tables/cluster-diffusion.html">Disciplinary diffusion by cluster</a></li>
 </ul>
-<h3 id="tables-e"><a href="./F_corpus_classification/appendix-F-corpus-classification.html">F. Corpus classification by agent kind and decision style</a></h3>
+<h3 id="tables-e"><a href="./F_corpus_classification/appendix-F_corpus_classification.html">F. Corpus classification by agent kind and decision style</a></h3>
 <ul>
 <li><a href="tables/agents.html">Table F1. Semantic search formulations for agent kinds</a>
 <ul>
@@ -5735,7 +5846,7 @@ December 2026)</summary>
 <li><a href="./F_corpus_classification/F2_semantic_scoring/protocols/semantic-scoring.protocol.html#table-e3">Table F3. Percentile thresholds for assigning tags</a></li>
 <li><a href="./F_corpus_classification/F2_semantic_scoring/protocols/semantic-scoring.protocol.html#table-e4">Table F4. Works at each stage of semantic scoring</a></li>
 </ul>
-<h3 id="tables-f"><a href="./G_atlas_analysis/appendix-G-atlas-analysis.html">G. Atlas analysis</a></h3>
+<h3 id="tables-f"><a href="./G_atlas_analysis/appendix-G_atlas_analysis.html">G. Atlas analysis</a></h3>
 <h4 id="design-pattern-and-cluster-profiles">Design pattern and cluster profiles</h4>
 <ul>
 <li><a href="./G_atlas_analysis/protocols/G1-design-pattern.protocol.html#table-f1">Table G1. Thresholds for outlining design clusters</a></li>
@@ -5757,12 +5868,12 @@ December 2026)</summary>
 <ul>
 <li><a href="G_atlas_analysis/tables/style-trends.html">Table G8. Changes in attention to decision styles</a></li>
 </ul>
-<h3 id="tables-h"><a href="./H_atlas_overview/appendix-H-atlas-overview.html">H. Atlas overview</a></h3>
+<h3 id="tables-h"><a href="./H_atlas_overview/appendix-H_atlas_overview.html">H. Atlas overview</a></h3>
 <ul>
-<li><a href="./H_atlas_overview/appendix-H-atlas-overview.html#atlas-bibliometric-map">Figure H1. Bibliometric map of human attention</a></li>
-<li><a href="./H_atlas_overview/appendix-H-atlas-overview.html#atlas-value-comparison">Figure H2. Value comparison in animals</a></li>
-<li><a href="./H_atlas_overview/appendix-H-atlas-overview.html#atlas-compare-ribbons">Figure H3. Reference ribbons for two decision styles</a></li>
-<li><a href="./H_atlas_overview/appendix-H-atlas-overview.html#atlas-plot-by-scale">Figure H4. Spectrum of goals</a></li>
+<li><a href="./H_atlas_overview/appendix-H_atlas_overview.html#atlas-bibliometric-map">Figure H1. Bibliometric map of human attention</a></li>
+<li><a href="./H_atlas_overview/appendix-H_atlas_overview.html#atlas-value-comparison">Figure H2. Value comparison in animals</a></li>
+<li><a href="./H_atlas_overview/appendix-H_atlas_overview.html#atlas-compare-ribbons">Figure H3. Reference ribbons for two decision styles</a></li>
+<li><a href="./H_atlas_overview/appendix-H_atlas_overview.html#atlas-plot-by-scale">Figure H4. Spectrum of goals</a></li>
 </ul>
 <div class="back-to-contents">
 <a href="#appendices">Contents</a>
@@ -5780,46 +5891,46 @@ December 2026)</summary>
 <li><a href="#supporting-research">Supporting research</a></li>
 </ul>
 </div>
-<h3 id="protocols-a"><a href="./A_inputs/appendix-A-inputs.html">A. Inputs</a></h3>
+<h3 id="protocols-a"><a href="./A_inputs/appendix-A_inputs.html">A. Inputs</a></h3>
 <ul>
-<li><a href="./A_inputs/appendix-A-inputs.html#seeds">Seed selection and stopping criterion</a></li>
+<li><a href="./A_inputs/appendix-A_inputs.html#seeds">Seed selection and stopping criterion</a></li>
 <li><a href="./A_inputs/protocols/A1-zotero-search.protocol.html">Protocol A.1. Additional design inputs from Zotero</a></li>
 <li><a href="./A_inputs/protocols/A2-policy-participation.protocol.html">Protocol A.2. Policy documents on agents and decision styles</a></li>
-<li><a href="./A_inputs/protocols/A3-policy-uptake.protocol.html">Protocol A.3. Policy documents that cite the Atlas</a></li>
 <li><a href="tables/overton-inputs.html">Overton searches</a></li>
 </ul>
-<h3 id="protocols-b"><a href="./C_agents_and_decisions/appendix-C-agents-and-decision-styles.html">C. Agents and decision styles</a></h3>
+<h3 id="protocols-b"><a href="./C_minireview_agents-decisions/appendix-C_minireview_agents-decisions.html">C. Agents and decision styles</a></h3>
 <ul>
-<li><a href="./C_agents_and_decisions/C1_agents/protocols/C1-agent-taxonomy-coding.protocol.html">Protocol C.1. Coding agent taxonomies with language models</a>
+<li><a href="./C_minireview_agents-decisions/C1_agents/protocols/C1-agent-taxonomy-coding.protocol.html">Protocol C.1. Coding agent taxonomies with language models</a>
 <ul>
-<li><a href="./C_agents_and_decisions/C1_agents/protocols/C1-agent-taxonomy-coding.protocol.html#prompt-download">Prompt and four templates</a></li>
+<li><a href="./C_minireview_agents-decisions/C1_agents/protocols/C1-agent-taxonomy-coding.protocol.html#prompt-download">Prompt and four templates</a></li>
 </ul></li>
 </ul>
-<h3 id="protocols-c"><a href="./D_corpus_construction/appendix-D-corpus-construction.html">D. Expansion through snowballing</a></h3>
+<h3 id="protocols-c"><a href="./D_corpus_snowball/appendix-D_corpus_snowball.html">D. Expansion through snowballing</a></h3>
 <ul>
-<li><a href="./D_corpus_construction/protocols/D1-citation-snowballing.protocol.html">Protocol D.1. Citation snowballing</a></li>
-<li><a href="./D_corpus_construction/protocols/D2-relevance-screening.protocol.html">Protocol D.2. Relevance screening</a></li>
-<li><a href="./D_corpus_construction/protocols/D3-activity-logging.protocol.html">Protocol D.3. Activity logging and decision tracing</a></li>
+<li><a href="./D_corpus_snowball/protocols/D1-citation-snowballing.protocol.html">Protocol D.1. Citation snowballing</a></li>
+<li><a href="./D_corpus_snowball/protocols/D2-relevance-screening.protocol.html">Protocol D.2. Relevance screening</a></li>
+<li><a href="./A_inputs/protocols/A3-policy-uptake.protocol.html">Protocol D.3. Policy citation snowballing and screening</a></li>
+<li><a href="./D_corpus_snowball/protocols/D3-activity-logging.protocol.html">Protocol D.4. Activity logging and decision tracing</a></li>
 </ul>
-<h3 id="protocols-d"><a href="./E_network_and_clustering/appendix-E-network-and-clustering.html">E. Network and clustering</a></h3>
+<h3 id="protocols-d"><a href="./E_corpus_clustering/appendix-E_corpus_clustering.html">E. Network and clustering</a></h3>
 <ul>
-<li><a href="./E_network_and_clustering/protocols/E1.1-network-construction.protocol.html">Protocol E.1.1. Network construction</a></li>
-<li><a href="./E_network_and_clustering/protocols/E1.2-embeddings.protocol.html">Protocol E.1.2. Embeddings</a></li>
-<li><a href="./E_network_and_clustering/protocols/E2-clustering.protocol.html">Protocol E.2. Clustering</a></li>
-<li><a href="./E_network_and_clustering/protocols/E3.1-topic-labelling.protocol.html">Protocol E.3.1. Topic labelling</a></li>
-<li><a href="./E_network_and_clustering/protocols/E3.2-mapping.protocol.html">Protocol E.3.2. Mapping</a></li>
-<li><a href="./E_network_and_clustering/protocols/E4.1-disciplinary-distance.protocol.html">Protocol E.4.1. Disciplinary distance and diffusion</a></li>
-<li><a href="./E_network_and_clustering/protocols/E4.2-translators.protocol.html">Protocol E.4.2. Translators and shared readers</a></li>
-<li><a href="./E_network_and_clustering/protocols/E4.3-knowledge-paths.protocol.html">Protocol E.4.3. Knowledge paths</a></li>
-<li><a href="./E_network_and_clustering/protocols/E4.4-structural-roles.protocol.html">Protocol E.4.4. Structural roles and citation exchange</a></li>
+<li><a href="./E_corpus_clustering/protocols/E1.1-network-construction.protocol.html">Protocol E.1.1. Network construction</a></li>
+<li><a href="./E_corpus_clustering/protocols/E1.2-embeddings.protocol.html">Protocol E.1.2. Embeddings</a></li>
+<li><a href="./E_corpus_clustering/protocols/E2-clustering.protocol.html">Protocol E.2. Clustering</a></li>
+<li><a href="./E_corpus_clustering/protocols/E3.1-topic-labelling.protocol.html">Protocol E.3.1. Topic labelling</a></li>
+<li><a href="./E_corpus_clustering/protocols/E3.2-mapping.protocol.html">Protocol E.3.2. Mapping</a></li>
+<li><a href="./E_corpus_clustering/protocols/E4.1-disciplinary-distance.protocol.html">Protocol E.4.1. Disciplinary distance and diffusion</a></li>
+<li><a href="./E_corpus_clustering/protocols/E4.2-translators.protocol.html">Protocol E.4.2. Translators and shared readers</a></li>
+<li><a href="./E_corpus_clustering/protocols/E4.3-knowledge-paths.protocol.html">Protocol E.4.3. Knowledge paths</a></li>
+<li><a href="./E_corpus_clustering/protocols/E4.4-structural-roles.protocol.html">Protocol E.4.4. Structural roles and citation exchange</a></li>
 </ul>
-<h3 id="protocols-e"><a href="./F_corpus_classification/appendix-F-corpus-classification.html">F. Corpus classification by agent kind and decision style</a></h3>
+<h3 id="protocols-e"><a href="./F_corpus_classification/appendix-F_corpus_classification.html">F. Corpus classification by agent kind and decision style</a></h3>
 <ul>
 <li><a href="./F_corpus_classification/F1_search_formulations/protocols/search-formulations.protocol.html">Protocol F.1. Formulating searches for agent kinds and decision styles</a></li>
 <li><a href="./F_corpus_classification/F2_semantic_scoring/protocols/semantic-scoring.protocol.html">Protocol F.2. Semantic scoring of agent kinds and decision styles</a></li>
 <li><a href="./F_corpus_classification/F2_semantic_scoring/protocols/search-checks.protocol.html">Protocol F.2.1. Checking the semantic searches against cited cases</a></li>
 </ul>
-<h3 id="protocols-f"><a href="./G_atlas_analysis/appendix-G-atlas-analysis.html">G. Atlas analysis</a></h3>
+<h3 id="protocols-f"><a href="./G_atlas_analysis/appendix-G_atlas_analysis.html">G. Atlas analysis</a></h3>
 <ul>
 <li><a href="./G_atlas_analysis/protocols/G1-design-pattern.protocol.html">Protocol G.1. Identifying the design pattern</a></li>
 <li><a href="./G_atlas_analysis/protocols/G2-research-policy-attention.protocol.html">Protocol G.2. Measuring research and policy attention</a></li>
@@ -5832,7 +5943,7 @@ December 2026)</summary>
 </ul>
 <h3 id="supporting-research">Supporting research</h3>
 <ul>
-<li><a href="./C_agents_and_decisions/C3_decision_styles/protocols/C3-decision-style-grouping.protocol.html">Grouping decision styles into families (working reconstruction)</a></li>
+<li><a href="./C_minireview_agents-decisions/C3_decision_styles/protocols/C3-decision-style-grouping.protocol.html">Grouping decision styles into families (working reconstruction)</a></li>
 <li><a href="./G_atlas_analysis/protocols/G4.1-annual-attention.protocol.html">Annual attention to agent kinds and decision styles (proposal of 15 December 2026)</a></li>
 </ul>
 <div class="back-to-contents">
