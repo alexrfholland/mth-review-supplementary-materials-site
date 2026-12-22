@@ -123,13 +123,15 @@ table thead th:nth-child(n) { width:auto }
 .tag.family { background:#e2eacb }
 .tag.style { background:#f8dfdb }
 .screen-note + .screen-note { margin-top:5px }
-.design-seed th:nth-child(n) button { text-align:left }
-.design-seed td:nth-child(n) { text-align:left; font-size:inherit; color:inherit }
+.design-seed th:nth-child(n) button, .design-seed-revised th:nth-child(n) button, .design-seed-unsure th:nth-child(n) button { text-align:left }
+.design-seed td:nth-child(n), .design-seed-revised td:nth-child(n), .design-seed-unsure td:nth-child(n) { text-align:left; font-size:inherit; color:inherit }
 .guide:empty { display:none }
 #none { padding:10px }
 @media(min-width:761px) {
   .zotero-additional-design-inputs table { min-width:920px }
   .design-seed table { min-width:1800px }
+  .design-seed-revised table { min-width:2300px }
+  .design-seed-unsure table { min-width:2400px }
   .agent-decision-seed table { min-width:1170px }
   .confirmed-policy-documents table { min-width:1400px }
   form select { max-width:155px }
@@ -145,6 +147,13 @@ table thead th:nth-child(n) { width:auto }
   .agent-decision-seed form select { max-width:clamp(108px,9.5vw,165px) }
   .agent-decision-seed form input { width:clamp(145px,14vw,235px) }
 }
+
+/* Revised design seed: one colour per more-than-human class and per field group, class badge in bold. */
+.tag.mth-direct { color:#7a1f3d; background:#f8dbe6 }
+.tag.mth-related { color:#7a4a00; background:#fbe7c2 }
+.tag.mth-not { color:#555; background:#ececec }
+.design-seed-revised .tag.seed, .design-seed-revised .tag.additional, .design-seed-unsure .tag.seed, .design-seed-unsure .tag.additional { font-weight:400 }
+.tag.cls, .design-seed-revised .tag.cls { font-weight:700 }
 
 /* Cluster badges take the colour of their family in the online Atlas. */
 .cluster-badge {
