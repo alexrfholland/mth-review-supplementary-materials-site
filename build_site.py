@@ -7,6 +7,8 @@ import shutil
 root = Path(__file__).resolve().parent
 site = root / "_site"
 shutil.copytree(root / "site", site, dirs_exist_ok=True)
+# Earlier versions keep an address of their own, with no links from the current pages.
+shutil.copytree(root / "archive", site / "archive", dirs_exist_ok=True)
 
 # These links also appear in the Atlas guide and earlier manuscript drafts.
 atlas = "https://more-than-human-participation-atlas.gigglycarp1.chatgpt.site/"

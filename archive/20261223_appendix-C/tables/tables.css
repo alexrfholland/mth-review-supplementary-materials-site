@@ -1,0 +1,174 @@
+/* Local Great Tables. Badge colours follow the public supplementary tables. */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  color: #1f2328;
+  background: #fff;
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+}
+a { color: #0969da; text-underline-offset: 2px; text-decoration: none; }
+a:hover, a:focus-visible, summary:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid #0969da; outline-offset: -2px; }
+button, summary { cursor: pointer; }
+b, strong { font-weight: 600; }
+.catalogue { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+.records.overton-inputs { min-width: 720px; }
+.seed-membership th:first-child { width: 34%; }
+.seed-membership th:nth-child(2) { width: 20%; }
+.manuscript-references th:first-child { width: 19%; }
+.manuscript-references th:nth-child(2) { width: 42%; }
+.manuscript-references th:last-child { width: 9%; }
+.overton-inputs th:nth-child(1) { width: 8rem; }
+.overton-inputs th:nth-child(2) { width: 12rem; }
+.overton-inputs th:nth-child(4), .overton-inputs th:nth-child(5) { width: 7.5rem; }
+.overton-inputs td:nth-child(n+4) { text-align: right; }
+.tools, .filters { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.tools { padding: 12px 16px; font-size: 13px; }
+h1 { font-size: 18px; font-weight: 600; letter-spacing: -.015em; margin: 0 10px 0 0; }
+.filters { flex: 1 1 420px; min-width: 0; }
+input, select, button {
+  font: inherit; color: inherit; background: #fff;
+  padding: 5px 10px; height: 33px; border: 1px solid #d1d9e0; border-radius: 6px;
+}
+input { min-width: 140px; flex: 1; max-width: 425px; }
+select { min-width: 0; max-width: min(48%, 350px); text-overflow: ellipsis; }
+select, button { background: #f6f8fa; }
+button:hover { background: #eff2f5; }
+output { color: #59636e; font-variant-numeric: tabular-nums; margin-left: auto; }
+.tools a { white-space: nowrap; margin-left: 5px; font-weight: 500; }
+.table-frame { overflow: auto; width: 100%; border-top: 1px solid #d1d9e0; flex: 1; }
+.key, .context { margin: 0; padding: 8px 16px; border-bottom: 1px solid #d1d9e0; font-size: 13px; }
+.context summary { font-weight: 500; color: #0969da; }
+.context details { margin: 6px 0 4px 15px; }
+.context p { max-width: 88ch; margin: 8px 0; }
+.no-match { padding: 0 16px; color: #59636e; }
+.records { font-size: 13px; width: 100%; table-layout: fixed; border-spacing: 0; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; border-bottom: 1px solid #d8dee4; padding: 9px; overflow-wrap: anywhere; }
+th { position: sticky; top: 0; z-index: 1; font-weight: 600; background: #f6f8fa; padding: 0; }
+th button { display: block; width: 100%; text-align: left; border: 0; border-radius: 0; height: auto; padding: 9px; }
+th button::after { color: #636c76; font-size: 11px; }
+th button:hover::after, th button:focus-visible::after { content: " ↕"; }
+th[aria-sort=ascending] button::after { content: " ↑"; }
+th[aria-sort=descending] button::after { content: " ↓"; }
+td:first-child, th:first-child button { padding-left: 16px; }
+td:last-child, th:last-child button { padding-right: 16px; }
+tbody tr:nth-child(even of :not([hidden])) { background: #fafbfc; }
+tbody tr:hover { background: #f2f6fa; }
+.meta { display: block; color: #59636e; margin-top: 3px; }
+.line { margin-top: 4px; }
+.s1 th:first-child, .s2 th:first-child { width: 25%; }
+.s2 th:nth-child(2) { width: 45%; }
+.agents th:first-child, .styles th:first-child { width: 17%; }
+.styles th:last-child { width: 23%; }
+.s1 th:nth-child(2) { width: 44%; }
+.cases-by-family th:first-child { width: 16%; }
+.cases-by-family th:nth-child(2), .cases-by-family th:nth-child(3) { width: 18%; }
+.bibliography th:first-child { width: 16%; }
+.bibliography th:nth-child(2) { width: 65px; }
+.bibliography th:nth-child(4) { width: 24%; }
+.bibliography th:nth-child(5) { width: 190px; }
+.bibliography td { padding-block: 7px; }
+.bibliography td:nth-child(4) { color: #4c5661; }
+.bibliography td a { font-weight: 500; }
+.bibliography details[open] summary { font-weight: 600; }
+.pill {
+  display: block; border-radius: 999px; padding: 3px 7px; text-align: center;
+  font-weight: 600; line-height: 1.35; font-size: 11px;
+}
+.pill + .pill { margin-top: 3px; }
+[data-badge="Design"] { background: #4527a0; color: #fff; }
+[data-badge="Agent"] { background: #e7e7e7; color: #292929; }
+[data-badge="Style"] { background: #ff9800; color: #301800; }
+@media (max-width: 925px) {
+  .tools { padding: 8px 12px; gap: 7px; }
+  .filters { order: 1; flex-basis: 100%; gap: 7px; }
+  input { max-width: none; }
+}
+@media (max-width: 760px) {
+  h1 { font-size: 16px; }
+  .tools { font-size: 12px; }
+  .filters { font-size: 14px; }
+  input, select { flex: 1; }
+  .records, thead, tbody { display: block; }
+  thead { position: sticky; top: 0; z-index: 2; }
+  thead tr { display: flex; background: #f6f8fa; border-bottom: 1px solid #d8dee4; }
+  thead tr th { position: static; width: auto !important; border: 0; flex: 1 1 auto; }
+  th button, th:first-child button, th:last-child button { padding: 6px 4px; font-size: 11px; text-align: center; }
+  tbody tr { display: grid; padding: 10px 12px; gap: 5px 8px; border-bottom: 1px solid #d8dee4; }
+  tbody tr td, tbody tr td:first-child, tbody tr td:last-child { border: 0; padding: 0; }
+  :is(.seed-membership,.manuscript-references) tbody tr { grid-template-columns: 1fr 1fr; }
+  :is(.seed-membership,.manuscript-references) td:is(:first-child,:nth-child(2)) { grid-column: 1/-1; }
+  .bibliography tbody tr { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .bibliography td:nth-child(3), .bibliography td:nth-child(4) { grid-column: 1/-1; }
+  .bibliography td:nth-child(5) { grid-row: 1; grid-column: 3; }
+  .zotero-additional-design-inputs tbody tr { grid-template-columns: minmax(0,1fr) auto; }
+  .pill { font-size: 10px; max-width: 42vw; text-wrap: balance; }
+  :is(.agents,.styles) td:not(:first-child)::before { display: block; font-weight: 600; }
+  :is(.agents,.styles) td:nth-child(2)::before { content: "Working definition"; }
+  :is(.agents,.styles) td:nth-child(3)::before { content: "Second formulation"; }
+  :is(.agents,.styles) td:nth-child(4)::before { content: "Third formulation"; }
+  .styles td:last-child::before { content: "How to recognise the style"; }
+  :is(.agents,.styles,.s1,.s2,.cases-by-family) td:first-child strong { font-size: 15px; }
+  .cases-by-family td:nth-child(3)::before { content: "Test  "; font-weight: 600; }
+  .cases-by-family td:last-child::before { content: "Examples and sources"; display: block; font-weight: 600; }
+  .s1 td:last-child:not(:empty)::before { content: "Other literature"; display: block; font-weight: 600; }
+}
+@media (max-width: 520px) {
+  .tools h1 { flex-basis: 100%; }
+  output { margin: 0 auto 0 0; }
+  .filters:has(select) input { flex-basis: 100%; }
+  select { max-width: none; width: 0; }
+}
+@media print {
+  .tools .filters, .tools a, th button::after { display: none; }
+  .catalogue { height: auto; }
+  .table-frame { overflow: visible; }
+  .records { font-size: 10px; }
+  tr { break-inside: avoid; }
+}
+
+.filters:has(select + select) { order: 3; flex-basis: 100%; gap: 6px; }
+.filters:has(select + select) select { flex: 1 1 7rem; max-width: 19rem; min-width: 0; }
+.filters:has(select + select) input { flex: 2 1 11rem; }
+@media (min-width: 761px) {
+  .pairs { min-width: 1130px; }
+  .pairs th:first-child { width: 15%; }
+  .pairs th:nth-child(2) { width: 5%; }
+  .pairs th:nth-child(3) { width: 14%; }
+  .pairs th:nth-child(6) { width: 10%; }
+  .pairs td { padding-block: 6px; }
+  .clusters { min-width: 915px; }
+  .clusters th:first-child { width: 5%; }
+  .clusters th:nth-child(2) { width: 23%; }
+  .clusters th:nth-child(3) { width: 34%; }
+  .policy th:first-child { width: 48%; }
+  .cluster-diffusion th:first-child { width: 25%; }
+  .cluster-diffusion th:last-child { width: 23%; }
+  .pairs td:nth-child(n+7), .clusters td:nth-child(n+4), .policy td:not(:first-child) { text-align: right; }
+  .pairs th:nth-child(n+7) button, .clusters th:nth-child(n+4) button, .policy th:not(:first-child) button { text-align: right; }
+}
+@media (max-width: 760px) {
+  :is(.pairs,.clusters,.cluster-diffusion,.policy) thead { overflow-x: auto; }
+  :is(.pairs,.clusters,.cluster-diffusion,.policy) thead tr { width: max-content; min-width: 100%; }
+  :is(.pairs,.clusters,.cluster-diffusion,.policy) tbody tr { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  td[data-label]::before { display: block; content: attr(data-label); font-size: 11px; color: #57606a; }
+  :is(.policy,.cluster-diffusion,.pairs) td:first-child, .clusters td:nth-child(3), .cluster-diffusion td:last-child { grid-column: 1/-1; }
+  .clusters td:nth-child(2), .pairs td:nth-child(3) { grid-column: 2/-1; }
+  .filters:has(select + select) select { flex-basis: 27%; }
+  .filters:has(select + select) input { flex-basis: 70%; max-width: none; }
+  .filters:has(select + select) button { order: -1; }
+}
+
+/* Cluster badges take the colour of their family in the online Atlas. */
+.cluster-badge {
+  display:inline-block; padding:2px 6px; border-left:3px solid var(--family); border-radius:3px;
+  background:color-mix(in srgb,var(--family) 22%,white); color:#1f2328; text-decoration:none; text-align:left;
+}
+.badges .cluster-badge { font-size:11px; font-weight:500; line-height:1.45 }
+a.cluster-badge:hover { background:color-mix(in srgb,var(--family) 36%,white); color:#1f2328; text-decoration:underline }
+@media(min-width:761px) {
+  .records.pairs { min-width:1290px }
+  .records.pairs th:last-child { width:19% }
+  .records.pairs :is(td:last-child,th:last-child button) { text-align:left }
+}
