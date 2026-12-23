@@ -76,7 +76,7 @@ def check(directory):
                 problems.append(f"{path.relative_to(root)} -> {link}")
             count += 1
     home = pages[root / "index.html"]
-    chapters = ("a", "b-add", "b", "c", "d", "e", "f")
+    chapters = ("a", "b", "b-add", "c", "d", "e", "f")
     if "appendix-h" in home.ids or "appendix-i" in home.ids:
         chapters += ("h", "i")
     main = ["#appendix-" + c for c in chapters] + ["#tables", "#protocols"]
