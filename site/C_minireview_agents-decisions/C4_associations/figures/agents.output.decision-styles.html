@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<!-- data-appendix: the letter of the appendix that holds the tables. Change it here only. -->
+<html lang="en-GB" data-appendix="B"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decision styles by agent</title>
+<meta name="claude:search" content="An interactive table for the supplement of a literature review, with two modes. The table crosses 18 possible agents with 11 families of decision styles, and each mark opens a pop-up with its cases. The tiles show one case each, can be searched and grouped, and open the full coding record. Plain black on white.">
+<script>{const t=new URLSearchParams(location.search).get('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16181a);--ink:light-dark(#1f2328,#e8eaec);--rule:light-dark(#d1d5da,#3a3f45);--faint:light-dark(#f6f7f8,#202327);--quiet:light-dark(#575d63,#a9b0b7);--flag:light-dark(#fff0c2,#4a3b10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:12px 16px 10px;border-bottom:1px solid var(--rule)}
+h1{font-size:19px;line-height:1.3;margin:0}h2{font-size:20px;line-height:1.25;margin:0 0 6px;outline:none}h3{font-size:16px;margin:22px 0 6px}
+p{margin:0 0 10px}.quiet{color:var(--quiet);font-size:14px}
+a{color:inherit;text-underline-offset:.18em;text-decoration-color:var(--quiet)}a:hover{text-decoration-thickness:2px}
+button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.seg{display:inline-flex;border:1px solid var(--ink)}.seg button{padding:0 18px;min-height:44px}.seg button+button{border-left:1px solid var(--ink)}
+.seg button[aria-pressed=true],#t button[aria-pressed=true]{background:var(--ink);color:var(--bg);text-decoration-color:var(--bg)}
+.view{flex:1;min-height:0;overflow:auto;overscroll-behavior-x:contain}
+#table>:not(table){margin:12px 16px;max-width:46rem}
+#t{border-collapse:separate;border-spacing:0;font-size:14px;line-height:1.3;margin-left:16px}
+#t th,#t td{border:1px solid var(--rule);border-width:0 1px 1px 0;padding:0;background:var(--bg)}
+#t thead th{position:sticky;top:0;z-index:2;background:var(--faint);border-top-width:1px;height:148px;vertical-align:bottom;font-weight:600}
+#t thead span{writing-mode:vertical-rl;transform:rotate(180deg);display:block;margin:auto;padding-left:2px;max-height:140px;line-height:1.15}
+#t tr>:first-child{position:sticky;left:0;z-index:1;border-left-width:1px;text-align:left;width:300px}
+#t thead th:first-child{z-index:3;padding:8px 10px}
+#t tbody th button{display:block;width:100%;padding:5px 10px;min-height:36px;font-weight:500;text-decoration:underline;text-decoration-color:var(--quiet);text-underline-offset:.18em}
+#t td{width:46px;height:36px}#t td button{display:block;width:100%;height:100%;min-height:36px;font-size:17px;line-height:1;text-align:center}
+#t button:hover:not([aria-pressed=true]){background:var(--faint)}#t td.flag button:not([aria-pressed=true]),.key .flag{background:var(--flag)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;padding:0;list-style:none;font-size:14px;color:var(--quiet)}.key b{color:var(--ink)}.key .flag{padding:0 8px;border:1px solid var(--rule)}
+#pop,#read{position:fixed;background:var(--bg);border:1px solid var(--ink);overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+#pop{z-index:5;width:380px;max-height:min(460px,calc(100% - 16px));padding:14px 16px;font-size:15px;box-shadow:0 6px 24px #0003}
+#pop h2{font-size:18px}#pop h3{font-size:15px;margin-top:14px}
+#shade{position:fixed;inset:0;z-index:6;background:#0005}
+#read{z-index:7;top:0;right:0;bottom:0;width:min(100%,46rem);border-width:0 0 0 1px;padding:0 24px 40px;outline:none}
+#bar{position:sticky;top:0;background:var(--bg);padding:10px 0;margin-bottom:10px;border-bottom:1px solid var(--rule);display:flex;gap:14px;align-items:center;justify-content:space-between}#bar h2{margin:0}
+.mark{border-block:1px solid var(--rule);padding:9px 0;margin:12px 0}.mark p{margin:0}.mark p+p{margin-top:4px}
+.note{background:var(--flag);padding:8px 12px}
+#out ul,#pop ul{padding-left:20px;margin:6px 0 12px}#out li,#pop li{margin-top:6px}.here{outline:2px solid var(--ink);outline-offset:5px}
+.act{border:1px solid var(--ink);padding:0 14px;min-height:44px;white-space:nowrap;flex:none}.act:hover{background:var(--faint)}
+.hwc-t{border-collapse:collapse;font-size:14px;width:100%}.hwc-t :is(th,td){border:1px solid var(--rule);padding:6px 9px;text-align:left;vertical-align:top}.hwc-t th{background:var(--faint)}
+#tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 16px 4px}#tools p{margin:0}
+#q{border:1px solid var(--rule);background:var(--bg);min-height:46px;padding:0 12px;width:min(100%,300px);border-radius:0}
+#list{padding:0 16px 24px}#list h2{position:sticky;top:0;background:var(--bg);font-size:17px;padding:14px 0 8px;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.tile{border:1px solid var(--rule);padding:12px 14px;display:flex;flex-direction:column;gap:5px;font-size:14px;line-height:1.45}
+.tile:hover{border-color:var(--ink);background:var(--faint)}.tile b{font-size:16px;line-height:1.3;display:flex;justify-content:space-between;gap:10px}
+.tile .c{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.tile .quiet{margin-top:auto}
+@media(max-width:700px){header{padding-block:10px}h1{font-size:17px}#t{margin-left:0}#t tr>:first-child{width:138px;min-width:138px;overflow-wrap:anywhere}#t tbody th button{padding:5px 6px;min-height:44px}#t td{min-width:44px;width:44px}#t td button{min-height:44px}
+#pop{left:0;right:0;width:auto;max-height:52%;border-width:1px 0}#read{padding-inline:16px;border:0}.tiles{grid-template-columns:minmax(0,1fr)}
+.hwc-t,.hwc-t tbody{display:block}.hwc-t thead{display:none}.hwc-t tr{display:block;padding:8px 0;border-bottom:1px solid var(--rule)}.hwc-t td{display:grid;grid-template-columns:9.5em minmax(0,1fr);border:0;padding:2px 0}.hwc-t td::before{content:attr(data-l);color:var(--quiet)}}
+</style></head><body>
+<header><h1>Families of decision styles found for each agent</h1><div class="seg" id="mode"><button type="button" data-mode="table">Table</button><button type="button" data-mode="tiles">Tiles</button></div></header>
+<main class="view" id="table">
+<p class="quiet">Point at a mark, or tap it, to see the cases behind it. Choose an agent to read its record.</p>
+<table id="t"><thead></thead><tbody></tbody></table>
+<ul class="key"><li><b>●</b> at least one cited case</li><li><b>○</b> a proposal, a contested finding, a model or a comparison</li><li>Blank: no case found</li><li><span class="flag">Shaded</span> the table and the record disagree</li></ul>
+<p class="quiet">Agents wrote the records on 8 December 2026, and nobody has checked them against the sources.</p>
+</main>
+<main class="view" id="tiles" hidden>
+<div id="tools"><div class="seg" id="group"><button type="button" data-by="agent">By agent</button><button type="button" data-by="family">By family</button></div><input id="q" type="search" placeholder="Search the cases" aria-label="Search the cases"><p id="count" class="quiet" role="status"></p></div>
+<div id="list"></div>
+<p class="quiet" style="padding:0 16px 24px">Agents wrote the records on 8 December 2026, and nobody has checked them against the sources.</p>
+</main>
+<div id="pop" role="dialog" aria-label="Cases behind the mark" hidden></div>
+<div id="shade" hidden></div>
+<section id="read" role="dialog" aria-modal="true" aria-label="Coding record" tabindex="-1" hidden><div id="bar"><h2 id="who"></h2><button id="back" class="act" type="button">Close</button></div><div id="out"></div></section>
+<script src="agents.output.decision-styles.records.js"></script>
+<script>{
+const $=i=>document.getElementById(i),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const L=document.documentElement.dataset.appendix||'C',T=s=>s.replace(/\bTable C(?=\d)/g,'Table '+L);
+const H=h=>{const d=E('div');d.innerHTML=T(h);return d}; // records.js holds only HTML that build.py wrote and checked
+const B=(c,x)=>{const b=E('button',c,x);b.type='button';return b};
+const F=FAMILIES,A=AGENTS,MARK={'●':'At least one cited case','○':'A proposal, a contested finding, a model or a comparison','':'No case found'};
+const flag=c=>!!c.mark!==!!c.cases,phone=()=>innerWidth<=700,press=(box,k,v)=>box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[k]===v));
+
+// table
+{const r=$('t').tHead.insertRow(),h=E('th','','Agent');h.scope='col';r.append(h);for(const f of F){const h=E('th');h.scope='col';h.append(E('span','',f.name));r.append(h)}}
+for(const a of A){const r=$('t').tBodies[0].insertRow(),h=E('th'),n=B('',a.title);h.scope='row';n.dataset.rec=a.id;h.append(n);r.append(h);
+ F.forEach((f,i)=>{const c=a.cells[i],d=r.insertCell();if(!c.mark&&!c.cases)return;if(flag(c))d.className='flag';const k=B('',c.mark||'\u00a0');k.dataset.cell=a.id+'-'+f.id;k.setAttribute('aria-label',`${a.title}, ${f.name}: ${MARK[c.mark]}${flag(c)?', differs from the record':''}`);k._=[a,i];d.append(k)})}
+
+// pop-up: opens on hover with a mouse, on tap or Enter otherwise
+const pop=$('pop');let on=null,pinned=false,timer,at='';const pos=()=>$('table').scrollTop+' '+$('table').scrollLeft;
+function fill([a,i]){const f=F[i],c=a.cells[i],o=[E('p','quiet',a.title),E('h2','',f.name),E('p','',f.how+'.')],m=E('div','mark'),p=E('p'),q=E('p');
+ if(c.mark)p.append(E('b','',c.mark+' '));p.append(MARK[c.mark]+'.');m.append(p);
+ if(c.cite){const s=E('span');s.innerHTML=c.cite;q.append(`Source in Table ${L}34: `,s,'.');if(c.citeMark!==c.mark)q.append(c.citeMark==='●'?' That table gives it as a cited case.':' That table gives it as a proposal.')}
+ else if(c.mark)q.textContent=`Table ${L}34 gives no source for this mark.`;
+ if(q.childNodes.length)m.append(q);o.push(m);
+ if(c.cases){if(!c.mark)o.push(E('p','note','The table leaves this cell blank, but the record lists these cases.'));
+  o.push(E('h3','','Decision styles and cases in the record'),E('p','quiet',c.word==='no mark'?'An earlier table had no mark for this family.':`An earlier table marked this family as ${c.word}.`),H(c.cases))}
+ else o.push(E('p','note','The record has no entry for this family.'));
+ const b=B('act','Read the whole record');b.dataset.rec=a.id;b.dataset.fam=i;o.push(b);pop.replaceChildren(...o)}
+function open(k,pin){clearTimeout(timer);if(on!==k){on?.setAttribute('aria-pressed','false');fill(k._);on=k;k.setAttribute('aria-pressed','true')}pinned=pin;at=pos();pop.hidden=false;pop.scrollTop=0;
+ const r=k.getBoundingClientRect(),s=pop.style;s.top=s.bottom=s.left='';
+ if(phone()){if(r.top>innerHeight/2)s.top=0;else s.bottom=0;return}
+ const w=pop.offsetWidth,h=pop.offsetHeight;s.left=(r.right+8+w<innerWidth?r.right+8:Math.max(8,r.left-8-w))+'px';s.top=Math.max(8,Math.min(r.top-20,innerHeight-h-8))+'px'}
+function shut(){clearTimeout(timer);on?.setAttribute('aria-pressed','false');on=null;pinned=false;pop.hidden=true}
+const later=()=>{clearTimeout(timer);if(!pinned)timer=setTimeout(shut,250)};
+$('t').addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const k=e.target.closest('[data-cell]');if(!k)return later();if(pinned||k===on)return clearTimeout(timer);clearTimeout(timer);timer=setTimeout(()=>open(k,false),on?120:60)});
+$('t').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')later()});
+pop.addEventListener('pointerenter',()=>clearTimeout(timer));pop.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')later()});
+$('table').addEventListener('scroll',()=>{if(on&&pos()!==at)shut()},{passive:true});
+
+// tiles
+let by='agent';
+function tiles(){const w=$('q').value.toLowerCase().split(/\s+/).filter(Boolean),out=[];let n=0,all=0;
+ const G=by==='agent'?A.map(a=>[a.title,F.map((f,i)=>[a,i])]):F.map((f,i)=>[f.name,A.map(a=>[a,i])]);
+ for(const [title,set] of G){const box=E('div','tiles');
+  for(const [a,i] of set){const c=a.cells[i],f=F[i];if(!c.mark&&!c.cases)continue;all++;
+   c.li??=c.cases?[...H(c.cases).querySelectorAll('li')].map(x=>x.textContent.trim()):[];c.src??=c.cite?H(c.cite).textContent:'';
+   const hit=x=>w.every(y=>x.toLowerCase().includes(y)),names=a.title+' '+f.name+' ';if(!hit(names+c.li.join(' ')+' '+c.src))continue;n++;
+   const t=B('tile'),b=E('b'),show=(w.length&&c.li.find(x=>hit(names+x)))||c.li[0];b.append(E('span','',by==='agent'?f.name:a.title),E('span','',c.mark||'Blank'));b.lastChild.setAttribute('aria-label',MARK[c.mark]);
+   t.append(b,E('span','c',show||(c.src?`Source in Table ${L}34: ${c.src}.`:`Neither the record nor Table ${L}34 gives a case.`)));
+   const k=c.li.length-1;if(k>0)t.append(E('span','quiet',`and ${k} more in the record`));if(flag(c)&&show)t.append(E('span','quiet','Blank in the table'));if(!c.li.length&&c.src)t.append(E('span','quiet','Not in the record'));
+   t.dataset.rec=a.id;t.dataset.fam=i;box.append(t)}
+  if(box.children.length)out.push(E('h2','',title),box)}
+ $('list').replaceChildren(...out);$('count').textContent=n===all?`${n} tiles`:n?`${n} of ${all} tiles`:'No tile mentions this.';press($('group'),'by',by)}
+
+// full record
+let from=null;
+function record(a,i){shut();$('who').textContent=a.title;$('out').replaceChildren(E('p','quiet',`${a.n} decision style${a.n===1?'':'s'}`),H(a.html));$('read').hidden=$('shade').hidden=false;$('read').scrollTop=0;$('read').focus({preventScroll:true});
+ if(i!=null){const l=[...$('out').querySelectorAll('li')].find(x=>x.textContent.trim().startsWith(F[i].name));if(l){l.classList.add('here');$('read').scrollTop=l.getBoundingClientRect().top-$('read').getBoundingClientRect().top-$('bar').offsetHeight-16}}}
+function close(){$('read').hidden=$('shade').hidden=true;put(mode==='tiles'?'tiles':'');from?.focus({preventScroll:true});from=null}
+const put=h=>{try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){}}; // keeps the reader's Back button for the host page
+
+let mode='';
+function set(m){if(m===mode)return;mode=m;shut();$('table').hidden=m!=='table';$('tiles').hidden=m!=='tiles';press($('mode'),'mode',m);if(m==='tiles'&&!$('list').children.length)tiles()}
+function route(){const h=location.hash.slice(1),a=A.find(x=>x.id===h.replace(/^decisions-/,''));$('read').hidden=$('shade').hidden=true;
+ if(h==='tiles')return set('tiles');if(a){set(mode||'table');return record(a)}
+ set('table');const k=h.startsWith('cell-')&&$('t').querySelector(`[data-cell="${CSS.escape(h.slice(5))}"]`);if(k){k.scrollIntoView({block:'center',inline:'center'});setTimeout(()=>open(k,true),80)}}
+document.addEventListener('click',e=>{const t=e.target,k=t.closest('[data-cell]'),r=t.closest('[data-rec]'),m=t.closest('[data-mode]'),g=t.closest('[data-by]');
+ if(k){if(on===k&&(pinned||e.pointerType==='touch'))return shut();open(k,true);if(e.detail===0){const h=pop.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true})}return}
+ if(r){from=pop.contains(r)?on:r;const a=A.find(x=>x.id===r.dataset.rec);put('decisions-'+a.id);return record(a,r.dataset.fam)}
+ if(m){put(m.dataset.mode==='tiles'?'tiles':'');return set(m.dataset.mode)}
+ if(g){by=g.dataset.by;$('tiles').scrollTop=0;return tiles()}
+ if(on&&!pop.contains(t))shut()});
+$('back').onclick=$('shade').onclick=close;$('q').oninput=tiles;
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('read').hidden)close();else if(on){const k=on;shut();k.focus({preventScroll:true})}});
+let wide=innerWidth;addEventListener('resize',()=>{if(wide!==(wide=innerWidth)&&on)shut()});addEventListener('hashchange',route);route();
+}</script></body></html>
