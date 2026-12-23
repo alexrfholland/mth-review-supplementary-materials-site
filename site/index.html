@@ -259,16 +259,9 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 <p>On 13 November 2026, we applied the inclusion rules to the search results and the policy documents already in our collection. This left 504 documents.</p>
-<p><span id="policy-grades"></span>We classified the 504 documents into four grades according to the type of document and the institution that issued or commissioned it.</p>
+<p>We graded each document by its type and by the institution that issued or commissioned it. Our aim was policy that a government, intergovernmental organisation or legislature proposed or enacted, or documents that could in principle inform such policy. We excluded 69 documents outside the definition and 12 others by individual decision, leaving 423.</p>
 <ul>
-<li><strong>A</strong> covers policy that a government, intergovernmental organisation or legislature proposed or enacted.</li>
-<li><strong>B</strong> covers assessments and briefings that these institutions issued or commissioned.</li>
-<li><strong>C</strong> covers reports, guidance and plans from NGOs, think tanks, charities, learned societies and firms.</li>
-<li><strong>D</strong> covers documents outside our definition of policy. We retained two by exception.</li>
-</ul>
-<p>We excluded 69 documents outside the definition and 12 others by individual decision, leaving 423.</p>
-<ul>
-<li><a href="#method-a2-policy-participation-protocol">Protocol A.2</a> gives the searches and the selection in full.</li>
+<li><a href="#method-a2-policy-participation-protocol">Protocol A.2</a> gives the searches, the selection and the grades in full.</li>
 <li><a href="tables/overton-inputs.html">Table A7. Overton inputs</a> records every search, both the earlier ones and the new ones.</li>
 <li><a href="tables/confirmed-policy-documents.html">Table D5. Policy documents on agents and decision styles</a> lists the 423 documents with their grades and grading reasons.</li>
 </ul>
@@ -3193,8 +3186,17 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Topic check.</strong> A language model (a smaller, cheaper model than the one used for analysis) coded each candidate from its title, publisher and Overton description as on topic, related or off topic.</li>
 <li><strong>Policy check.</strong> The same pass coded the genre. We kept strategies and plans, guidance and standards, commissioned assessments and briefings, and laws, bills and decisions, and set aside research papers, education material and news.</li>
 <li><strong>Author review.</strong> The author read the results as they came in and added or removed individual documents, adding 18 directly. Applied machine-learning monitoring reports and plans from Indigenous relational traditions were first trimmed, then restored and flagged for possible deletion (22 and 34 documents carry the flag). The United Nations Harmony with Nature series stayed out apart from three reports.</li>
-<li><strong>Grading.</strong> On 30 November, a language model proposed a grade for each of the 504 documents based on its type and the institution that issued or commissioned it. We then reviewed the grades. <a href="#policy-grades">Appendix A</a> explains grades A to D and the two exceptions.</li>
+<li><strong>Grading.</strong> On 30 November, a language model proposed a grade for each of the 504 documents based on its type and the institution that issued or commissioned it. We then reviewed the grades.</li>
 </ol>
+<h5 id="policy-grades">Policy grades</h5>
+<p>Our aim was policy that a government, intergovernmental organisation or legislature proposed or enacted, or documents that could in principle inform such policy. Four grades record how each document meets this aim.</p>
+<ul>
+<li><strong>A</strong> covers policy that a government, intergovernmental organisation or legislature proposed or enacted.</li>
+<li><strong>B</strong> covers assessments and briefings that these institutions issued or commissioned.</li>
+<li><strong>C</strong> covers reports, guidance and plans from NGOs, think tanks, charities, learned societies and firms.</li>
+<li><strong>D</strong> covers documents outside our definition of policy. We retained two by exception.</li>
+</ul>
+<p>Each row of Table D5 gives the grade and the basis for it.</p>
 <h4 id="policy-justification">Justification and precedents</h4>
 <p>Overton describes itself as the world’s largest searchable index of policy documents (<a href="https://www.overton.io/">Overton</a>) and records the citations between policy documents and research (<a href="https://doi.org/10.1162/qss_a_00204">Szomszor and Adie, 2022</a>).</p>
 <p>In policy text “agency” usually names a government body, so the keyword queries used exact phrases. Semantic queries used Overton’s <code>similar:</code> search, which compares a description of the document sought with Overton’s own description of each document.</p>
