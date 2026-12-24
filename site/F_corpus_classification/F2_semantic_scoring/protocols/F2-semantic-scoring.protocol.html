@@ -57,7 +57,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Similarity.</strong> The cosine of the angle between the vector of a work and the vector of a concept.</li>
 <li><strong>Percentile rank.</strong> The rank of a work’s score among all works scored for the same concept by the same model, divided by the number of works scored.</li>
 <li><strong>Reranker.</strong> A model that reads a query and a text together and scores their relevance.</li>
-<li><strong>Tag.</strong> A concept assigned to a work that met both thresholds in Table F3.</li>
+<li><strong>Tag.</strong> A concept assigned to a work that met both thresholds in <a href="#table-e3">Table F3</a>.</li>
 </ul>
 <h2 id="scoring-inputs">Procedure</h2>
 <ol type="1">
@@ -65,7 +65,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Ranked the works.</strong> <span id="scoring-similarity"></span> For each concept and model, we calculated the similarity of every work to the concept and converted the similarities to percentile ranks, assigning tied scores their average rank. Percentile ranks placed the three models on a common scale (<a href="https://doi.org/10.1016/j.joi.2012.10.001">Bornmann, Leydesdorff and Mutz, 2013</a>).</li>
 <li><strong>Selected candidates.</strong> <span id="scoring-shortlist"></span> We averaged each work’s percentile ranks across the available models. For each work we selected the five highest-ranked agent kinds and the five highest-ranked decision styles. For each concept we also selected the 300 highest-ranked works in each model, so that strong matches were retained when other concepts ranked higher for the same work. We merged duplicate candidates.</li>
 <li><strong>Reranked the candidates.</strong> <span id="scoring-tags"></span> Nemotron 3.5 Rerank 8B assessed each candidate with more than 50 characters of text. For an agent kind, the query requested evidence of agency or decision-making by that kind of agent. For a decision style, it requested evidence of that way of making decisions. Each query included the search label and working definition. We reused 11,478 scores from an earlier test where the work, concept and text were unchanged, and scored 302,463 further candidates. We converted the reranker scores to percentile ranks among the candidates for each concept.</li>
-<li><strong>Assigned tags.</strong> We assigned a tag when a work met both thresholds in Table F3.</li>
+<li><strong>Assigned tags.</strong> We assigned a tag when a work met both thresholds in <a href="#table-e3">Table F3</a>.</li>
 </ol>
 <table class="caption-top">
 <caption><span id="table-e3">Table F3. Percentile thresholds for assigning tags</span></caption>
