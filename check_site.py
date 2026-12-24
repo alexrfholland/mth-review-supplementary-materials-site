@@ -71,6 +71,13 @@ def check(directory):
             target = (path.parent / unquote(url.path)).resolve() if url.path else path
             if target.is_dir():
                 target /= "index.html"
+            # A redirect page passes the bookmark on, so look for it on the page it opens.
+            for _ in range(3):
+                stub = pages.get(target)
+                if not (url.fragment and stub and "+ location.search + location.hash" in stub.text
+                        and len(stub.links) == 1):
+                    break
+                target = (target.parent / unquote(urlsplit(stub.links[0]).path)).resolve()
             if (not target.is_relative_to(root) or not target.is_file()
                     or (url.fragment and target in pages and unquote(url.fragment) not in pages[target].ids)):
                 problems.append(f"{path.relative_to(root)} -> {link}")

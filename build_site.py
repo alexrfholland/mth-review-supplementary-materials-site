@@ -75,4 +75,7 @@ for old, current in {
     "s1": "earlier-accounts.table", "s2": "decisions-in-the-two-seeds.table",
     **{name: name for name in ("agents", "styles", "pairs", "clusters")},
 }.items():
-    shutil.copyfile(site / "tables/data" / (current + ".csv"), site / "data" / (old + ".csv"))
+    source = site / "tables/data" / (current + ".csv")
+    # A retired table has no current dataset, so its old bookmark goes with it.
+    if source.is_file():
+        shutil.copyfile(source, site / "data" / (old + ".csv"))
