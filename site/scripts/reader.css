@@ -103,6 +103,9 @@ table:not(.downloads table) td:nth-child(2), table:not(.downloads table) td:nth-
 @media screen and (max-width:560px) {
   .column-page table:not(.downloads table) :is(th,td):first-child { min-width:6.5rem; max-width:6.5rem; }
 }
+/* The reference list at the end of an appendix, written by scripts/appendix_references.py. */
+.reference-list p { margin:.45rem 0; padding-left:1.8em; text-indent:-1.8em; font-size:.92em; overflow-wrap:anywhere; }
+
 /* The contents list, built by scripts/contents.html. It names every appendix and opens the one being read. */
 .site-contents { font-size:.84rem; line-height:1.36; }
 .site-contents details, .site-contents details:last-of-type { border:0; padding:0; }
