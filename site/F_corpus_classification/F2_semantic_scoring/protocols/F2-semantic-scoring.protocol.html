@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Protocol F.2. Semantic scoring of agent kinds and decision styles – More-than-human participation</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+<script src="../../../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-6e8393b4274a6c51d8786c90e7567a85.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+
+
+<link rel="stylesheet" href="../../../scripts/reader.css">
+</head>
+
+<body>
+
+
+<header id="title-block-header">
+<h1 class="title">Protocol F.2. Semantic scoring of agent kinds and decision styles</h1>
+
+</header>
+
+
+<p>We scored each work in the Atlas against each concept separately, comparing the work’s title and abstract with the written formulations of the concept (<a href="https://doi.org/10.1145/3582768.3582795">Schopf, Braun and Matthes, 2022</a>). A work could receive several tags or none.</p>
+<h2 id="scoring-definitions">Definitions</h2>
+<ul>
+<li><strong>Embedding.</strong> A vector representing a text, produced by an embedding model.</li>
+<li><strong>Similarity.</strong> The cosine of the angle between the vector of a work and the vector of a concept.</li>
+<li><strong>Percentile rank.</strong> The rank of a work’s score among all works scored for the same concept by the same model, divided by the number of works scored.</li>
+<li><strong>Reranker.</strong> A model that reads a query and a text together and scores their relevance.</li>
+<li><strong>Tag.</strong> A concept assigned to a work that met both thresholds in Table F3.</li>
+</ul>
+<h2 id="scoring-inputs">Procedure</h2>
+<ol type="1">
+<li><strong>Encoded the works and concepts.</strong> We used three embedding models: Qwen3-Embedding-8B (<a href="https://arxiv.org/abs/2506.05176">Zhang et al., 2025</a>), Harrier 27B and Nemotron 3.5 Embed 8B. Each model encoded the title and available abstract of each work as one vector. Each model encoded the three formulations of a concept separately (<a href="../../../F_corpus_classification/F1_search_formulations/protocols/F1-search-formulations.protocol.html">Protocol F.1</a>), and we averaged the three vectors to represent the concept.</li>
+<li><strong>Ranked the works.</strong> <span id="scoring-similarity"></span> For each concept and model, we calculated the similarity of every work to the concept and converted the similarities to percentile ranks, assigning tied scores their average rank. Percentile ranks placed the three models on a common scale (<a href="https://doi.org/10.1016/j.joi.2012.10.001">Bornmann, Leydesdorff and Mutz, 2013</a>).</li>
+<li><strong>Selected candidates.</strong> <span id="scoring-shortlist"></span> We averaged each work’s percentile ranks across the available models. For each work we selected the five highest-ranked agent kinds and the five highest-ranked decision styles. For each concept we also selected the 300 highest-ranked works in each model, so that strong matches were retained when other concepts ranked higher for the same work. We merged duplicate candidates.</li>
+<li><strong>Reranked the candidates.</strong> <span id="scoring-tags"></span> Nemotron 3.5 Rerank 8B assessed each candidate with more than 50 characters of text. For an agent kind, the query requested evidence of agency or decision-making by that kind of agent. For a decision style, it requested evidence of that way of making decisions. Each query included the search label and working definition. We reused 11,478 scores from an earlier test where the work, concept and text were unchanged, and scored 302,463 further candidates. We converted the reranker scores to percentile ranks among the candidates for each concept.</li>
+<li><strong>Assigned tags.</strong> We assigned a tag when a work met both thresholds in Table F3.</li>
+</ol>
+<table class="caption-top">
+<caption><span id="table-e3">Table F3. Percentile thresholds for assigning tags</span></caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Assessment</th>
+<th style="text-align: left;">Reference group for the concept</th>
+<th style="text-align: right;">Minimum percentile rank</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Each available embedding model</td>
+<td style="text-align: left;">All works the model scored</td>
+<td style="text-align: right;">0.95</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Reranker</td>
+<td style="text-align: left;">Candidate works</td>
+<td style="text-align: right;">0.50</td>
+</tr>
+</tbody>
+</table>
+<h2 id="scoring-precedents">Justification and precedents</h2>
+<ul>
+<li><strong><a href="https://doi.org/10.1145/3626772.3657921">Mao et al.&nbsp;(2024)</a>.</strong> Rank publications for systematic review screening with embeddings and update the ranking as reviewers judge records.</li>
+<li><strong><a href="https://doi.org/10.1016/j.softx.2025.102416">Matysik, Wiśniewska and Frankowski (2025)</a>.</strong> Rank publications by similarity to a written query and validate the rankings against bibliometric indicators.</li>
+<li><strong><a href="https://doi.org/10.1145/3582768.3582795">Schopf, Braun and Matthes (2022)</a>.</strong> Evaluate the classification of texts by their similarity to written descriptions of each category.</li>
+<li><strong><a href="https://arxiv.org/abs/2610.25948">Raimondi et al.&nbsp;(2026)</a>.</strong> Select candidate concepts for publications with embeddings and reassess the candidates with a language model.</li>
+<li><strong><a href="https://doi.org/10.1016/j.joi.2012.10.001">Bornmann, Leydesdorff and Mutz (2013)</a>.</strong> Use percentile ranks to compare citation impact across reference groups.</li>
+</ul>
+<p>The thresholds and the sizes of the candidate sets are choices for this review. Because the thresholds are percentiles, each concept receives a broadly similar number of tags regardless of how often it occurs in the literature. <a href="../../../G_atlas_analysis/protocols/G3.1-agent-style-pairs.protocol.html">Protocol G.3.1</a> therefore compares tags by lift rather than by raw counts.</p>
+<h2 id="scoring-cases">Validation</h2>
+<p>We tested the candidate selection against works cited as examples in the rapid review, matched by DOI and restricted to the 27,428 works scored by all three embedding models. Of the 132 matched works, the cited agent kind ranked among the five highest-ranked agent kinds in all 44 cases, and the cited decision style ranked among the five highest-ranked decision styles in 130 of 144 cases.</p>
+<p>The reranker removed a small proportion of matches. Of the 65,375 candidates that met the embedding threshold, it retained 57,385 and removed 7,990 (12.2%). Used alone, it ranked the cited decision style first in 54.5% of 143 cases, compared with 65.0% for Qwen3-Embedding-8B.</p>
+<ul>
+<li><a href="../../../F_corpus_classification/F2_semantic_scoring/protocols/F2.1-search-checks.protocol.html">Protocol F.2.1</a> compares this search with alternative ways of combining formulations and searching for pairs.</li>
+</ul>
+<h2 id="scoring-coverage">Results</h2>
+<table class="caption-top">
+<caption><span id="table-e4">Table F4. Works at each stage of semantic scoring</span></caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Stage</th>
+<th style="text-align: right;">Works</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Embedding</td>
+<td style="text-align: right;">31,493</td>
+<td style="text-align: left;">Works scored for the 77 concepts</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Reranking</td>
+<td style="text-align: right;">31,111</td>
+<td style="text-align: left;">Works with at least one candidate assessed by the reranker</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Visible Atlas</td>
+<td style="text-align: right;">31,399</td>
+<td style="text-align: left;">Works in the 61 clusters used for analysis</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tagged</td>
+<td style="text-align: right;">18,929</td>
+<td style="text-align: left;">Visible works carrying at least one of the 57,341 tags</td>
+</tr>
+</tbody>
+</table>
+<p>Harrier 27B and Nemotron 3.5 Embed 8B scored all 31,493 works. Qwen3-Embedding-8B scored 27,428, and the remaining works were scored by the two other models. The reranker assessed 313,941 combinations of a work and a concept. We calculated percentile ranks before restricting the tags to the visible Atlas.</p>
+<h2 id="scoring-limitations">Limitations</h2>
+<p>The tags depend on the wording of the formulations, the text available for each work and the agreement among models. We did not validate a sample of the final tags manually and cannot estimate their precision. A tag indicates that a work discusses a concept. It does not establish which agent made a decision.</p>
+<!-- references:start. scripts/appendix_references.py writes this list from the citations above. -->
+<h2 id="references">References</h2>
+<div class="reference-list">
+<p>Bornmann, L., Leydesdorff, L., &amp; Mutz, R. (2013). The use of percentiles and percentile rank classes in the analysis of bibliometric data: Opportunities and limits. <em>Journal of Informetrics</em>, <em>7</em>(1), 158–165. <a href="https://doi.org/10.1016/j.joi.2012.10.001" class="uri">https://doi.org/10.1016/j.joi.2012.10.001</a></p>
+<p>Mao, X., Zhuang, S., Koopman, B., &amp; Zuccon, G. (2024). Dense Retrieval with Continuous Explicit Feedback for Systematic Review Screening Prioritisation. In <em>Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval</em> (pp.&nbsp;2357–2362). ACM. <a href="https://doi.org/10.1145/3626772.3657921" class="uri">https://doi.org/10.1145/3626772.3657921</a></p>
+<p>Matysik, S., Wiśniewska, J., &amp; Frankowski, P. K. (2025). EmbedSLR: an open-source python framework for efficient embedding-based screening and bibliometric validation in systematic literature review. <em>SoftwareX</em>, <em>32</em>, 102416. <a href="https://doi.org/10.1016/j.softx.2025.102416" class="uri">https://doi.org/10.1016/j.softx.2025.102416</a></p>
+<p>Raimondi, D., Lu, F., Grun, O., Eremina, M., &amp; Perlato, A. (2026). MATCH: Multi-stage Article Tagging to Concept Hierarchies. <em>arXiv</em>. <a href="https://doi.org/10.48550/arxiv.2610.25948" class="uri">https://doi.org/10.48550/arxiv.2610.25948</a></p>
+<p>Schopf, T., Braun, D., &amp; Matthes, F. (2022). Evaluating Unsupervised Text Classification: Zero-shot and Similarity-based Approaches. In <em>Proceedings of the 2022 6th International Conference on Natural Language Processing and Information Retrieval</em> (pp.&nbsp;6–15). ACM. <a href="https://doi.org/10.1145/3582768.3582795" class="uri">https://doi.org/10.1145/3582768.3582795</a></p>
+<p>Zhang, Y., Li, M., Long, D., Zhang, X., Lin, H., Yang, B., Xie, P., Yang, A., Liu, D., Lin, J., Huang, F., &amp; Zhou, J. (2025). Qwen3 Embedding: Advancing Text Embedding and Reranking Through Foundation Models. <em>arXiv</em>. <a href="https://doi.org/10.48550/arxiv.2506.05176" class="uri">https://doi.org/10.48550/arxiv.2506.05176</a></p>
+</div>
+<!-- references:end -->
+<div class="return-links">
+<p><a href="../../../F_corpus_classification/appendix-F_corpus_classification.html#how-we-used-the-searches">Back to F.2</a></p>
+</div>
+
+
+<script>
+// The contents list on every page of the supplement. It names every appendix and
+// opens the one being read to show its sections. scripts/reader.css places it on
+// the right of a wide window and as a closed list at the top of a narrow one.
+(() => {
+  // A page shown inside another page, or a table that fills the window, has no list.
+  if (window.self !== window.top || document.querySelector("#table-window, .site-contents")) return;
+  const sheet = document.querySelector('link[href$="scripts/reader.css"]');
+  if (!sheet) return;
+  const root = new URL(sheet.getAttribute("href").replace(/scripts\/reader\.css$/, ""), location.href);
+
+  // Letter, title, page and bookmark on the contents page.
+  const appendices = [
+    ["A", "Inputs to the Atlas", "A_inputs/appendix-A_inputs.html", "appendix-a"],
+    ["B", "Agents and decision styles", "B_minireview_agents-decisions/appendix-B_minireview_agents-decisions.html", "appendix-b"],
+    ["C", "More-than-human design", "C_minireview_MTH-design/appendix-C_minireview_MTH-design.html", "appendix-b-add"],
+    ["D", "Expansion through snowballing", "D_corpus_snowball/appendix-D_corpus_snowball.html", "appendix-c"],
+    ["E", "Network and clustering", "E_corpus_clustering/appendix-E_corpus_clustering.html", "appendix-d"],
+    ["F", "Corpus classification", "F_corpus_classification/appendix-F_corpus_classification.html", "appendix-e"],
+    ["G", "Atlas analysis", "G_atlas_analysis/appendix-G_atlas_analysis.html", "appendix-f"],
+    ["H", "Atlas overview", "H_atlas_overview/appendix-H_atlas_overview.html", "appendix-h"],
+    ["I", "Atlas use cases", "I_atlas_use-cases/appendix-I_atlas_use-cases.html", "appendix-i"],
+    ["J", "Protocols for large language models", "J_LLM-protocols/appendix-J_LLM-protocols.html", "appendix-j"]
+  ];
+
+  const path = decodeURIComponent(location.pathname.slice(root.pathname.length));
+  const front = document.querySelector("h2.chapter") !== null;       // the contents page holds every appendix
+  const folder = path.split("/")[0];
+  const own = appendices.find(a => a[2].split("/")[0] === folder);   // the appendix this page belongs to
+  const main = own && path === own[2];                               // the appendix itself, or one of its protocols
+
+  const make = (tag, text, href) => {
+    const el = document.createElement(tag);
+    if (href !== undefined) {
+      const link = document.createElement("a");
+      link.href = href;
+      link.textContent = text;
+      el.append(link);
+    } else if (text) el.textContent = text;
+    return el;
+  };
+  const usable = h => h.id && !h.closest("nav, .site-contents, .footnotes, #title-block-header");
+  const label = h => h.textContent.replace(/\s+/g, " ").trim();
+
+  const nav = make("nav");
+  nav.className = "site-contents";
+  nav.setAttribute("aria-label", "Supplementary materials");
+  const fold = make("details");
+  // A wide window shows the list down the side under its title. A phone shows a closed bar that says what it opens.
+  const heading = make("summary");
+  heading.append(make("span", "Supplementary materials"), make("span", "Contents of all appendices"));
+  heading.firstChild.className = "wide-label";
+  heading.lastChild.className = "narrow-label";
+  fold.append(heading);
+  const list = make("ul");
+  fold.append(list);
+  nav.append(fold);
+
+  const home = make("li", "Overview", front ? "#title-block-header" : root.href + "index.html");
+  list.append(home);
+  const items = new Map();
+  for (const [letter, title, page, mark] of appendices) {
+    const item = make("li", letter + ". " + title, front ? "#" + mark : root.href + page);
+    items.set(letter, item);
+    list.append(item);
+  }
+  list.append(make("li", "Tables and figures", (front ? "" : root.href + "index.html") + "#tables"));
+  list.append(make("li", "Protocols", (front ? "" : root.href + "index.html") + "#protocols"));
+
+  // The headings that the list can show, with the list item that holds each group.
+  let groups = [];   // {item, level, headings}
+  if (front) {
+    const chapters = [...document.querySelectorAll("h2.chapter")];
+    chapters.forEach((chapter, n) => {
+      const entry = appendices.find(a => a[3] === chapter.id);
+      if (!entry) return;
+      const headings = [];
+      for (let el = chapter.nextElementSibling; el && el !== chapters[n + 1]; el = el.nextElementSibling) {
+        if (el.matches("details.directory")) break;
+        if (/^H[34]$/.test(el.tagName) && usable(el)) headings.push(el);
+      }
+      groups.push({item: items.get(entry[0]), start: chapter, level: 3, headings});
+    });
+  } else if (own) {
+    let item = items.get(own[0]);
+    if (!main) {
+      // A protocol or record sits under its appendix, with its own sections below it.
+      const sub = make("ul");
+      const title = document.querySelector("h1");
+      const page = make("li", title ? label(title) : document.title, location.pathname);
+      sub.append(page);
+      item.append(sub);
+      item.classList.add("open");
+      item = page;
+    }
+    const headings = [...document.querySelectorAll("h2, h3")].filter(usable);
+    groups.push({item, start: null, level: 2, headings});
+  }
+
+  // Draw the sections of the appendix in view, and the subsections of the section in view.
+  let shown = null, marked = null;
+  function draw(group, active) {
+    const key = (group ? groups.indexOf(group) : -1) + ":" + (active ? active.id : "");
+    if (key === shown) return;
+    shown = key;
+    for (const g of groups) {
+      g.item.classList.toggle("here", g === group);
+      const old = g.item.querySelector(":scope > ul.sections");
+      if (old) old.remove();
+    }
+    if (!group || !group.headings.length) return;
+    const sections = make("ul");
+    sections.className = "sections";
+    let parent = null, inner = null, top = null;
+    // The section that holds the heading in view.
+    let holder = null;
+    for (const h of group.headings) {
+      if (Number(h.tagName[1]) === group.level) top = h;
+      if (h === active) holder = top;
+    }
+    for (const h of group.headings) {
+      const level = Number(h.tagName[1]);
+      if (level === group.level) {
+        parent = make("li", label(h), "#" + h.id);
+        if (h === active) parent.classList.add("in-view");
+        sections.append(parent);
+        inner = null;
+        top = h;
+      } else if (parent && top === holder) {
+        if (!inner) { inner = make("ul"); parent.append(inner); }
+        const sub = make("li", label(h), "#" + h.id);
+        if (h === active) sub.classList.add("in-view");
+        inner.append(sub);
+      }
+    }
+    group.item.append(sections);
+    if (wide.matches) {
+      marked = sections.querySelector(".in-view") || group.item;
+      const box = marked.getBoundingClientRect(), frame = nav.getBoundingClientRect();
+      if (box.top < frame.top + 8 || box.bottom > frame.bottom - 8) marked.scrollIntoView({block: "center"});
+    }
+  }
+
+  function follow() {
+    const line = 96;   // a heading counts as reached once it passes this far down the window
+    let group = front ? null : groups[0] || null;
+    if (front) {
+      for (const g of groups) if (g.start.getBoundingClientRect().top <= line) group = g;
+      const tables = document.querySelector("details.directory");
+      if (tables && tables.getBoundingClientRect().top <= line) group = null;
+    }
+    let active = null;
+    if (group) for (const h of group.headings) {
+      // A heading inside a closed part has no place on the page.
+      if (h.getClientRects().length && h.getBoundingClientRect().top <= line) active = h;
+    }
+    draw(group, active);
+  }
+
+  const wide = window.matchMedia("(min-width: 75rem)");
+  const place = () => { fold.open = wide.matches; };
+  wide.addEventListener("change", place);
+  // On a narrow window the list closes once the reader picks an entry.
+  nav.addEventListener("click", event => {
+    if (event.target.closest("a") && !wide.matches) fold.open = false;
+  });
+
+  const header = document.querySelector("#title-block-header");
+  if (header) header.after(nav); else document.body.prepend(nav);
+  place();
+
+  let waiting = false;
+  const later = () => {
+    if (waiting) return;
+    waiting = true;
+    requestAnimationFrame(() => { waiting = false; follow(); });
+  };
+  window.addEventListener("scroll", later, {passive: true});
+  window.addEventListener("resize", later);
+  window.addEventListener("hashchange", () => setTimeout(follow, 50));
+  document.addEventListener("toggle", later, true);
+  follow();
+})();
+
+// A table in the text grows wider than the text column when its content needs the room.
+// scripts/reader.css sets the widest it may go, clear of the contents list.
+(() => {
+  const tables = [...document.querySelectorAll("body > table, body > details > table")];
+  if (!tables.length) return;
+  const roomy = window.matchMedia("(min-width: 66rem)");
+  function fit() {
+    for (const table of tables) {
+      table.classList.remove("wide-table");
+      table.style.removeProperty("--wide");
+      const row = table.querySelector("tr");
+      if (!roomy.matches || !row || !table.getClientRects().length) continue;
+      const column = table.clientWidth;
+      // A table that sits inside the text column with room to spare stays as it is.
+      if (table.scrollWidth <= column && row.getBoundingClientRect().width < column - 2) continue;
+      table.classList.add("wide-table");
+      // Give it only the width its content takes, so a middling table stays centred on the text.
+      // The table also has to hold its own scrollbar and borders.
+      const needed = Math.ceil(Math.max(row.getBoundingClientRect().width, column)) + (table.offsetWidth - table.clientWidth) + 2;
+      if (table.scrollWidth <= table.clientWidth && needed < table.clientWidth) table.style.setProperty("--wide", needed + "px");
+      // Go back to the full width if the narrower fit cuts the table off.
+      if (table.scrollWidth > table.clientWidth) table.style.removeProperty("--wide");
+    }
+  }
+  let timer;
+  window.addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(fit, 150); });
+  window.addEventListener("load", fit);
+  // A table inside a closed section has no size until the section opens.
+  document.addEventListener("toggle", fit, true);
+  fit();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+    tabsets.forEach(function(tabset) {
+      const tabby = new Tabby('#' + tabset.id);
+    });
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+
+
+
+
+</body></html>
