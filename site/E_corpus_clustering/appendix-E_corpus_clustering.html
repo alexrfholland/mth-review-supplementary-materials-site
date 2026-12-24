@@ -95,7 +95,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Extended direct citation.</strong> Direct citation connects two publications when one cites the other. Extended direct citation also connects two publications through a third publication outside the corpus that cites both, is cited by both, or cites one and is cited by the other. Bibliometric studies report that this technique performs well in clustering large collections of publications across different fields (<a href="https://doi.org/10.1162/qss_a_00027">Ahlgren et al., 2020</a>, <a href="https://doi.org/10.1162/qss_a_00035">Waltman et al., 2020</a>).</p>
 <p><strong>Semantic similarity.</strong> We also established relationships between publications on the basis of their content. We compared their titles and abstracts using text embeddings, adjusting for differences in document type to reduce the influence of writing conventions on our assessment of subject matter (<a href="https://doi.org/10.18653/v1/2025.emnlp-main.1634">Fan et al., 2025</a>).</p>
 <ul>
-<li><a href="../E_corpus_clustering/protocols/E1.2-embeddings.protocol.html"><strong>Protocol E.1.2. Semantic similarity and embeddings</strong></a></li>
+<li><a href="../E_corpus_clustering/protocols/E1.2-embeddings.protocol.html"><strong>Protocol E.1.2. Embeddings</strong></a></li>
 </ul>
 <p><strong>Combining relationships.</strong> <a href="https://doi.org/10.1162/qss_a_00085">Boyack and Klavans (2020)</a> found that combining citation and textual relationships improved clustering accuracy in a comparison involving nine million publications. We combined extended direct citation (90%) and semantic similarity (10%) so that citations largely determined the clusters while allowing publications with few or no citation links to connect through their content.</p>
 <table class="caption-top">
@@ -139,7 +139,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 <p><span id="table-d1"></span>To define these levels, we compared the consistency of classifications across different resolutions and repeated runs. We selected an initial classification of 17 groups, 44 clusters and 192 topics.</p>
 <ul>
-<li><a href="../E_corpus_clustering/protocols/E2-clustering.protocol.html"><strong>Protocol E.2. Clustering and selection of resolutions</strong></a></li>
+<li><a href="../E_corpus_clustering/protocols/E2-clustering.protocol.html"><strong>Protocol E.2. Clustering</strong></a></li>
 </ul>
 <h2 id="characterise-clusters">E.3 Characterise clusters and identify publications for closer examination</h2>
 <p>To describe each cluster quantitatively and inform the purposeful selection of publications for closer examination, we used three measures.</p>
@@ -150,7 +150,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 <p>Following <a href="https://doi.org/10.1007/s11192-017-2301-6">Glänzel and Thijs (2017)</a>, we used representative publications to help interpret each cluster. We retained both measures of centrality because publications central to a research tradition through citations can differ from those most representative of its subject matter.</p>
 <ul>
-<li><a href="../E_corpus_clustering/protocols/E3.1-topic-labelling.protocol.html#procedure"><strong>Protocol E.3. Characterising clusters and identifying representative publications</strong></a></li>
+<li><a href="../E_corpus_clustering/protocols/E3.1-topic-labelling.protocol.html#procedure"><strong>Protocol E.3.1. Topic labelling</strong></a></li>
 </ul>
 <h2 id="relations-between-clusters">E.4 Assess relationships between clusters</h2>
 <p>To examine how research traditions relate and identify opportunities for knowledge exchange, we used four bibliometric measures.</p>
@@ -172,19 +172,19 @@ ul.task-list li input[type="checkbox"] {
 <p>We then projected these vectors onto a two-dimensional plane using Uniform Manifold Approximation and Projection (<a href="https://arxiv.org/abs/1802.03426">UMAP, McInnes et al., 2018</a>).</p>
 <p>The resulting map provides a spatial representation of relationships between publications and clusters. We visually examined concentrations of publications, overlapping regions and apparent divisions within clusters. Because the projection can distort distances between publications, we checked these observations against the underlying citation relationships and publication content.</p>
 <ul>
-<li><a href="../E_corpus_clustering/protocols/E3.2-mapping.protocol.html"><strong>Protocol E.5. Spatial projection and visual assessment</strong></a></li>
+<li><a href="../E_corpus_clustering/protocols/E3.2-mapping.protocol.html"><strong>Protocol E.3.2. Mapping</strong></a></li>
 </ul>
 <h2 id="naming-the-regions">E.6 Name the groups, clusters and topics and verify cluster membership</h2>
 <p><strong>Naming.</strong> We used a semi-automated procedure adapted from <a href="https://doi.org/10.1007/s11192-025-05445-5">Murray et al.&nbsp;(2026)</a>. In their <a href="https://arxiv.org/pdf/2511.02601#page=26">comparison across four fields</a>, reviewers matched 78% to 90% of clusters to the correct model-generated name from four alternatives.</p>
 <p>We supplied a large language model with the distinctive terminology and titles of representative publications identified in <a href="#characterise-clusters">E.3</a>. We asked the model to propose names that reflected who made decisions, what they decided and for whom.</p>
 <p>We then examined the publications in each cluster ourselves and revised the names to better reflect the agents, decisions and interests that researchers studied.</p>
 <ul>
-<li><a href="../E_corpus_clustering/protocols/E3.1-topic-labelling.protocol.html"><strong>Protocol E.6.1. Semi-automated naming and manual review</strong></a></li>
+<li><a href="../E_corpus_clustering/protocols/E3.1-topic-labelling.protocol.html"><strong>Protocol E.3.1. Topic labelling</strong></a></li>
 </ul>
 <p><strong>Verification and adjustment.</strong> We reviewed cluster membership through visual inspection, close reading and comparison of citation relationships within and between topics. Where we identified relevant topics that the initial clustering potentially underrepresented, we tested alternative subdivisions.</p>
 <p>We retained both the original algorithmic classification and our manually adjusted classification. The Leiden algorithm produced similarly stable classifications across a range of resolutions encompassing both cluster counts (see <a href="../E_corpus_clustering/protocols/E2-clustering.protocol.html">Protocol E.2</a>).</p>
 <ul>
-<li><a href="../E_corpus_clustering/protocols/E2-clustering.protocol.html#procedure"><strong>Protocol E.6.2. Verification and manual adjustment of clusters</strong></a></li>
+<li><a href="../E_corpus_clustering/protocols/E2-clustering.protocol.html#procedure"><strong>Protocol E.2. Clustering</strong></a></li>
 </ul>
 <!-- references:start. scripts/appendix_references.py writes this list from the citations above. -->
 <h2 id="references-e">References</h2>
