@@ -1,0 +1,19 @@
+type: several dimensions
+meaning: The source describes each agent on two or more axes.
+can_include:
+  - Continuous axes.
+  - Dimensions with discrete levels of their own.
+  - Dimensions that the source splits into parts.
+boundary: If the source gives each case a position on the axes, the type is several dimensions. If it names classes and puts cases into them, the type is classification, even when the classes come from axes.
+summary:
+  columns: [Dimensions, Agents that it places, Limits or stance of the authors]
+  instruction: One row. Name the dimensions, the agents that the source profiles, and the main limit from heading 4.
+fields:
+  - id: dimensions
+    instruction: The dimensions, with what each measures and its range or levels. List the parts of a dimension that the source splits. If the text and a figure give different numbers of dimensions, report both and say which you follow.
+  - id: relation_between_dimensions
+    instruction: Whether the authors treat the dimensions as independent, expect them to vary together, or leave this unclear.
+  - id: profiles
+    instruction: The cases that the source profiles, with one profile as an example. Say so if the values sit only in a figure.
+  - id: outside_the_taxonomy
+    instruction: What the source discusses and the dimensions leave undescribed, such as cases it leaves out, counter-examples, and criteria it mentions without using. Write "None" if there is nothing.

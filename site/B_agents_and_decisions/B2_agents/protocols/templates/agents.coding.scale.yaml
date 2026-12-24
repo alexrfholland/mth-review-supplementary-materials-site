@@ -1,0 +1,19 @@
+type: scale
+meaning: The source ranks agents between a lower end and an upper end.
+can_include:
+  - Discrete levels that the source places in a stated order.
+  - Categories that the source puts between the two ends without a place, such as a concept more demanding than the lowest and less demanding than the highest.
+summary:
+  columns: [What it orders, Agents that it places, Limits or stance of the authors]
+  instruction: One row. Name the property and the levels in a few words, the agents placed at each end, and the main limit from heading 4.
+fields:
+  - id: property
+    instruction: The property by which the scale ranks agents, in the source's words. If the source names none, write "Not stated" and add one sentence of your own reading.
+  - id: levels
+    instruction: The levels from lowest to highest, with what places an agent on each. Then, unnumbered, the categories that the source puts between the ends without a place.
+  - id: relation_between_levels
+    instruction: How each level relates to the one below, whether a higher level keeps what the lower ones have, and whether the steps are sharp or gradual.
+  - id: range
+    instruction: The lowest and the highest agent that the source places.
+  - id: outside_the_taxonomy
+    instruction: What the source discusses and the scale leaves unplaced, such as cases it leaves out, counter-examples, and criteria it mentions without using. Write "None" if there is nothing.

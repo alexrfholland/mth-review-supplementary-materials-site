@@ -1,0 +1,21 @@
+type: classification
+meaning: The source sorts one domain into classes.
+can_include:
+  - Named classes that the source keeps apart.
+  - Classes that the source derives from axes, such as the four quarters of two dimensions.
+  - Classes in a sequence, such as stages in time, that do not rank agents by one property.
+boundary: If the source names classes and puts cases into them, the type is classification, even when the classes come from axes. If it gives each case a position on the axes, the type is several dimensions.
+summary:
+  columns: [Domain, Classes, Limits or stance of the authors]
+  instruction: One row. Name the domain, the classes with an example of each where the source gives one, and the main limit from heading 4.
+fields:
+  - id: domain
+    instruction: The domain that the classification sorts.
+  - id: classes
+    instruction: The classes, with what places an agent in each. Describe a class that the source does not name and write "unnamed".
+  - id: relation_between_classes
+    instruction: What separates the classes, whether they overlap, and whether the authors order them. Name the axes if the classes come from axes.
+  - id: completeness
+    instruction: Whether the authors present the classes as complete.
+  - id: outside_the_taxonomy
+    instruction: What the source discusses and the classes leave out, such as cases with no class, counter-examples, and criteria it mentions without using. Write "None" if there is nothing.

@@ -1,0 +1,20 @@
+type: criterion
+meaning: The source sets a test for what counts as an agent.
+can_include:
+  - Conditions that the source sets, which an agent must meet.
+  - Conditions that the source takes from elsewhere as the frame for its test.
+  - Conditions that an agent meets by degree.
+summary:
+  columns: [Criterion, Counts as an agent, Does not count]
+  instruction: One row. State the test in a few words and name the cases that the source says pass and fail.
+fields:
+  - id: applies_to
+    instruction: What the test applies to.
+  - id: conditions
+    instruction: The conditions that the source sets, with what an agent must show to meet each. Then, apart, any conditions taken from elsewhere, with their origin.
+  - id: combination
+    instruction: Whether an agent must meet all the conditions, any of them, or meets them by degree. If the source is inconsistent, report both statements.
+  - id: threshold
+    instruction: The simplest case that passes and the nearest case that fails, only if the source identifies them. Otherwise write "Not stated".
+  - id: outside_the_taxonomy
+    instruction: What the source discusses and the test leaves undecided, such as cases it leaves out, counter-examples, and criteria it mentions without using. Write "None" if there is nothing.
