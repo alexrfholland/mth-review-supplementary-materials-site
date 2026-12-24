@@ -250,6 +250,38 @@ ul.task-list li input[type="checkbox"] {
   document.addEventListener("toggle", later, true);
   follow();
 })();
+
+// A table in the text grows wider than the text column when its content needs the room.
+// scripts/reader.css sets the widest it may go, clear of the contents list.
+(() => {
+  const tables = [...document.querySelectorAll("body > table, body > details > table")];
+  if (!tables.length) return;
+  const roomy = window.matchMedia("(min-width: 66rem)");
+  function fit() {
+    for (const table of tables) {
+      table.classList.remove("wide-table");
+      table.style.removeProperty("--wide");
+      const row = table.querySelector("tr");
+      if (!roomy.matches || !row || !table.getClientRects().length) continue;
+      const column = table.clientWidth;
+      // A table that sits inside the text column with room to spare stays as it is.
+      if (table.scrollWidth <= column && row.getBoundingClientRect().width < column - 2) continue;
+      table.classList.add("wide-table");
+      // Give it only the width its content takes, so a middling table stays centred on the text.
+      // The table also has to hold its own scrollbar and borders.
+      const needed = Math.ceil(Math.max(row.getBoundingClientRect().width, column)) + (table.offsetWidth - table.clientWidth) + 2;
+      if (table.scrollWidth <= table.clientWidth && needed < table.clientWidth) table.style.setProperty("--wide", needed + "px");
+      // Go back to the full width if the narrower fit cuts the table off.
+      if (table.scrollWidth > table.clientWidth) table.style.removeProperty("--wide");
+    }
+  }
+  let timer;
+  window.addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(fit, 150); });
+  window.addEventListener("load", fit);
+  // A table inside a closed section has no size until the section opens.
+  document.addEventListener("toggle", fit, true);
+  fit();
+})();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

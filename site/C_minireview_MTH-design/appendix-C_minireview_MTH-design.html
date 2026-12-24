@@ -51,7 +51,8 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p><span id="decisions-in-design-methods"></span><strong>Note.</strong> Words in <em>italics</em> are decision styles. <a href="../B_minireview_agents-decisions/appendix-B_minireview_agents-decisions.html#table-c12">Table B14</a> describes each one.</p>
-<p>This appendix characterises the agents and decision styles that more-than-human design currently covers. <a href="../A_inputs/appendix-A_inputs.html#design-seed">Appendix A</a> reports the inputs, and <a href="../tables/design-seed-revised.html">Table A2</a> lists the works in the design seed. The appendix proceeds as follows:</p>
+<p>[TODO: Add an introduction to the appendix.]</p>
+<p>The appendix proceeds as follows:</p>
 <ul>
 <li><a href="#summary-of-results">C.1 Summary of results</a></li>
 <li><a href="#design-positions">C.2 Positions in more-than-human design</a></li>
@@ -68,7 +69,8 @@ ul.task-list li input[type="checkbox"] {
 </ul></li>
 <li><a href="#summary-of-the-review">C.5 Summary of the review</a></li>
 <li><a href="#stopping-criteria">C.6 Stopping criteria</a></li>
-<li><a href="#protocols-and-templates">C.7 Methods and protocols</a></li>
+<li><a href="#atlas-calibration">C.7 Use of the review as calibration for the Atlas</a></li>
+<li><a href="#protocols-and-templates">C.8 Methods and protocols</a></li>
 </ul>
 <h2 id="summary-of-results">C.1 Summary of results</h2>
 <p><span id="summary-of-assessment"></span>Our review of more-than-human design shows that the design seed concentrates on humans and how they relate to places, earth beings, ecosystems and institutions, and on decision styles in which humans lead, represent or delegate for others, or in which human designers make options (<a href="#figure-design-agency-seeds">Figure C1</a>, <a href="#table-design-agency-seeds">Table C8</a>). The design seed includes styles in which nonhuman agents make decisions themselves, such as valuing and choosing, making options, and refusing and leaving, but mostly for single animals. By contrast, the agency seed spreads across all of our agent kinds. These include agents at scales very different from humans, from genes and cells all the way to the biosphere, agents that are not biological individuals at all, such as algorithms, and agents made up of collections, such as colonies and holobionts. When the design seed does reach these unusual agents, it does so mostly through theory or speculative methods (<a href="#figure-design-agency-seeds">Figure C1</a>).</p>
@@ -2172,7 +2174,9 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Answerability.</strong> The design seed shows where more-than-human design concentrates. Outside the two human rows, design works report cases in only 8 of the 87 pairs that the seed of agents and decision styles covers (<a href="#figure-design-agency-seeds">Figure C1</a>). Six of these pairs concern individual animals and two concern populations. For microbes, plants and bodies combined with machines, design works contain only theory or speculation. The design seed has no examples of decision styles associated with agents such as genes, colonies, ecosystems and artificial intelligence. Much of the wider range of agents and their decision styles is therefore missing from design.</li>
 </ul>
 <p>[TODO: These numbers show how the two seeds differ, but they do not show when to stop. Test how many new pairs the last works added to each seed, and complete the arguments for comparison and answerability.]</p>
-<h2 id="protocols-and-templates">C.7 Methods and protocols</h2>
+<h2 id="atlas-calibration">C.7 Use of the review as calibration for the Atlas</h2>
+<p>[TODO: Describe how this review serves its role in the Atlas: where the patterns of human attention are, how bibliometric techniques can help to characterise them, some potential concrete modes of support, and how this helps to focus our search on other parts of the search space.]</p>
+<h2 id="protocols-and-templates">C.8 Methods and protocols</h2>
 <p><a href="../J_LLM-protocols/protocols/J1-general.protocol.html">Protocol J.1</a> describes the general process of how we use semantic search and large language models across the review. Protocols <a href="../C_minireview_MTH-design/protocols/C1-seed-comparison.protocol.html">C.1</a>, <a href="../C_minireview_MTH-design/protocols/C2-what-each-work-says.protocol.html">C.2</a>, <a href="../C_minireview_MTH-design/protocols/C3-agents-and-decision-styles.protocol.html">C.3</a> and <a href="../C_minireview_MTH-design/protocols/C4-positions.protocol.html">C.4</a> describe their use in this appendix.</p>
 <div class="return-links">
 <p><a href="../index.html#appendix-b-add">Supplementary materials</a></p>
@@ -2356,6 +2360,38 @@ ul.task-list li input[type="checkbox"] {
   window.addEventListener("hashchange", () => setTimeout(follow, 50));
   document.addEventListener("toggle", later, true);
   follow();
+})();
+
+// A table in the text grows wider than the text column when its content needs the room.
+// scripts/reader.css sets the widest it may go, clear of the contents list.
+(() => {
+  const tables = [...document.querySelectorAll("body > table, body > details > table")];
+  if (!tables.length) return;
+  const roomy = window.matchMedia("(min-width: 66rem)");
+  function fit() {
+    for (const table of tables) {
+      table.classList.remove("wide-table");
+      table.style.removeProperty("--wide");
+      const row = table.querySelector("tr");
+      if (!roomy.matches || !row || !table.getClientRects().length) continue;
+      const column = table.clientWidth;
+      // A table that sits inside the text column with room to spare stays as it is.
+      if (table.scrollWidth <= column && row.getBoundingClientRect().width < column - 2) continue;
+      table.classList.add("wide-table");
+      // Give it only the width its content takes, so a middling table stays centred on the text.
+      // The table also has to hold its own scrollbar and borders.
+      const needed = Math.ceil(Math.max(row.getBoundingClientRect().width, column)) + (table.offsetWidth - table.clientWidth) + 2;
+      if (table.scrollWidth <= table.clientWidth && needed < table.clientWidth) table.style.setProperty("--wide", needed + "px");
+      // Go back to the full width if the narrower fit cuts the table off.
+      if (table.scrollWidth > table.clientWidth) table.style.removeProperty("--wide");
+    }
+  }
+  let timer;
+  window.addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(fit, 150); });
+  window.addEventListener("load", fit);
+  // A table inside a closed section has no size until the section opens.
+  document.addEventListener("toggle", fit, true);
+  fit();
 })();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">

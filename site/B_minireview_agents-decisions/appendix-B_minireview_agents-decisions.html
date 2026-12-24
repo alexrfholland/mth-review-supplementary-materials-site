@@ -105,46 +105,9 @@ ul.task-list li input[type="checkbox"] {
   </ul>
 </nav>
 <p><strong>Note.</strong> Words in <em>italics</em> are decision styles or their families. Table B14 describes each decision style. Italics also mark species names, the names of taxonomies in Table B9, headings within tables and new terms.</p>
-<p><span id="schema-sections"></span></p>
+<p><span id="schema-sections"></span>[TODO: Add an introduction to this appendix. It is the search-space characterisation of the agents and decision styles that could possibly exist.]</p>
 <h2 id="search-space-steps">B.1 Initial search-space characterisation of agents and decision styles</h2>
-<p><a href="../A_inputs/appendix-A_inputs.html">Appendix A</a> describes the inputs for the Atlas as a search space, which we then characterise. This appendix applies that method to a wide variety of agents. It proposes a schema for the boundaries of the search space, covering the possible agents and the ways that they could make decisions. Because the method is our own, we briefly describe its steps and their methodological justification before the review (Table B1).</p>
-<table class="caption-top">
-<caption><span id="table-search-space-steps">Table B1. Steps of the method and their justification</span></caption>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Step</th>
-<th style="text-align: left;">What we do</th>
-<th style="text-align: left;">Methodological justification</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong>1. Derive dimensions</strong></td>
-<td style="text-align: left;">We take the dimensions from theories of agency and decision-making. They are who decides, which gives the possible agents, and how they decide, which gives the families of decision styles.</td>
-<td style="text-align: left;">Theory can set out what is possible before we consider what research has studied. The dimensions of a typology should account for what brings each type about, what it leads to and the conditions under which it occurs. The types can then guide empirical research (<a href="https://doi.org/10.5465/amr.2016.0196">Cornelissen, 2017</a>; <a href="https://doi.org/10.1007/s13162-020-00161-0">Jaakkola, 2020</a>).</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>2. Code</strong></td>
-<td style="text-align: left;">We sort cases from primary research by possible agent and by family of decision styles.</td>
-<td style="text-align: left;">Systematic maps code studies in the same way (<a href="https://doi.org/10.1186/s13750-016-0059-6">James, Randall and Haddaway, 2016</a>). Categories that are fixed in advance also show what stays empty (<a href="https://doi.org/10.1002/pan3.10120">Hanspach et al., 2020</a>).</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>3. Cross-tabulate</strong></td>
-<td style="text-align: left;">We cross the possible agents with the families of decision styles. Each cell holds a firm mark, a proposed mark or a blank.</td>
-<td style="text-align: left;">Counting the cases in each combination shows where research concentrates and where it is sparse (<a href="https://doi.org/10.1002/pan3.70388">Lazurko et al., 2026</a>).</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>4. Explain the empty cells</strong></td>
-<td style="text-align: left;">We use what each family requires to separate two kinds of blank. In one, the agent lacks what the family requires. In the other, research has yet to look.</td>
-<td style="text-align: left;">A cell can be empty because the combination is impossible, unstudied or unreported. A low count can point to novelty. It can also follow from publication bias or a limited sample (<a href="https://doi.org/10.1002/pan3.70388">Lazurko et al., 2026</a>).</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>5. State the contribution</strong></td>
-<td style="text-align: left;">We first use the map for an initial assessment of the seed of design works. The map then serves mainly as an input to the Atlas.</td>
-<td style="text-align: left;">The map gives targets for studies and designs. The Atlas extends the comparison to a much larger scale.</td>
-</tr>
-</tbody>
-</table>
+<p>[TODO: Write two sentences. This is a novel method, so we also list its steps and the main principles that we then apply.]</p>
 <h2 id="agents">B.2 Agents</h2>
 <p>Agents form the first dimension of the search space. We start from theories of agency to capture the widest range of agents that could take part in decisions. Starting from pragmatics, funding or human intuition would bias that range. Any single taxonomy would also exclude agents that we want to consider, so we compare many.</p>
 <p>Our interest is in participation. By participation we mean involvement in political and institutional processes, which humans currently define, and in other forms of decision-making. An agent must be identified before it can take part. We therefore narrow this theoretical search by considering approaches that define the boundaries or identities of agents.</p>
@@ -2947,6 +2910,38 @@ ul.task-list li input[type="checkbox"] {
   window.addEventListener("hashchange", () => setTimeout(follow, 50));
   document.addEventListener("toggle", later, true);
   follow();
+})();
+
+// A table in the text grows wider than the text column when its content needs the room.
+// scripts/reader.css sets the widest it may go, clear of the contents list.
+(() => {
+  const tables = [...document.querySelectorAll("body > table, body > details > table")];
+  if (!tables.length) return;
+  const roomy = window.matchMedia("(min-width: 66rem)");
+  function fit() {
+    for (const table of tables) {
+      table.classList.remove("wide-table");
+      table.style.removeProperty("--wide");
+      const row = table.querySelector("tr");
+      if (!roomy.matches || !row || !table.getClientRects().length) continue;
+      const column = table.clientWidth;
+      // A table that sits inside the text column with room to spare stays as it is.
+      if (table.scrollWidth <= column && row.getBoundingClientRect().width < column - 2) continue;
+      table.classList.add("wide-table");
+      // Give it only the width its content takes, so a middling table stays centred on the text.
+      // The table also has to hold its own scrollbar and borders.
+      const needed = Math.ceil(Math.max(row.getBoundingClientRect().width, column)) + (table.offsetWidth - table.clientWidth) + 2;
+      if (table.scrollWidth <= table.clientWidth && needed < table.clientWidth) table.style.setProperty("--wide", needed + "px");
+      // Go back to the full width if the narrower fit cuts the table off.
+      if (table.scrollWidth > table.clientWidth) table.style.removeProperty("--wide");
+    }
+  }
+  let timer;
+  window.addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(fit, 150); });
+  window.addEventListener("load", fit);
+  // A table inside a closed section has no size until the section opens.
+  document.addEventListener("toggle", fit, true);
+  fit();
 })();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
