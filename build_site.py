@@ -59,8 +59,8 @@ if (page === "appendices/seeds") {{
   if (["Design", "Agency"].includes(type)) params.delete("comparison");
 }}
 if (page === "appendices/patterns" && location.hash === "#policy") url.hash = "research-and-policy-attention";
-if (page === "appendices/coding" && location.hash === "#coding") url.hash = "method-c1-agent-taxonomy-coding-protocol";
-if (page === "appendices/coding" && location.hash === "#methods") url.hash = "method-b1-seed-comparison-protocol";
+if (page === "appendices/coding" && location.hash === "#coding") url.hash = "method-b1-agent-taxonomy-coding-protocol";
+if (page === "appendices/coding" && location.hash === "#methods") url.hash = "method-c1-seed-comparison-protocol";
 if (url.origin === location.origin) {{
   for (const [key, value] of params) url.searchParams.set(key, value);
 }}

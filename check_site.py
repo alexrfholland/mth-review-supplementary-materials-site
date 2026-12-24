@@ -47,7 +47,7 @@ def check(directory):
         if (name.startswith((".", "superseded/", "project/", "live/", "10_archive/"))
                 or any(term in name for term in ("status.html", "manuscript", "agents.coding.html",
                                                 "agent-families/", "undermind.", "agents.coding/"))
-                or path.suffix not in {".html", ".js", ".css", ".csv", ".jpg", ".md", ".yaml", ".json"}
+                or path.suffix not in {".html", ".js", ".css", ".csv", ".jpg", ".png", ".md", ".yaml", ".json"}
                 or (path.suffix == ".json" and path.name != "test_embeddings.json")):
             problems.append(f"Unexpected release file: {name}")
         if path.suffix == ".html":
@@ -79,6 +79,8 @@ def check(directory):
     chapters = ("a", "b", "b-add", "c", "d", "e", "f")
     if "appendix-h" in home.ids or "appendix-i" in home.ids:
         chapters += ("h", "i")
+    if "appendix-j" in home.ids:
+        chapters += ("j",)
     main = ["#appendix-" + c for c in chapters] + ["#tables", "#protocols"]
     if home.contents[:len(main)] != main or len(home.contents) != len(set(home.contents)):
         problems.append("Check the order and uniqueness of the links in Contents.")
