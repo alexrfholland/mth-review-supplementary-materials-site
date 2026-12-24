@@ -265,7 +265,12 @@ ul.task-list li input[type="checkbox"] {
   nav.className = "site-contents";
   nav.setAttribute("aria-label", "Supplementary materials");
   const fold = make("details");
-  fold.append(make("summary", "Supplementary materials"));
+  // A wide window shows the list down the side under its title. A phone shows a closed bar that says what it opens.
+  const heading = make("summary");
+  heading.append(make("span", "Supplementary materials"), make("span", "Contents of all appendices"));
+  heading.firstChild.className = "wide-label";
+  heading.lastChild.className = "narrow-label";
+  fold.append(heading);
   const list = make("ul");
   fold.append(list);
   nav.append(fold);

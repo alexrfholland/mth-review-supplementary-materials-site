@@ -51,7 +51,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>This protocol covers what each work in the design seed says in its own terms: its argument, methods, evidence, findings, limitations and the categories that it uses. The records support the tables of <a href="../../C_minireview_MTH-design/appendix-C_minireview_MTH-design.html#table-provisional-methods">methods</a> and <a href="../../C_minireview_MTH-design/appendix-C_minireview_MTH-design.html#table-reported-limitations">reported limitations</a>.</p>
-<p>This protocol is in preparation. It follows the <a href="../../J_LLM-protocols/protocols/J1-general.protocol.html">general protocol</a>.</p>
+<p>This protocol is in preparation. It follows the <a href="../../J_LLM-protocols/appendix-J_LLM-protocols.html#general-protocol">general protocol</a>.</p>
 <ul>
 <li><a href="templates/template_1_what_each_work_says.md" download="">Coding template</a> gives the fields for each work.</li>
 </ul>
@@ -108,7 +108,12 @@ ul.task-list li input[type="checkbox"] {
   nav.className = "site-contents";
   nav.setAttribute("aria-label", "Supplementary materials");
   const fold = make("details");
-  fold.append(make("summary", "Supplementary materials"));
+  // A wide window shows the list down the side under its title. A phone shows a closed bar that says what it opens.
+  const heading = make("summary");
+  heading.append(make("span", "Supplementary materials"), make("span", "Contents of all appendices"));
+  heading.firstChild.className = "wide-label";
+  heading.lastChild.className = "narrow-label";
+  fold.append(heading);
   const list = make("ul");
   fold.append(list);
   nav.append(fold);
