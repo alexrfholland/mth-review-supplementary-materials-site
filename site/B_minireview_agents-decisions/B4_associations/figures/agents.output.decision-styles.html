@@ -48,12 +48,14 @@ button,input{font:inherit;color:inherit}button{background:none;border:0;padding:
 .tile{border:1px solid var(--rule);padding:12px 14px;display:flex;flex-direction:column;gap:5px;font-size:14px;line-height:1.45}
 .tile:hover{border-color:var(--ink);background:var(--faint)}.tile b{font-size:16px;line-height:1.3;display:flex;justify-content:space-between;gap:10px}
 .tile .c{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.tile .quiet{margin-top:auto}
-@media(min-width:1200px){#shade{display:none!important}#read{width:max(380px,min(46rem,calc(100% - 860px)));box-shadow:-6px 0 24px #0002}}
+/* The table fills the page. An open record sits beside it on wide screens, and the table narrows to make room. */
+@media(min-width:701px){#t{width:calc(100% - 32px);min-width:806px;table-layout:fixed}}
+@media(min-width:1200px){:root{--read:max(380px,min(46rem,calc(100vw - 860px)))}#shade{display:none!important}#read{width:var(--read);box-shadow:-6px 0 24px #0002}body:has(#read:not([hidden])) #table{margin-right:var(--read)}}
 @media(max-width:700px){header{padding-block:10px}h1{font-size:17px}#t{margin-left:0}#t tr>:first-child{width:138px;min-width:138px;overflow-wrap:anywhere}#t tbody th button{padding:5px 6px;min-height:44px}#t td{min-width:44px;width:44px}#t td button{min-height:44px}
 #pop{left:0;right:0;width:auto;max-height:52%;border-width:1px 0}#read{padding-inline:16px;border:0}.tiles{grid-template-columns:minmax(0,1fr)}
 .hwc-t,.hwc-t tbody{display:block}.hwc-t thead{display:none}.hwc-t tr{display:block;padding:8px 0;border-bottom:1px solid var(--rule)}.hwc-t td{display:grid;grid-template-columns:9.5em minmax(0,1fr);border:0;padding:2px 0}.hwc-t td::before{content:attr(data-l);color:var(--quiet)}}
 </style></head><body>
-<!-- Targets of the links from Table B19. The script opens the record of the agent named in the address. -->
+<!-- Targets of links to one agent. The script opens the record of the agent named in the address. -->
 <div hidden><a id="abiotic-processes-and-prebiotic-chemistry"></a><a id="genes-regulatory-networks-and-viruses"></a><a id="cells-and-microbes"></a><a id="tissues-organs-and-immune-systems"></a><a id="plants-and-fungi"></a><a id="animals-as-single-organisms"></a><a id="families-and-social-groups"></a><a id="colonies-holobionts-and-symbiotic-partners"></a><a id="populations-species-and-lineages"></a><a id="communities-and-cultures"></a><a id="ecosystems-and-landscapes"></a><a id="biosphere-or-gaia"></a><a id="hybrid-entities-and-earth-beings"></a><a id="human-individuals-and-institutions"></a><a id="humans-with-other-species-and-places"></a><a id="technologies-infrastructures-and-artificial-intelligence-systems"></a><a id="composites-of-living-bodies-and-machines"></a><a id="proposed-superintelligence"></a></div>
 <header><h1>Families of decision styles found for each agent</h1><div class="seg" id="mode"><button type="button" data-mode="table">Table</button><button type="button" data-mode="tiles">Tiles</button></div></header>
 <main class="view" id="table">
