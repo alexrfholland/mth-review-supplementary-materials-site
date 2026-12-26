@@ -53,6 +53,12 @@ a:hover, a:focus-visible { text-decoration-color: currentColor; text-decoration-
 body:has(> #maps-and-taxonomies) > h2 { margin-top: 1.5em; }
 body:has(> #maps-and-taxonomies) table { max-height: none; }
 caption { text-align: left; font-weight: 600; margin-bottom: .55rem; }
+/* On a phone, a caption keeps to the screen while its table scrolls sideways. */
+@media screen and (max-width:560px) { caption > span:not(:empty) { display:block; position:sticky; left:0; width:min(100%,calc(100vw - 2.4rem)); } }
+/* An embedded table has the same caption as the tables in the text, above the frame. */
+.embedded-table figcaption { color:inherit; font-size:.88rem; font-weight:600; line-height:1.46; margin:0 0 .55rem; }
+.embedded-table figcaption p, .embedded-table .inline-table { margin-top:0; margin-bottom:0; }
+@media (min-width:66rem) { .embedded-table figcaption { --wide:min(90vw - var(--side,0px),90rem); width:var(--wide); margin-left:calc(50% - var(--wide)/2); } }
 details { border-top: 1px solid var(--rule); }
 details + :not(details) { margin-top: 1.2rem; }
 details:last-of-type { border-bottom: 1px solid var(--rule); }
@@ -61,8 +67,16 @@ summary:hover { text-decoration: underline; text-underline-offset: .18em; }
 details[open] { padding-bottom: 1rem; }
 table { border-collapse: separate; border-spacing:0; font-size:.88rem; line-height:1.46; text-align:left; width:100%; }
 table:not(.downloads table) { display:block; overflow:auto; max-height:72vh; overscroll-behavior-x:contain; }
-/* Table A23, the steps of search-space characterisation, shows all its rows without a scrolling box. */
+/* Table A1, the steps of search-space characterisation, shows all its rows without a scrolling box. */
 table:has(#table-search-space-steps) { max-height:none; }
+table + table { margin-top:1.4rem; }
+/* Number columns need less room than text. */
+table:not(.downloads table) :is(td,th):is([style*="right"]):is(:nth-child(n)) { min-width:6.2rem; }
+/* Table C7 has two header rows. The first names the seed above each group of four columns. */
+table:has(#table-design-agency-seeds) th { white-space:nowrap; height:2.6rem; box-sizing:border-box; }
+table:has(#table-design-agency-seeds) th:is(:nth-child(2),:nth-child(6)) { z-index:3; overflow:visible; }
+table:has(#table-design-agency-seeds) th:is(:nth-child(n+2):nth-child(-n+4),:nth-child(n+6):nth-child(-n+8)) { border-right-color:transparent; }
+table:has(#table-design-agency-seeds) tbody tr:first-child td { position:sticky; top:2.6rem; z-index:2; background:var(--faint); }
 colgroup { display:none; }
 th, td { vertical-align:top; padding:.56rem .62rem; border:1px solid var(--rule); border-width:0 1px 1px 0; }
 th { font-weight:600; border-top-width:1px; background:var(--faint); position:sticky; top:0; z-index:2; }

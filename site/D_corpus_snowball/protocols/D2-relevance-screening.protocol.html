@@ -35,8 +35,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-html-afe927e19676d0e50b1726048be49fb1.min.css" rel="stylesheet" append-hash="true" data-mode="light">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-6e8393b4274a6c51d8786c90e7567a85.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 
 
 <link rel="stylesheet" href="../../scripts/reader.css">
@@ -137,437 +136,221 @@ ul.task-list li input[type="checkbox"] {
 
 
 <script>
-
 // The contents list on every page of the supplement. It names every appendix and
-
 // opens the one being read to show its sections. scripts/reader.css places it on
-
 // the right of a wide window and as a closed list at the top of a narrow one.
-
 (() => {
-
   // A page shown inside another page, or a table that fills the window, has no list.
-
   if (window.self !== window.top || document.querySelector("#table-window, .site-contents")) return;
-
   const sheet = document.querySelector('link[href$="scripts/reader.css"]');
-
   if (!sheet) return;
-
   const root = new URL(sheet.getAttribute("href").replace(/scripts\/reader\.css$/, ""), location.href);
 
-
-
   // Letter, title, page and bookmark on the contents page.
-
   const appendices = [
-
     ["A", "Inputs to the Atlas", "A_inputs/appendix-A_inputs.html", "appendix-a"],
-
     ["B", "Agents and decision styles", "B_minireview_agents-decisions/appendix-B_minireview_agents-decisions.html", "appendix-b"],
-
     ["C", "More-than-human design", "C_minireview_MTH-design/appendix-C_minireview_MTH-design.html", "appendix-b-add"],
-
     ["D", "Expansion through snowballing", "D_corpus_snowball/appendix-D_corpus_snowball.html", "appendix-c"],
-
     ["E", "Network and clustering", "E_corpus_clustering/appendix-E_corpus_clustering.html", "appendix-d"],
-
     ["F", "Corpus classification", "F_corpus_classification/appendix-F_corpus_classification.html", "appendix-e"],
-
     ["G", "Atlas analysis", "G_atlas_analysis/appendix-G_atlas_analysis.html", "appendix-f"],
-
     ["H", "Atlas overview", "H_atlas_overview/appendix-H_atlas_overview.html", "appendix-h"],
-
     ["I", "Atlas use cases", "I_atlas_use-cases/appendix-I_atlas_use-cases.html", "appendix-i"],
-
     ["J", "Protocols for large language models", "J_LLM-protocols/appendix-J_LLM-protocols.html", "appendix-j"]
-
   ];
 
-
-
   const path = decodeURIComponent(location.pathname.slice(root.pathname.length));
-
   const front = document.querySelector("h2.chapter") !== null;       // the contents page holds every appendix
-
   const folder = path.split("/")[0];
-
   const own = appendices.find(a => a[2].split("/")[0] === folder);   // the appendix this page belongs to
-
   const main = own && path === own[2];                               // the appendix itself, or one of its protocols
 
-
-
   const make = (tag, text, href) => {
-
     const el = document.createElement(tag);
-
     if (href !== undefined) {
-
       const link = document.createElement("a");
-
       link.href = href;
-
       link.textContent = text;
-
       el.append(link);
-
     } else if (text) el.textContent = text;
-
     return el;
-
   };
-
   const usable = h => h.id && !h.closest("nav, .site-contents, .footnotes, #title-block-header");
-
   const label = h => h.textContent.replace(/\s+/g, " ").trim();
 
-
-
   const nav = make("nav");
-
   nav.className = "site-contents";
-
   nav.setAttribute("aria-label", "Supplementary materials");
-
   const fold = make("details");
-
   // A wide window shows the list down the side under its title. A phone shows a closed bar that says what it opens.
-
   const heading = make("summary");
-
   heading.append(make("span", "Supplementary materials"), make("span", "Contents of all appendices"));
-
   heading.firstChild.className = "wide-label";
-
   heading.lastChild.className = "narrow-label";
-
   fold.append(heading);
-
   const list = make("ul");
-
   fold.append(list);
-
   nav.append(fold);
 
-
-
   const home = make("li", "Overview", front ? "#title-block-header" : root.href + "index.html");
-
   list.append(home);
-
   const items = new Map();
-
   for (const [letter, title, page, mark] of appendices) {
-
     const item = make("li", letter + ". " + title, front ? "#" + mark : root.href + page);
-
     items.set(letter, item);
-
     list.append(item);
-
   }
-
   list.append(make("li", "Tables and figures", (front ? "" : root.href + "index.html") + "#tables"));
-
   list.append(make("li", "Protocols", (front ? "" : root.href + "index.html") + "#protocols"));
 
-
-
   // The headings that the list can show, with the list item that holds each group.
-
   let groups = [];   // {item, level, headings}
-
   if (front) {
-
     const chapters = [...document.querySelectorAll("h2.chapter")];
-
     chapters.forEach((chapter, n) => {
-
       const entry = appendices.find(a => a[3] === chapter.id);
-
       if (!entry) return;
-
       const headings = [];
-
       for (let el = chapter.nextElementSibling; el && el !== chapters[n + 1]; el = el.nextElementSibling) {
-
         if (el.matches("details.directory")) break;
-
         if (/^H[34]$/.test(el.tagName) && usable(el)) headings.push(el);
-
       }
-
       groups.push({item: items.get(entry[0]), start: chapter, level: 3, headings});
-
     });
-
   } else if (own) {
-
     let item = items.get(own[0]);
-
     if (!main) {
-
       // A protocol or record sits under its appendix, with its own sections below it.
-
       const sub = make("ul");
-
       const title = document.querySelector("h1");
-
       const page = make("li", title ? label(title) : document.title, location.pathname);
-
       sub.append(page);
-
       item.append(sub);
-
       item.classList.add("open");
-
       item = page;
-
     }
-
     const headings = [...document.querySelectorAll("h2, h3")].filter(usable);
-
     groups.push({item, start: null, level: 2, headings});
-
   }
-
-
 
   // Draw the sections of the appendix in view, and the subsections of the section in view.
-
   let shown = null, marked = null;
-
   function draw(group, active) {
-
     const key = (group ? groups.indexOf(group) : -1) + ":" + (active ? active.id : "");
-
     if (key === shown) return;
-
     shown = key;
-
     for (const g of groups) {
-
       g.item.classList.toggle("here", g === group);
-
       const old = g.item.querySelector(":scope > ul.sections");
-
       if (old) old.remove();
-
     }
-
     if (!group || !group.headings.length) return;
-
     const sections = make("ul");
-
     sections.className = "sections";
-
     let parent = null, inner = null, top = null;
-
     // The section that holds the heading in view.
-
     let holder = null;
-
     for (const h of group.headings) {
-
       if (Number(h.tagName[1]) === group.level) top = h;
-
       if (h === active) holder = top;
-
     }
-
     for (const h of group.headings) {
-
       const level = Number(h.tagName[1]);
-
       if (level === group.level) {
-
         parent = make("li", label(h), "#" + h.id);
-
         if (h === active) parent.classList.add("in-view");
-
         sections.append(parent);
-
         inner = null;
-
         top = h;
-
       } else if (parent && top === holder) {
-
         if (!inner) { inner = make("ul"); parent.append(inner); }
-
         const sub = make("li", label(h), "#" + h.id);
-
         if (h === active) sub.classList.add("in-view");
-
         inner.append(sub);
-
       }
-
     }
-
     group.item.append(sections);
-
     if (wide.matches) {
-
       marked = sections.querySelector(".in-view") || group.item;
-
       const box = marked.getBoundingClientRect(), frame = nav.getBoundingClientRect();
-
       if (box.top < frame.top + 8 || box.bottom > frame.bottom - 8) marked.scrollIntoView({block: "center"});
-
     }
-
   }
-
-
 
   function follow() {
-
     const line = 96;   // a heading counts as reached once it passes this far down the window
-
     let group = front ? null : groups[0] || null;
-
     if (front) {
-
       for (const g of groups) if (g.start.getBoundingClientRect().top <= line) group = g;
-
       const tables = document.querySelector("details.directory");
-
       if (tables && tables.getBoundingClientRect().top <= line) group = null;
-
     }
-
     let active = null;
-
     if (group) for (const h of group.headings) {
-
       // A heading inside a closed part has no place on the page.
-
       if (h.getClientRects().length && h.getBoundingClientRect().top <= line) active = h;
-
     }
-
     draw(group, active);
-
   }
-
-
 
   const wide = window.matchMedia("(min-width: 75rem)");
-
   const place = () => { fold.open = wide.matches; };
-
   wide.addEventListener("change", place);
-
   // On a narrow window the list closes once the reader picks an entry.
-
   nav.addEventListener("click", event => {
-
     if (event.target.closest("a") && !wide.matches) fold.open = false;
-
   });
 
-
-
   const header = document.querySelector("#title-block-header");
-
   if (header) header.after(nav); else document.body.prepend(nav);
-
   place();
 
-
-
   let waiting = false;
-
   const later = () => {
-
     if (waiting) return;
-
     waiting = true;
-
     requestAnimationFrame(() => { waiting = false; follow(); });
-
   };
-
   window.addEventListener("scroll", later, {passive: true});
-
   window.addEventListener("resize", later);
-
   window.addEventListener("hashchange", () => setTimeout(follow, 50));
-
   document.addEventListener("toggle", later, true);
-
   follow();
-
 })();
-
-
 
 // A table in the text grows wider than the text column when its content needs the room.
-
 // scripts/reader.css sets the widest it may go, clear of the contents list.
-
 (() => {
-
   const tables = [...document.querySelectorAll("body > table, body > details > table")];
-
   if (!tables.length) return;
-
   const roomy = window.matchMedia("(min-width: 66rem)");
-
   function fit() {
-
     for (const table of tables) {
-
       table.classList.remove("wide-table");
-
       table.style.removeProperty("--wide");
-
       const row = table.querySelector("tr");
-
       if (!roomy.matches || !row || !table.getClientRects().length) continue;
-
       const column = table.clientWidth;
-
       // A table that sits inside the text column with room to spare stays as it is.
-
       if (table.scrollWidth <= column && row.getBoundingClientRect().width < column - 2) continue;
-
       table.classList.add("wide-table");
-
       // Give it only the width its content takes, so a middling table stays centred on the text.
-
       // The table also has to hold its own scrollbar and borders.
-
       const needed = Math.ceil(Math.max(row.getBoundingClientRect().width, column)) + (table.offsetWidth - table.clientWidth) + 2;
-
       if (table.scrollWidth <= table.clientWidth && needed < table.clientWidth) table.style.setProperty("--wide", needed + "px");
-
       // Go back to the full width if the narrower fit cuts the table off.
-
       if (table.scrollWidth > table.clientWidth) table.style.removeProperty("--wide");
-
     }
-
   }
-
   let timer;
-
   window.addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(fit, 150); });
-
   window.addEventListener("load", fit);
-
   // A table inside a closed section has no size until the section opens.
-
   document.addEventListener("toggle", fit, true);
-
   fit();
-
 })();
-
 </script>
-
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

@@ -22,7 +22,7 @@ b, strong { font-weight: 600; }
 .overton-inputs th:nth-child(1) { width: 8rem; }
 .overton-inputs th:nth-child(2) { width: 12rem; }
 .overton-inputs th:nth-child(4), .overton-inputs th:nth-child(5) { width: 7.5rem; }
-.overton-inputs td:nth-child(n+4) { text-align: right; }
+.overton-inputs :is(td:nth-child(n+4), th:nth-child(n+4), th:nth-child(n+4) button) { text-align: right; }
 .tools, .filters { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .tools { padding: 12px 16px; font-size: 13px; }
 h1 { font-size: 18px; font-weight: 600; letter-spacing: -.015em; margin: 0 10px 0 0; }
@@ -145,12 +145,12 @@ tbody tr:hover { background: #f2f6fa; }
   .policy th:first-child { width: 48%; }
   .cluster-diffusion th:first-child { width: 25%; }
   .cluster-diffusion th:last-child { width: 23%; }
-  .pairs td:nth-child(n+7), .clusters td:nth-child(n+4), .policy td:not(:first-child) { text-align: right; }
-  .pairs th:nth-child(n+7) button, .clusters th:nth-child(n+4) button, .policy th:not(:first-child) button { text-align: right; }
+  .pairs td:nth-child(n+7), .clusters td:nth-child(n+4), .policy td:not(:first-child), .cluster-diffusion td:nth-child(n+2):nth-child(-n+6) { text-align: right; }
+  .pairs th:nth-child(n+7) button, .clusters th:nth-child(n+4) button, .policy th:not(:first-child) button, .cluster-diffusion th:nth-child(n+2):nth-child(-n+6) button { text-align: right; }
 }
 @media (max-width: 760px) {
-  :is(.pairs,.clusters,.cluster-diffusion,.policy) thead { overflow-x: auto; }
-  :is(.pairs,.clusters,.cluster-diffusion,.policy) thead tr { width: max-content; min-width: 100%; }
+  :is(.pairs,.clusters,.cluster-diffusion,.policy,.seed-works) thead { overflow-x: auto; }
+  :is(.pairs,.clusters,.cluster-diffusion,.policy,.seed-works) thead tr { width: max-content; min-width: 100%; }
   :is(.pairs,.clusters,.cluster-diffusion,.policy) tbody tr { grid-template-columns: repeat(3,minmax(0,1fr)); }
   td[data-label]::before { display: block; content: attr(data-label); font-size: 11px; color: #57606a; }
   :is(.policy,.cluster-diffusion,.pairs) td:first-child, .clusters td:nth-child(3), .cluster-diffusion td:last-child { grid-column: 1/-1; }
@@ -159,6 +159,8 @@ tbody tr:hover { background: #f2f6fa; }
   .filters:has(select + select) input { flex-basis: 70%; max-width: none; }
   .filters:has(select + select) button { order: -1; }
 }
+@media (max-width: 760px) { .cases-by-family thead tr th:nth-child(3) { flex: none; min-width: 3.5rem; } }
+@media (max-width: 760px) { .records.overton-inputs { min-width: 0; } .records.overton-inputs td:nth-child(n+4) { text-align: left; } }
 
 /* Cluster badges take the colour of their family in the online Atlas. */
 .cluster-badge {
@@ -169,6 +171,7 @@ tbody tr:hover { background: #f2f6fa; }
 a.cluster-badge:hover { background:color-mix(in srgb,var(--family) 36%,white); color:#1f2328; text-decoration:underline }
 @media(min-width:761px) {
   .records.pairs { min-width:1290px }
-  .records.pairs th:last-child { width:19% }
+  .records.pairs th:last-child { width:15% }
+  .records.pairs td:nth-child(n+7) { overflow-wrap:normal }
   .records.pairs :is(td:last-child,th:last-child button) { text-align:left }
 }

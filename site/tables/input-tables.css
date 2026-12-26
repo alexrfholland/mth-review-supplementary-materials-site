@@ -164,6 +164,7 @@ table thead th:nth-child(n) { width:auto }
 a.cluster-badge:hover { background:color-mix(in srgb,var(--family) 36%,white); color:#1f2328; text-decoration:underline }
 @media(min-width:761px) {
   .records.pairs { min-width:1290px }
-  .records.pairs th:last-child { width:19% }
+  .records.pairs th:last-child { width:15% }
+  .records.pairs td:nth-child(n+7) { overflow-wrap:normal }
   .records.pairs :is(td:last-child,th:last-child button) { text-align:left }
 }
