@@ -61,6 +61,8 @@ summary:hover { text-decoration: underline; text-underline-offset: .18em; }
 details[open] { padding-bottom: 1rem; }
 table { border-collapse: separate; border-spacing:0; font-size:.88rem; line-height:1.46; text-align:left; width:100%; }
 table:not(.downloads table) { display:block; overflow:auto; max-height:72vh; overscroll-behavior-x:contain; }
+/* Table A23, the steps of search-space characterisation, shows all its rows without a scrolling box. */
+table:has(#table-search-space-steps) { max-height:none; }
 colgroup { display:none; }
 th, td { vertical-align:top; padding:.56rem .62rem; border:1px solid var(--rule); border-width:0 1px 1px 0; }
 th { font-weight:600; border-top-width:1px; background:var(--faint); position:sticky; top:0; z-index:2; }
