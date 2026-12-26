@@ -55,7 +55,7 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="https://more-than-human-participation-atlas.gigglycarp1.chatgpt.site/guide.html">Atlas guide</a> explains how to explore the map.</li>
 </ul>
 <table class="caption-top">
-<caption>Choices that define each analysis</caption>
+<caption><span id="table-g-choices">Table G1. Choices that define each analysis</span></caption>
 <colgroup>
 <col style="width: 50%">
 <col style="width: 50%">
@@ -93,14 +93,14 @@ ul.task-list li input[type="checkbox"] {
 <p>The design pattern comprises the 2,890 visible works reached through the citation search from the design seeds. Membership depends on the search route rather than on how authors describe their research. The design works occur in 49 of the 61 clusters. In Figure 2 the outlines identify clusters in which the share of design works, or of citations to them, exceeds the share across the Atlas (<a href="https://doi.org/10.1002/asi.21368">Rafols, Porter and Leydesdorff, 2010</a>; <a href="https://doi.org/10.1371/journal.pone.0308041">Haunschild and Bornmann, 2024</a>). The outlines describe clusters only. Analyses of the design pattern include all 2,890 design works, wherever they occur.</p>
 <ul>
 <li><a href="../G_atlas_analysis/protocols/G1-design-pattern.protocol.html">Protocol G.1</a> describes how we identified design works and compared clusters.</li>
-<li><a href="../G_atlas_analysis/protocols/G1-design-pattern.protocol.html#table-f1">Table G1</a> gives the thresholds for the outlines in Figure 2.</li>
+<li><a href="../G_atlas_analysis/protocols/G1-design-pattern.protocol.html#table-f1">Table G2</a> gives the thresholds for the outlines in Figure 2.</li>
 </ul>
 <h2 id="research-and-policy-attention">G.2 Research and policy attention</h2>
 <p>We described each cluster by the agent kinds and decision styles its works discuss, and measured the research and policy attention it receives. The attention measures report the policy uptake of each cluster and weight works in the calculation of lift.</p>
 <ul>
 <li><a href="../G_atlas_analysis/protocols/G2-research-policy-attention.protocol.html">Protocol G.2</a> defines the cluster profiles, the uptake rate and the weights.</li>
-<li><a href="../tables/clusters.html">Table G2</a> gives the design counts, citing policy documents and leading agent kinds and decision styles for the 61 clusters.</li>
-<li><a href="../tables/policy.html">Table G3</a> reports citing policy documents per 100 works in each cluster.</li>
+<li><a href="../tables/clusters.html">Table G3</a> gives the design counts, citing policy documents and leading agent kinds and decision styles for the 61 clusters.</li>
+<li><a href="../tables/policy.html">Table G4</a> reports citing policy documents per 100 works in each cluster.</li>
 </ul>
 <h2 id="atlas-pairs">G.3 Associations between agent kinds and decision styles</h2>
 <h3 id="identifying-atlas-pairs">G.3.1 Pairing agent kinds and decision styles in the Atlas</h3>
@@ -108,9 +108,9 @@ ul.task-list li input[type="checkbox"] {
 <p><span id="atlas-lift"></span>We used lift to compare how often the two tags occurred together with how often we would expect them to coincide by chance. A pair passed when at least ten works carried both tags and the lower limit of lift reached 1.5.</p>
 <ul>
 <li><a href="../G_atlas_analysis/protocols/G3.1-agent-style-pairs.protocol.html">Protocol G.3.1</a> describes how we identified pairs, calculated lift and selected pairs for comparison.</li>
-<li><a href="../G_atlas_analysis/protocols/G3.1-agent-style-pairs.protocol.html#table-f4">Table G4</a> sets out the calculation for one pair.</li>
-<li><a href="../G_atlas_analysis/protocols/G3.1-agent-style-pairs.protocol.html#table-f5">Table G5</a> compares the 429 rated pairs. With policy weights, 26 passed the thresholds in the design pattern and 381 across the Atlas. Of these, 25 passed in both.</li>
-<li><a href="../tables/pairs.html">Table G6</a> gives both estimates, their lower limits and the goal ratings for 429 pairs.
+<li><a href="../G_atlas_analysis/protocols/G3.1-agent-style-pairs.protocol.html#table-f4">Table G5</a> sets out the calculation for one pair.</li>
+<li><a href="../G_atlas_analysis/protocols/G3.1-agent-style-pairs.protocol.html#table-f5">Table G6</a> compares the 429 rated pairs. With policy weights, 26 passed the thresholds in the design pattern and 381 across the Atlas. Of these, 25 passed in both.</li>
+<li><a href="../tables/pairs.html">Table G7</a> gives both estimates, their lower limits and the goal ratings for 429 pairs.
 <ul>
 <li><a href="../tables/pairs.html?leaders=Top+five">Top five decision styles by agent</a></li>
 <li><a href="../tables/pairs.html?design=Pass">Pairs meeting the design threshold</a></li>
@@ -121,14 +121,14 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><a href="../G_atlas_analysis/protocols/G3.2-goal-scales.protocol.html">Protocol G.3.2</a> describes the coding with language models, adjudication, agreement and review.</li>
 <li><a href="protocols/G3.2-pair-coding-instructions.md" download="">Coding instructions for the first 350 pairs</a></li>
-<li><a href="../G_atlas_analysis/protocols/G3.2-goal-scales.protocol.html#table-f7">Table G7</a> reports agreement between the three coders for the first 350 pairs.</li>
+<li><a href="../G_atlas_analysis/protocols/G3.2-goal-scales.protocol.html#table-f7">Table G8</a> reports agreement between the three coders for the first 350 pairs.</li>
 </ul>
 <h2 id="atlas-attention-trends">G.4 Changes in attention</h2>
 <p>We held the 61 clusters fixed so that changes in cluster boundaries would not affect comparisons over time (<a href="https://doi.org/10.48550/arXiv.1709.03453">Klavans and Boyack, 2017</a>). To allow for the growth of the literature, we compared shares rather than counts in 2010–14 and 2020–24 (<a href="https://doi.org/10.1057/s41599-021-00903-w">Bornmann, Haunschild and Mutz, 2021</a>). We reported research, policy and design attention separately.</p>
 <p>For each period, we allocated each cluster’s research works, policy citations and design works to its five most frequent decision styles, in proportion to their frequencies. Summing the allocations across clusters gave each decision style’s share of research, policy and design attention. A decision style outside a cluster’s five most frequent receives no allocation from that cluster, so the allocation can differ from a direct count of tagged works.</p>
 <ul>
 <li><a href="../G_atlas_analysis/protocols/G4-attention-trends.protocol.html">Protocol G.4</a> describes how we calculated and interpreted changes in the three shares.</li>
-<li><a href="tables/style-trends.html">Table G8</a> compares changes in attention to the 59 decision styles.</li>
+<li><a href="tables/style-trends.html">Table G9</a> compares changes in attention to the 59 decision styles.</li>
 <li><a href="../G_atlas_analysis/protocols/G4.1-annual-attention.protocol.html">Protocol G.4.1</a> records the earlier proposal for annual attention to agent kinds and decision styles.</li>
 </ul>
 <!-- references:start. scripts/appendix_references.py writes this list from the citations above. -->
